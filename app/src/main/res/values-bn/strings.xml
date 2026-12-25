@@ -1,0 +1,24 @@
+<resources>
+    <string name="session_lib_app_name">সেশন লিব</string>
+    <string name="level">স্তর</string>
+    <string name="ok">ঠিক আছে</string>
+    <string name="ending_session">সেশন শেষ করবেন?</string>
+    <string name="session_ended_message">আমাদের সঙ্গে সময় কাটানোর জন্য ধন্যবাদ! আপনার যাত্রা এখানেই শেষ হচ্ছে না—শীঘ্রই আবার আসুন আরও চমৎকার আবিষ্কার এবং মজা জন্য। আমরা আবার আপনাকে দেখার অপেক্ষায় আছি!</string>
+    <string name="session_end_message">সেশন সম্পূর্ণ! আমাদের পরবর্তী অভিযানের জন্য অপেক্ষা করছি। ততক্ষণে, সতর্ক থাকুন, এবং শীঘ্রই আপনাকে পৃথিবীজুড়ে দেখা হবে!</string>
+    <string name="session_ended_title">মুক্ত উন্নতি, অপ্রতিরোধ্য শক্তি!</string>
+    <string name="you_are_so_close">আপনি এতটা কাছাকাছি!</string>
+    <string name="continue_">চালিয়ে যান</string>
+    <string name="session_lib_exit">প্রস্থান</string>
+    <string name="reward">পুরস্কার</string>
+    <string name="congrats">অভিনন্দন!</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="language">ভাষা</string>
+    <string name="choose_preferred_languages">আপনার পছন্দসই ভাষা নির্বাচন করুন</string>
+    <string name="session_lib_base_app">সেশন লিব বেস অ্যাপ</string>
+    <string name="lib_version">লাইব্রেরি সংস্করণ:</string>
+    <string name="currently_ads_are_not_available">বর্তমানে কোনো বিজ্ঞাপন উপলব্ধ নেই</string>
+    <string name="user_name">ব্যবহারকারীর নাম</string>
+    <string name="user_id">ব্যবহারকারী আইডি</string>
+    <string name="click_here_to_copy_user_id">ব্যবহারকারী আইডি কপি করতে এখানে ক্লিক করুন</string>
+    <string name="app_name">অ্যাপের নাম</string>
+</resources>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="shimmerLayoutStyle" format="reference" />
+    <declare-styleable name="ShimmerLayout">
+        <attr name="shimmer_color" format="color|reference" />
+        <attr name="shimmer_duration" format="integer|reference" />
+        <attr name="shimmer_angle" format="integer|reference" />
+        <attr name="shimmer_width" format="dimension|reference" />
+        <attr name="shimmer_center_width" format="dimension|reference" />
+    </declare-styleable>
+
+    <declare-styleable name="StageStepBar">
+        <attr name="ssb_stageStepConfig" format="string" />
+        <attr name="ssb_currentState" format="string" />
+        <attr name="ssb_animate" format="boolean" />
+        <attr name="ssb_animationDuration" format="integer" />
+        <attr name="ssb_orientation" format="enum">
+            <enum name="horizontal" value="0" />
+            <enum name="vertical" value="1" />
+        </attr>
+        <attr name="ssb_horizontalDirection" format="enum">
+            <enum name="auto" value="0" />
+            <enum name="ltr" value="1" />
+            <enum name="rtl" value="2" />
+        </attr>
+        <attr name="ssb_verticalDirection" format="enum">
+            <enum name="ttb" value="0" />
+            <enum name="btt" value="1" />
+        </attr>
+        <attr name="ssb_filledTrackColor" format="color" />
+        <attr name="ssb_unfilledTrackColor" format="color" />
+        <attr name="ssb_filledTrackDrawable" format="reference" />
+        <attr name="ssb_filledTrackDrawableAlpha" format="float" />
+        <attr name="ssb_unfilledTrackDrawable" format="reference" />
+        <attr name="ssb_unfilledTrackDrawableAlpha" format="float" />
+        <attr name="ssb_activeThumbColor" format="color" />
+        <attr name="ssb_filledThumbColor" format="color" />
+        <attr name="ssb_unfilledThumbColor" format="color" />
+        <attr name="ssb_activeThumbDrawable" format="reference" />
+        <attr name="ssb_activeThumbDrawableAlpha" format="float" />
+        <attr name="ssb_filledThumbDrawable" format="reference" />
+        <attr name="ssb_filledThumbDrawableAlpha" format="float" />
+        <attr name="ssb_unfilledThumbDrawable" format="reference" />
+        <attr name="ssb_unfilledThumbDrawableAlpha" format="float" />
+        <attr name="ssb_thumbSize" format="dimension" />
+        <attr name="ssb_crossAxisFilledTrackSize" format="dimension" />
+        <attr name="ssb_crossAxisUnfilledTrackSize" format="dimension" />
+        <attr name="ssb_showThumbs" format="boolean" />
+        <attr name="ssb_drawTracksBehindThumbs" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="ToggleTextSwitch">
+        <attr name="tts_isChecked" format="boolean" />
+        <attr name="tts_onText" format="string" />
+        <attr name="tts_offText" format="string" />
+        <attr name="tts_onBackground" format="color|reference" />
+        <attr name="tts_offBackground" format="color|reference" />
+        <attr name="tts_thumbBackground" format="color|reference" />
+        <attr name="tts_textColor" format="color" />
+        <attr name="tts_textSize" format="dimension" />
+        <attr name="tts_backgroundCornerRadius" format="dimension" />
+        <attr name="tts_thumbPaddingStart" format="dimension" />
+        <attr name="tts_thumbPaddingEnd" format="dimension" />
+        <attr name="tts_thumbPaddingTop" format="dimension" />
+        <attr name="tts_thumbPaddingBottom" format="dimension" />
+        <attr name="tts_fontFamily" format="reference" />
+        <attr name="tts_textContentPadding" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="SubtitleMaterialButton">
+        <attr name="smb_subtitle" format="string" />
+        <attr name="smb_subtitleTextSize" format="dimension" /> <!-- absolute size only -->
+        <attr name="smb_subtitleTextColor" format="color" />
+        <attr name="smb_subtitleFont" format="reference" />
+        <attr name="smb_subtitleAllCaps" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="AnimatedReplaceTextView">
+        <!-- existing attributes -->
+        <attr name="charAnimDuration" format="integer" />
+        <attr name="charDelay" format="integer" />
+        <attr name="animateOnSetText" format="boolean" />
+        <attr name="animationDirection">
+            <enum name="none" value="0" />
+            <enum name="leftToRight" value="1" />
+            <enum name="rightToLeft" value="2" />
+        </attr>
+        <attr name="animationType">
+            <enum name="normal" value="0" />
+            <enum name="bounce" value="1" />
+            <enum name="slotMachine" value="2" />
+            <enum name="scramble" value="3" />
+            <enum name="smartDiff" value="4" />
+        </attr>
+        <attr name="fixedChars" format="string" />
+
+        <!-- new attributes -->
+        <attr name="staggerFactor" format="float" />
+        <attr name="staggerCurve">
+            <enum name="linear" value="0" />
+            <enum name="overshoot" value="1" />
+            <enum name="bounce" value="2" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="GradientStrokeTextView">
+        <attr name="strokeWidth" format="dimension" />
+        <attr name="strokeColors" format="reference|color" />
+        <attr name="textColors" format="reference|color" />
+        <attr name="gradientOrientation">
+            <enum name="left_right" value="0" />
+            <enum name="top_bottom" value="1" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="SessionLib">
+        <attr name="sessionLibBackground" format="reference|color" />
+        <attr name="sessionLibSmallViewBackground" format="reference|color" />
+        <attr name="sessionLibIconClose" format="reference" />
+        <attr name="sessionLibIconLogo" format="reference" />
+        <attr name="sessionLibIconEndSession" format="reference" />
+        <attr name="sessionLibIconReward" format="reference" />
+        <attr name="sessionLibIconMilestoneReward" format="reference" />
+        <attr name="sessionLibIconLevelUp" format="reference" />
+        <attr name="sessionLibIconNightSessionLevelUp" format="reference" />
+        <attr name="sessionLibIconRevenueEarnMore" format="reference" />
+        <attr name="sessionLibIconRevenueDownloadFeature" format="reference" />
+        <attr name="sessionLibIconRevenueReferralProgram" format="reference" />
+
+        <attr name="sessionLibSeparator" format="reference" />
+        <attr name="sessionLibNightSessionBackground" format="reference|color" />
+        <attr name="sessionLibHighlightPrimaryColor" format="color" />
+        <attr name="sessionLibHighlightSecondaryColor" format="color" />
+        <attr name="sessionLibNightSessionListBackground" format="reference|color" />
+        <attr name="sessionLibNightSessionIconChargeUp" format="reference|color" />
+        <attr name="sessionLibNightSessionIconDoubleEarning" format="reference|color" />
+        <attr name="sessionLibHighlightBoldFontFamily" format="reference" />
+        <attr name="sessionLibNewAppsListBackground" format="reference|color" />
+
+        <attr name="sessionLibColorGradientStart" format="color" />
+        <attr name="sessionLibColorGradientEnd" format="color" />
+        <attr name="sessionLibColorGradientStrokeStart" format="color" />
+        <attr name="sessionLibColorGradientStrokeEnd" format="color" />
+
+        <attr name="sessionLibColorShimmer" format="color" />
+        <attr name="sessionLibColorShimmerBase" format="color" />
+        <attr name="sessionLibChestUnavailable" format="reference" />
+    </declare-styleable>
+
+</resources>

@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateLayoutChanges="true"
+        android:background="?attr/sessionLibBackground"
+        android:keepScreenOn="true"
+        android:theme="@style/Theme.Session.Lib"
+        sessionLib:background="?attr/sessionLibBackground"
+        sessionLib:theme="@style/Session.Lib.Theme">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layoutMainContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:animateLayoutChanges="true"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            sessionLib:visibility="visible">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guidelineTop"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintGuide_begin="0dp"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guidelineBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintGuide_end="0dp"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guidelineStart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintGuide_begin="@dimen/_15sdp"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guidelineEnd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintGuide_end="@dimen/_15sdp"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/lottieSessionAnimation"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:adjustViewBounds="true"
+                app:layout_constraintBottom_toTopOf="@+id/guidelineBottom"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/guidelineTop"
+                app:lottie_autoPlay="true"
+                app:lottie_imageAssetsFolder="sessionlibearningpage/"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/session_lib_lottie_earning_page" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/buttonClose"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/guidelineTop"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="?attr/sessionLibIconClose"
+                sessionLib:visibility="visible" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/lblLevel"
+                style="@style/SessionLibFontSecondaryBold.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/session_lib_level"
+                android:textAllCaps="true"
+                app:layout_constraintEnd_toStartOf="@+id/txtCurrentLevel"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintTop_toBottomOf="@+id/guidelineTop" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtCurrentLevel"
+                style="@style/SessionLibFontSecondaryBold.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:gravity="center"
+                android:text="0"
+                android:textAllCaps="true"
+                app:layout_constraintBottom_toBottomOf="@+id/lblLevel"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/lblLevel"
+                app:layout_constraintTop_toTopOf="@+id/lblLevel" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtEarningInCredits"
+                style="@style/SessionLibFontSecondaryBold.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="@dimen/_20ssp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintTop_toBottomOf="@+id/txtCurrentLevel"
+                sessionLib:text="000,000,000" />
+
+            <com.support.play.module.foundation.views.AnimatedReplaceTextView
+                android:id="@+id/txtEarningInUsd"
+                style="@style/SessionLibFontSecondaryBold.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="$0.0000"
+                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                android:textSize="@dimen/_10ssp"
+                app:animateOnSetText="true"
+                app:animationDirection="rightToLeft"
+                app:animationType="smartDiff"
+                app:charAnimDuration="750"
+                app:charDelay="100"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintTop_toBottomOf="@+id/txtEarningInCredits"
+                app:staggerCurve="linear"
+                app:staggerFactor="0.1" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtMilestoneRewardInfo"
+                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:gravity="center"
+                android:text="@string/session_lib_earn_an_extra_0_50_every_hour"
+                android:textAllCaps="true"
+                android:textColorLink="@color/sessionLibTextColorPrimaryInverse"
+                android:textSize="@dimen/_10ssp"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintTop_toBottomOf="@+id/txtEarningInUsd" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtMilestoneRewardSubTitle"
+                style="@style/SessionLibFontPrimaryRegular.TextColor.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/session_lib_milestone_reset_message"
+                android:textAllCaps="true"
+                android:textSize="@dimen/_8ssp"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintTop_toBottomOf="@+id/txtMilestoneRewardInfo" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtTotalFocusedTimeInToday"
+                style="@style/SessionLibFontSecondaryBold.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:gravity="center"
+                android:minHeight="@dimen/_30sdp"
+                android:text="00:00:00"
+                android:textSize="@dimen/_25ssp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintTop_toBottomOf="@+id/txtMilestoneRewardSubTitle" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/mileStoneProgressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_5sdp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:overScrollMode="never"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtTotalFocusedTimeInToday"
+                sessionLib:itemCount="3"
+                sessionLib:listitem="@layout/session_lib_row_milestone" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/milestoneDetailsContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:constraint_referenced_ids="txtMilestoneRewardInfo,txtTotalFocusedTimeInToday,mileStoneProgressBar,txtMilestoneRewardSubTitle"
+                sessionLib:visibility="visible" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtEarningInGivvyCoins"
+                style="@style/SessionLibFontSecondaryBold.Number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="@dimen/_20ssp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@+id/txtPercentageLeftToCompleteGrowth"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                sessionLib:text="000,000,000" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtPercentageLeftToCompleteGrowth"
+                style="@style/SessionLibFontSecondaryBold.Field.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:gravity="center"
+                android:text="000%"
+                android:textAllCaps="true"
+                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                app:layout_constraintBottom_toTopOf="@+id/txtEarningPercentageInstruction"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtEarningPercentageInstruction"
+                style="@style/SessionLibFontSecondaryBold.Field.Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:gravity="center"
+                android:textAllCaps="true"
+                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                app:layout_constraintBottom_toTopOf="@+id/earningProgressBar"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintWidth_percent="0.75"
+                sessionLib:text="@string/session_lib_gain_coin_message" />
+
+            <com.support.play.module.foundation.views.stepprogress.SessionLibStageStepBar
+                android:id="@+id/earningProgressBar"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_11sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                android:background="@drawable/session_lib_earning_progress_background"
+                app:layout_constraintBottom_toTopOf="@+id/ivDoubleRevenueFeatureIcon"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintWidth_percent="0.75"
+                app:layout_goneMarginBottom="@dimen/_15sdp"
+                app:ssb_activeThumbDrawable="@drawable/session_lib_earning_progress_thumb"
+                app:ssb_animate="true"
+                app:ssb_animationDuration="500"
+                app:ssb_currentState="0,0"
+                app:ssb_filledThumbDrawable="@drawable/session_lib_earning_progress_thumb"
+                app:ssb_filledTrackDrawable="@drawable/session_lib_earning_progress_filled_track"
+                app:ssb_orientation="horizontal"
+                app:ssb_showThumbs="true"
+                app:ssb_stageStepConfig="1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"
+                app:ssb_thumbSize="@dimen/_8sdp"
+                app:ssb_unfilledThumbDrawable="@drawable/session_lib_earning_progress_thumb"
+                app:ssb_unfilledTrackColor="#00FECD35" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/contentBackground"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_minus10sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_marginBottom="@dimen/_minus20sdp"
+                android:background="@drawable/session_lib_double_revenue_background"
+                app:layout_constraintBottom_toBottomOf="@+id/buttonDoubleRevenue"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/txtDoubleRevenueFeatureTitle" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivDoubleRevenueFeatureIcon"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="@dimen/_92sdp"
+                android:layout_marginTop="@dimen/_minus42sdp"
+                app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+                app:layout_constraintTop_toTopOf="@+id/txtDoubleRevenueFeatureTitle"
+                sessionLib:src="@drawable/session_lib_double_revenue_referral_program" />
+
+            <include
+                layout="@layout/session_lib_chest_feature_item"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toTopOf="@+id/contentBackground" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtDoubleRevenueFeatureTitle"
+                style="@style/SessionLibFontSecondaryBold.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_2sdp"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:textAllCaps="true"
+                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                android:textSize="@dimen/_22ssp"
+                app:layout_constraintBottom_toTopOf="@id/txtDoubleRevenueFeatureSubTitle"
+                app:layout_constraintEnd_toStartOf="@+id/ivDoubleRevenueFeatureIcon"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_goneMarginBottom="@dimen/_10sdp"
+                sessionLib:text="Feature Title" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtDoubleRevenueFeatureSubTitle"
+                style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:textSize="@dimen/_8ssp"
+                android:visibility="visible"
+                app:layout_constraintBottom_toTopOf="@id/levelProgressBar"
+                app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueFeatureTitle"
+                app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
+                app:layout_goneMarginBottom="@dimen/_8sdp"
+                sessionLib:text="Feature Sub Title" />
+
+            <ProgressBar
+                android:id="@+id/levelProgressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_12sdp"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:progressDrawable="@drawable/session_lib_level_progressbar_drawable"
+                app:layout_constraintBottom_toTopOf="@+id/txtDoubleRevenueFeatureDescription"
+                app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueFeatureTitle"
+                app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
+                sessionLib:max="100"
+                sessionLib:progress="50" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtLevelProgressLabelStart"
+                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:gravity="start"
+                android:textAllCaps="true"
+                android:textSize="@dimen/_6ssp"
+                android:visibility="visible"
+                app:layout_constraintEnd_toStartOf="@+id/txtLevelProgressLabelCenter"
+                app:layout_constraintStart_toStartOf="@+id/levelProgressBar"
+                app:layout_constraintTop_toBottomOf="@+id/levelProgressBar"
+                app:layout_goneMarginBottom="@dimen/_8sdp"
+                sessionLib:text="0 min" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtLevelProgressLabelCenter"
+                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textAllCaps="true"
+                android:textSize="@dimen/_6ssp"
+                android:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="@+id/txtLevelProgressLabelStart"
+                app:layout_constraintEnd_toStartOf="@+id/txtLevelProgressLabelEnd"
+                app:layout_constraintStart_toEndOf="@+id/txtLevelProgressLabelStart"
+                app:layout_constraintTop_toTopOf="@+id/txtLevelProgressLabelStart"
+                app:layout_goneMarginBottom="@dimen/_8sdp"
+                sessionLib:text="3 min" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtLevelProgressLabelEnd"
+                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:gravity="end"
+                android:textAllCaps="true"
+                android:textSize="@dimen/_6ssp"
+                android:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="@+id/txtLevelProgressLabelStart"
+                app:layout_constraintEnd_toEndOf="@+id/levelProgressBar"
+                app:layout_constraintStart_toEndOf="@+id/txtLevelProgressLabelCenter"
+                app:layout_constraintTop_toTopOf="@+id/txtLevelProgressLabelStart"
+                app:layout_goneMarginBottom="@dimen/_8sdp"
+                sessionLib:text="5 min" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtDoubleRevenueFeatureDescription"
+                style="@style/SessionLibFontPrimaryRegular.TextColor.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_23sdp"
+                android:layout_marginBottom="@dimen/_7sdp"
+                android:lineSpacingMultiplier="1.05"
+                android:textSize="@dimen/_9ssp"
+                app:layout_constraintBottom_toTopOf="@id/buttonDoubleRevenue"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
+                sessionLib:text="@string/session_lib_demo_small" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonDoubleRevenue"
+                style="@style/Session.Lib.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_20sdp"
+                android:layout_marginBottom="@dimen/_20sdp"
+                android:minHeight="@dimen/_40sdp"
+                android:textSize="@dimen/_18ssp"
+                app:layout_constraintBottom_toTopOf="@id/buttonEndSession"
+                app:layout_constraintEnd_toEndOf="@+id/contentBackground"
+                app:layout_constraintStart_toStartOf="@+id/contentBackground"
+                sessionLib:text="Earn more"
+                sessionLib:visibility="visible" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/groupDoubleRevenueInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:constraint_referenced_ids="buttonDoubleRevenue,txtDoubleRevenueFeatureDescription,
+            txtDoubleRevenueFeatureSubTitle,txtDoubleRevenueFeatureTitle,contentBackground,
+            ivDoubleRevenueFeatureIcon,levelProgressBar,txtLevelProgressLabelStart,txtLevelProgressLabelCenter,txtLevelProgressLabelEnd"
+                sessionLib:visibility="visible" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/sessionDetailsContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:animateLayoutChanges="true"
+                android:background="@drawable/session_lib_content_slider"
+                android:paddingVertical="@dimen/_10sdp"
+                android:paddingStart="@dimen/_2sdp"
+                android:paddingEnd="@dimen/_8sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHeight_percent="0.45"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.Group
+                    android:id="@+id/groupSessionDetails"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    app:constraint_referenced_ids="txtSpentSessionTime,txtGCminingSpeedPerHour,txtTimeLeftForNextLevel,dot1,dot2,dot3,dot4,lblTimeLeftForNextLevel,txtPercentageLeftForNextLevel" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/buttonSessionInfo"
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    app:layout_constraintBottom_toTopOf="@+id/dot1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/session_lib_next" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/dot1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toTopOf="@+id/txtSpentSessionTime"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/buttonSessionInfo"
+                    app:srcCompat="@drawable/session_lib_separator_dot" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtSpentSessionTime"
+                    style="@style/SessionLibFontSecondaryBold.Number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_5sdp"
+                    android:drawableTop="@drawable/session_lib_timer"
+                    android:drawablePadding="@dimen/_5sdp"
+                    android:gravity="center"
+                    android:maxEms="8"
+                    android:maxLength="8"
+                    android:maxLines="1"
+                    android:minWidth="@dimen/_35sdp"
+                    android:text="00:00:00"
+                    android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                    android:textSize="@dimen/_8ssp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@+id/dot2"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dot1" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/dot2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toTopOf="@+id/txtGCminingSpeedPerHour"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtSpentSessionTime"
+                    app:srcCompat="@drawable/session_lib_separator_dot" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtGCminingSpeedPerHour"
+                    style="@style/SessionLibFontSecondaryBold.Number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableTop="@drawable/session_lib_speed"
+                    android:drawablePadding="@dimen/_5sdp"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minWidth="@dimen/_35sdp"
+                    android:text="00 GC/H "
+                    android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                    android:textSize="@dimen/_8ssp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@+id/dot3"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dot2" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/dot3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toTopOf="@+id/txtPercentageLeftForNextLevel"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtGCminingSpeedPerHour"
+                    app:srcCompat="@drawable/session_lib_separator_dot" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtPercentageLeftForNextLevel"
+                    style="@style/SessionLibFontSecondaryBold.Number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableTop="@drawable/session_lib_next_level_percentage"
+                    android:drawablePadding="@dimen/_5sdp"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minWidth="@dimen/_35sdp"
+                    android:text="000%"
+                    android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                    android:textSize="@dimen/_8ssp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@+id/dot4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dot3" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/dot4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toTopOf="@+id/txtTimeLeftForNextLevel"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPercentageLeftForNextLevel"
+                    app:srcCompat="@drawable/session_lib_separator_dot" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtTimeLeftForNextLevel"
+                    style="@style/SessionLibFontSecondaryBold.Number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:drawableTop="@drawable/session_lib_next_level"
+                    android:drawablePadding="@dimen/_5sdp"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minWidth="@dimen/_35sdp"
+                    android:text="00:00:00"
+                    android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                    android:textSize="@dimen/_8ssp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dot4" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/lblTimeLeftForNextLevel"
+                    style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:gravity="center"
+                    android:maxWidth="@dimen/_38sdp"
+                    android:text="@string/session_lib_next_level"
+                    android:textSize="@dimen/_6ssp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtTimeLeftForNextLevel" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonEndSession"
+                style="@style/Session.Lib.Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:minWidth="@dimen/_170sdp"
+                android:text="@string/session_lib_end_session"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintBottom_toTopOf="@+id/guidelineBottom"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guidelineStart"
+                app:layout_constraintVertical_bias="1.0" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include layout="@layout/session_lib_overlay_night_session" />
+
+        <include layout="@layout/session_lib_loading_view" />
+
+        <include layout="@layout/session_lib_end_session_dialog" />
+
+        <View
+            android:id="@+id/buttonMakeTransparent"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="@dimen/_35sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

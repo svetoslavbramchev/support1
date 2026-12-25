@@ -1,0 +1,24 @@
+<resources>
+    <string name="session_lib_app_name">Session Lib</string>
+    <string name="level">Tingkat</string>
+    <string name="ok">Ok</string>
+    <string name="ending_session">Mengakhiri sesi?</string>
+    <string name="session_ended_message">Terima kasih telah menghabiskan waktu bersama kami! Perjalanan Anda tidak berakhir di sini — kembali lagi segera untuk penemuan dan kesenangan yang lebih luar biasa. Kami tidak sabar untuk bertemu Anda lagi!</string>
+    <string name="session_end_message">Sesi selesai! Kami menantikan petualangan berikutnya. Sampai saat itu, tetap waspada, dan sampai jumpa di dunia segera!</string>
+    <string name="session_ended_title">Pertumbuhan yang dibebaskan, kekuatan yang tak terbendung!</string>
+    <string name="you_are_so_close">Anda sudah sangat dekat!</string>
+    <string name="continue_">Lanjutkan</string>
+    <string name="session_lib_exit">Keluar</string>
+    <string name="reward">Hadiah</string>
+    <string name="congrats">Selamat!</string>
+    <string name="close">Tutup</string>
+    <string name="language">Bahasa</string>
+    <string name="choose_preferred_languages">Pilih Bahasa yang Anda Inginkan</string>
+    <string name="session_lib_base_app">Aplikasi Dasar Session Lib</string>
+    <string name="lib_version">Versi perpustakaan:</string>
+    <string name="currently_ads_are_not_available">Saat ini iklan tidak tersedia</string>
+    <string name="user_name">Nama pengguna</string>
+    <string name="user_id">ID pengguna</string>
+    <string name="click_here_to_copy_user_id">Klik di sini untuk menyalin ID pengguna</string>
+    <string name="app_name">Nama aplikasi</string>
+</resources>

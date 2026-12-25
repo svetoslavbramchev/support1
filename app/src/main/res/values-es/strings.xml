@@ -1,0 +1,24 @@
+<resources>
+    <string name="session_lib_app_name">Biblioteca de Sesiones</string>
+    <string name="level">Nivel</string>
+    <string name="ok">Aceptar</string>
+    <string name="ending_session">¿Finalizar sesión?</string>
+    <string name="session_ended_message">¡Gracias por pasar tiempo con nosotros! Tu viaje no termina aquí, regresa pronto para más increíbles descubrimientos y diversión. ¡No podemos esperar a verte de nuevo!</string>
+    <string name="session_end_message">¡Sesión completa! Esperamos nuestra próxima aventura. ¡Hasta entonces, mantente alerta y nos vemos pronto en los reinos!</string>
+    <string name="session_ended_title">Crecimiento desatado, fuerza imparable!</string>
+    <string name="you_are_so_close">¡Estás tan cerca!</string>
+    <string name="continue_">Continuar</string>
+    <string name="session_lib_exit">Salir</string>
+    <string name="reward">Recompensa</string>
+    <string name="congrats">¡Felicidades!</string>
+    <string name="close">Cerrar</string>
+    <string name="language">Idioma</string>
+    <string name="choose_preferred_languages">Elige tu idioma preferido</string>
+    <string name="session_lib_base_app">Aplicación Base de Biblioteca de Sesiones</string>
+    <string name="lib_version">Versión de la biblioteca:</string>
+    <string name="currently_ads_are_not_available">Actualmente no hay anuncios disponibles</string>
+    <string name="user_name">Nombre de usuario</string>
+    <string name="user_id">ID de usuario</string>
+    <string name="click_here_to_copy_user_id">Haz clic aquí para copiar el ID de usuario</string>
+    <string name="app_name">Nombre de la aplicación</string>
+</resources>

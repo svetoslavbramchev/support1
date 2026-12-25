@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/_30sdp" />
+                    <solid android:color="#282727" />
+                </shape>
+            </item>
+
+            <item
+                android:bottom="1dp"
+                android:end="1dp"
+                android:start="1dp"
+                android:top="1dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/_30sdp" />
+                    <solid android:color="#BF000000" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:id="@android:id/background">
+        <scale
+            android:scaleWidth="100%"
+            android:useIntrinsicSizeAsMinimum="true">
+            <layer-list>
+                <item>
+                    <shape android:shape="rectangle">
+                        <corners android:radius="@dimen/_30sdp" />
+                        <solid android:color="@android:color/transparent" />
+                    </shape>
+                </item>
+                <item
+                    android:bottom="3dp"
+                    android:end="3dp"
+                    android:start="3dp"
+                    android:top="3dp">
+                    <shape android:shape="rectangle">
+                        <corners android:radius="@dimen/_30sdp" />
+                        <gradient
+                            android:angle="90"
+                            android:endColor="@color/sessionLibColorTertiary"
+                            android:startColor="@color/sessionLibColorTertiaryVariant" />
+                    </shape>
+                </item>
+                <item
+                    android:bottom="3dp"
+                    android:end="3dp"
+                    android:start="3dp"
+                    android:top="3dp">
+                    <shape android:shape="rectangle">
+                        <corners android:radius="@dimen/_30sdp" />
+                        <gradient
+                            android:angle="90"
+                            android:endColor="#40FFFFFF"
+                            android:startColor="#80000000" />
+                    </shape>
+                </item>
+                <item
+                    android:bottom="4dp"
+                    android:end="4dp"
+                    android:start="4dp"
+                    android:top="4dp">
+                    <shape android:shape="rectangle">
+                        <corners android:radius="@dimen/_30sdp" />
+                        <gradient
+                            android:angle="90"
+                            android:endColor="@color/sessionLibColorTertiary"
+                            android:startColor="@color/sessionLibColorTertiaryVariant" />
+                    </shape>
+                </item>
+            </layer-list>
+        </scale>
+    </item>
+</layer-list>

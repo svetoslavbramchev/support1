@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="config"
+            type="com.support.play.module.presentation.giveaway.model.SessionLibGiveAwayConfig" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        sessionLib:background="?attr/sessionLibBackground"
+        sessionLib:theme="@style/Session.Lib.Theme">
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:theme="@style/Theme.Session.TransparentFix">
+
+            <!-- AppBar -->
+            <com.google.android.material.appbar.AppBarLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent">
+
+                <!-- Collapsing Toolbar -->
+                <com.google.android.material.appbar.CollapsingToolbarLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:contentScrim="@android:color/transparent"
+                    app:layout_scrollFlags="scroll|exitUntilCollapsed"
+                    app:statusBarScrim="@android:color/transparent">
+
+                    <!-- Toolbar -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/toolbar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:layout_collapseMode="none">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtTitle"
+                            style="@style/SessionLibFontSecondaryBold.Title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_45sdp"
+                            android:gravity="center"
+                            android:textAllCaps="true"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            sessionLib:setValue="@{config.giveAwayAdditionalData.title}"
+                            sessionLib:text="Givvyway" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtDescription"
+                            style="@style/SessionLibFontPrimaryMedium.TextColor.Secondary"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_20sdp"
+                            android:gravity="center"
+                            android:text="@{config.giveAwayAdditionalData.getFormattedDescription(context)}"
+                            android:textSize="@dimen/_9ssp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/txtTitle"
+                            sessionLib:text="Refer a friend, earn $0.10 instantly, plus 15% of their lifetime earnings. Share with friends,watch rewards grow!" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/ivGiveaway"
+                            android:layout_width="0dp"
+                            android:layout_height="@dimen/_160sdp"
+                            android:layout_marginHorizontal="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:src="@drawable/session_lib_icon_give_away"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/listPastGiveaways" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/session_lib_rounded_border_drawable"
+                            android:paddingHorizontal="@dimen/_15sdp"
+                            android:paddingTop="@dimen/_5sdp"
+                            android:paddingBottom="@dimen/_8sdp"
+                            app:layout_constraintBottom_toBottomOf="@+id/ivGiveaway"
+                            app:layout_constraintEnd_toEndOf="@+id/ivGiveaway"
+                            app:layout_constraintStart_toStartOf="@+id/ivGiveaway">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtReferralUsers"
+                                style="@style/SessionLibFontSecondaryBold.Number"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="@dimen/_1sdp"
+                                android:gravity="center"
+                                android:minWidth="@dimen/_30sdp"
+                                android:textSize="@dimen/_14ssp"
+                                app:drawableTopCompat="@drawable/session_lib_referred_user"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                sessionLib:resizeDrawable="@{15}"
+                                sessionLib:setValue="@{config.currentGiveaway.currentEntries+``}"
+                                sessionLib:text="100" />
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_10sdp"
+                                android:layout_height="@dimen/_10sdp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toStartOf="@+id/txtGiveawayReward"
+                                app:layout_constraintStart_toEndOf="@+id/txtReferralUsers"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/session_lib_three_dot_vertical" />
+
+                            <com.support.play.module.foundation.views.GradientStrokeTextView
+                                android:id="@+id/txtGiveawayReward"
+                                style="@style/SessionLibFontBebasNeue.TextColor.Primary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:minWidth="@dimen/_60sdp"
+                                android:textSize="@dimen/_28ssp"
+                                app:layout_constraintEnd_toStartOf="@+id/txtReferralTickets"
+                                app:layout_constraintStart_toEndOf="@+id/txtReferralUsers"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:strokeColors="@array/strokeGradientTitle"
+                                app:strokeWidth="2dp"
+                                app:textColors="@array/textGradientTitle"
+                                sessionLib:setValue="@{config.currentGiveaway.prize}"
+                                sessionLib:text="$0.00" />
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_10sdp"
+                                android:layout_height="@dimen/_10sdp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toStartOf="@+id/txtReferralTickets"
+                                app:layout_constraintStart_toEndOf="@+id/txtGiveawayReward"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/session_lib_three_dot_vertical" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtReferralTickets"
+                                style="@style/SessionLibFontSecondaryBold.Number"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="@dimen/_1sdp"
+                                android:gravity="center"
+                                android:minWidth="@dimen/_30sdp"
+                                android:textSize="@dimen/_14ssp"
+                                app:drawableTopCompat="@drawable/session_lib_referral_tickets"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toEndOf="@+id/txtGiveawayReward"
+                                app:layout_constraintTop_toTopOf="parent"
+                                sessionLib:resizeDrawable="@{12}"
+                                sessionLib:setValue="@{config.currentGiveaway.userEntries+``}"
+                                sessionLib:text="100" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtGiveawayTimer"
+                                style="@style/SessionLibFontSecondaryBold.Field.Label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_minus3sdp"
+                                android:gravity="center"
+                                android:textAllCaps="true"
+                                android:textSize="@dimen/_10ssp"
+                                app:layout_constraintEnd_toEndOf="@+id/txtGiveawayReward"
+                                app:layout_constraintStart_toStartOf="@+id/txtGiveawayReward"
+                                app:layout_constraintTop_toBottomOf="@+id/txtGiveawayReward"
+                                sessionLib:setValue="@{@string/session_lib_time +`:`+config.currentGiveaway.getRemainingTime()}"
+                                sessionLib:text="Time: 12:32:07" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:id="@+id/listPastGiveawaysBackground"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_marginStart="@dimen/_minus15sdp"
+                            android:layout_marginTop="@dimen/_minus12sdp"
+                            android:layout_marginEnd="@dimen/_minus15sdp"
+                            android:layout_marginBottom="@dimen/_minus15sdp"
+                            android:background="@drawable/session_lib_giveaway_list_background"
+                            app:layout_constraintBottom_toBottomOf="@+id/listPastGiveaways"
+                            app:layout_constraintEnd_toEndOf="@+id/listPastGiveaways"
+                            app:layout_constraintStart_toStartOf="@+id/listPastGiveaways"
+                            app:layout_constraintTop_toTopOf="@+id/lblFinished" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/lblFinished"
+                            style="@style/SessionLibFontPrimaryBold.TextColor.Secondary"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_20sdp"
+                            android:gravity="center"
+                            android:text="@string/session_lib_finished"
+                            android:textSize="@dimen/_11ssp"
+                            app:layout_constraintEnd_toEndOf="@+id/listPastGiveaways"
+                            app:layout_constraintStart_toStartOf="@+id/listPastGiveaways"
+                            app:layout_constraintTop_toBottomOf="@+id/txtDescription"
+                            sessionLib:text="Finished" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/listPastGiveaways"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_25sdp"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:fadingEdgeLength="@dimen/_40sdp"
+                            android:orientation="horizontal"
+                            android:requiresFadingEdge="horizontal"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/lblFinished"
+                            sessionLib:itemCount="10"
+                            sessionLib:listitem="@layout/session_lib_row_give_away_winner" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/btnPreviousGiveaways"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="@+id/listPastGiveawaysBackground"
+                            app:layout_constraintStart_toStartOf="@+id/listPastGiveawaysBackground"
+                            app:layout_constraintTop_toTopOf="@+id/listPastGiveawaysBackground" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/btnNextGiveaways"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="0dp"
+                            app:layout_constraintBottom_toBottomOf="@+id/listPastGiveawaysBackground"
+                            app:layout_constraintEnd_toEndOf="@+id/listPastGiveawaysBackground"
+                            app:layout_constraintTop_toTopOf="@+id/listPastGiveawaysBackground" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/buttonClose"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:srcCompat="?attr/sessionLibIconClose" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <!-- Scrollable Content -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/session_lib_chest_details_background"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:paddingTop="@dimen/_20sdp"
+                android:paddingBottom="@dimen/_10sdp"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/lblVerifiedReferral"
+                    style="@style/SessionLibFontPrimarySemiBold.TextColor.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="@dimen/_10ssp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    sessionLib:setValue="@{config.giveAwayAdditionalData.labelVerifiedUser}"
+                    sessionLib:text="Those must be verified referrals." />
+
+                <View
+                    android:id="@+id/viewReferralCodeBackground"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginStart="@dimen/_minus8sdp"
+                    android:layout_marginTop="@dimen/_minus6sdp"
+                    android:layout_marginEnd="@dimen/_minus8sdp"
+                    android:layout_marginBottom="@dimen/_minus6sdp"
+                    android:background="@drawable/session_lib_referral_code_background"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtReferralCode"
+                    app:layout_constraintEnd_toEndOf="@+id/btnCopyCode"
+                    app:layout_constraintStart_toStartOf="@+id/lblReferralCode"
+                    app:layout_constraintTop_toTopOf="@+id/lblReferralCode" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/lblReferralCode"
+                    style="@style/SessionLibFontPrimarySemiBold.TextColor.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_15sdp"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:text="@string/session_lib_your_referral_code"
+                    android:textColor="@color/sessionLibColorTertiary"
+                    android:textSize="@dimen/_7ssp"
+                    app:layout_constraintEnd_toStartOf="@+id/btnCopyCode"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/lblVerifiedReferral" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtReferralCode"
+                    style="@style/SessionLibFontPrimaryBold.TextColor.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textSize="@dimen/_11ssp"
+                    app:layout_constraintEnd_toEndOf="@+id/lblReferralCode"
+                    app:layout_constraintStart_toStartOf="@+id/lblReferralCode"
+                    app:layout_constraintTop_toBottomOf="@+id/lblReferralCode"
+                    sessionLib:setValue="@{config.giveAwayAdditionalData.referralCode}"
+                    sessionLib:text="ABCDG47123" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/_10sdp"
+                    android:layout_height="@dimen/_10sdp"
+                    android:tint="@color/sessionLibColorTertiary"
+                    app:layout_constraintBottom_toBottomOf="@+id/viewReferralCodeBackground"
+                    app:layout_constraintEnd_toStartOf="@+id/btnCopyCode"
+                    app:layout_constraintStart_toEndOf="@+id/txtReferralCode"
+                    app:layout_constraintTop_toTopOf="@+id/viewReferralCodeBackground"
+                    app:srcCompat="@drawable/session_lib_three_dot_vertical" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btnCopyCode"
+                    style="@style/SessionLibFontPrimaryBold.TextColor.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_15sdp"
+                    android:gravity="center"
+                    android:maxWidth="@dimen/_65sdp"
+                    android:minWidth="@dimen/_55sdp"
+                    android:minHeight="@dimen/_25sdp"
+                    android:text="@string/session_lib_copy_code"
+                    android:textAllCaps="true"
+                    android:textColor="@color/sessionLibColorTertiary"
+                    android:textSize="@dimen/_7ssp"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtReferralCode"
+                    app:layout_constraintEnd_toStartOf="@+id/btnShareCode"
+                    app:layout_constraintStart_toEndOf="@+id/lblReferralCode"
+                    app:layout_constraintTop_toTopOf="@+id/lblReferralCode" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btnShareCode"
+                    style="@style/SessionLibFontSecondaryBold.Field.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:background="@drawable/session_lib_share_button_primary"
+                    android:drawablePadding="@dimen/_2sdp"
+                    android:gravity="center"
+                    android:minWidth="@dimen/_55sdp"
+                    android:padding="@dimen/_5sdp"
+                    android:text="@string/session_lib_share_code"
+                    android:textAllCaps="true"
+                    android:textSize="@dimen/_9ssp"
+                    app:drawableTopCompat="@drawable/session_lib_ic_share"
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintBottom_toBottomOf="@+id/viewReferralCodeBackground"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/viewReferralCodeBackground" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/viewSeparator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_8sdp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:background="@drawable/session_lib_line_separator"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewReferralCodeBackground" />
+
+                <include
+                    android:id="@+id/loadingLayout"
+                    layout="@layout/session_lib_loading_referral_user"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constrainedHeight="true"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewSeparator"
+                    app:layout_constraintVertical_bias="0.0" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtErrorMessage"
+                    style="@style/SessionLibFontPrimaryMedium.TextColor.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:minHeight="@dimen/_130sdp"
+                    android:paddingHorizontal="@dimen/_30sdp"
+                    android:textSize="@dimen/_11ssp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewSeparator" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/listGiveAwayFriends"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:background="@android:color/transparent"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:overScrollMode="never"
+                    android:paddingBottom="@dimen/_65sdp"
+                    android:scrollbars="none"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewSeparator"
+                    sessionLib:itemCount="20"
+                    sessionLib:listitem="@layout/session_lib_row_give_away_friend" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_100sdp"
+            android:background="@drawable/gradient_bottom_to_top_background"
+            android:backgroundTint="#151921"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInviteFriends"
+            style="@style/Session.Lib.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_15sdp"
+            android:paddingHorizontal="@dimen/_25sdp"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            sessionLib:setValue="@{config.giveAwayAdditionalData.buttonText}"
+            sessionLib:text="Invite Friends" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

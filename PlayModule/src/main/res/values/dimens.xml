@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="prominent_threshold">72dp</dimen>
+    <dimen name="shimmer_width_default">48dp</dimen>
+    <dimen name="shimmer_width_center_default">4dp</dimen>
+    <dimen name="default_thumb_size">20dp</dimen>
+    <dimen name="default_track_cross_axis_size">6dp</dimen>
+</resources>

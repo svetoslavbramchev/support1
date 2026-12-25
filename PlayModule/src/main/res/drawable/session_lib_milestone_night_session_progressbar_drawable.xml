@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@android:color/transparent" />
+                </shape>
+            </item>
+            <item
+                android:end="@dimen/_2sdp"
+                android:start="@dimen/_2sdp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#BF000000" />
+                </shape>
+            </item>
+            <item
+                android:height="1dp"
+                android:end="@dimen/_2sdp"
+                android:start="@dimen/_2sdp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#FF000000" />
+                </shape>
+            </item>
+            <item
+                android:height="1dp"
+                android:end="@dimen/_2sdp"
+                android:gravity="bottom"
+                android:start="@dimen/_2sdp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#FF666666" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:id="@android:id/progress">
+        <scale
+            android:scaleWidth="100%"
+            android:useIntrinsicSizeAsMinimum="true">
+            <layer-list>
+                <item>
+                    <shape android:shape="rectangle">
+                        <solid android:color="@android:color/transparent" />
+                    </shape>
+                </item>
+                <item
+                    android:bottom="@dimen/_2sdp"
+                    android:top="@dimen/_2sdp">
+                    <shape android:shape="rectangle">
+                        <solid android:color="@color/sessionLibColorNightSessionMilestone" />
+                    </shape>
+                </item>
+            </layer-list>
+        </scale>
+    </item>
+</layer-list>

@@ -1,0 +1,24 @@
+<resources>
+    <string name="session_lib_app_name">Session Lib</string>
+    <string name="level">Level</string>
+    <string name="ok">Ok</string>
+    <string name="ending_session">Sitzung beenden?</string>
+    <string name="session_ended_message">Danke, dass du Zeit mit uns verbracht hast! Deine Reise endet hier nicht – komm bald wieder für mehr tolle Entdeckungen und Spaß. Wir können es kaum erwarten, dich wiederzusehen!</string>
+    <string name="session_end_message">Sitzung abgeschlossen! Wir freuen uns auf unser nächstes Abenteuer. Bis dahin, bleib scharf und wir sehen uns bald wieder in den Reichen!</string>
+    <string name="session_ended_title">Freigesetztes Wachstum, unaufhaltsame Stärke!</string>
+    <string name="you_are_so_close">Du bist so nah!</string>
+    <string name="continue_">Fortfahren</string>
+    <string name="session_lib_exit">Beenden</string>
+    <string name="reward">Belohnung</string>
+    <string name="congrats">Glückwunsch!</string>
+    <string name="close">Schließen</string>
+    <string name="language">Sprache</string>
+    <string name="choose_preferred_languages">Wählen Sie Ihre bevorzugte Sprache</string>
+    <string name="session_lib_base_app">Session Lib Basis App</string>
+    <string name="lib_version">Bibliotheksversion:</string>
+    <string name="currently_ads_are_not_available">Derzeit keine Anzeigen verfügbar</string>
+    <string name="user_name">Benutzername</string>
+    <string name="user_id">Benutzer-ID</string>
+    <string name="click_here_to_copy_user_id">Klicken Sie hier, um die Benutzer-ID zu kopieren</string>
+    <string name="app_name">App-Name</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+    <item
+        android:id="@+id/navReferral"
+        android:enabled="true"
+        android:icon="@drawable/ic_nav_referral"
+        android:title="Referral" />
+
+    <item
+        android:id="@+id/navOffers"
+        android:enabled="true"
+        android:icon="@drawable/ic_nav_offers"
+        android:title="Offers" />
+
+    <item
+        android:id="@+id/navHome"
+        android:icon="@drawable/ic_nav_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/navWithdraw"
+        android:enabled="true"
+        android:icon="@drawable/ic_nav_withdraw"
+        android:title="Withdraw" />
+
+    <item
+        android:id="@+id/navProfile"
+        android:enabled="true"
+        android:icon="@drawable/ic_nav_profile"
+        android:title="Profile" />
+</menu>

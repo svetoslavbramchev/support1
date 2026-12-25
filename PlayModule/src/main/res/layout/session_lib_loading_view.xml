@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools"
+    android:id="@+id/layoutLoadingView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#80000000"
+    android:clickable="true"
+    android:focusable="true"
+    android:keepScreenOn="true"
+    android:visibility="gone"
+    sessionLib:background="?attr/sessionLibBackground"
+    sessionLib:theme="@style/Session.Lib.Theme"
+    sessionLib:visibility="gone">
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieLoadingView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:adjustViewBounds="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="w,1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.35"
+        app:layout_constraintWidth_percent="1.0"
+        app:lottie_autoPlay="false"
+        app:lottie_imageAssetsFolder="sessionlibhomepage/"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/session_lib_lottie_home_page"
+        app:lottie_repeatMode="reverse" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txtErrorMessage"
+        style="@style/SessionLibFontSecondaryBold.Sub.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_30sdp"
+        android:layout_marginTop="@dimen/_minus10sdp"
+        android:gravity="center"
+        android:text="@string/session_lib_loading"
+        android:textAllCaps="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/lottieLoadingView" />
+</androidx.constraintlayout.widget.ConstraintLayout>

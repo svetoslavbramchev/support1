@@ -1,0 +1,24 @@
+<resources>
+    <string name="session_lib_app_name">Сессия Либ</string>
+    <string name="level">Уровень</string>
+    <string name="ok">Ок</string>
+    <string name="ending_session">Закончить сессию?</string>
+    <string name="session_ended_message">Спасибо, что провели время с нами! Ваше путешествие не заканчивается здесь — возвращайтесь скоро для новых потрясающих открытий и веселья. Мы не можем дождаться, чтобы увидеть вас снова!</string>
+    <string name="session_end_message">Сессия завершена! С нетерпением ждем нашего следующего приключения. До тех пор оставайтесь на чеку, и скоро увидимся в мирах!</string>
+    <string name="session_ended_title">Развязанное развитие, неудержимая сила!</string>
+    <string name="you_are_so_close">Вы так близки!</string>
+    <string name="continue_">Продолжить</string>
+    <string name="session_lib_exit">Выход</string>
+    <string name="reward">Награда</string>
+    <string name="congrats">Поздравляем!</string>
+    <string name="close">Закрыть</string>
+    <string name="language">Язык</string>
+    <string name="choose_preferred_languages">Выберите предпочитаемый язык</string>
+    <string name="session_lib_base_app">Базовое приложение Session Lib</string>
+    <string name="lib_version">Версия библиотеки:</string>
+    <string name="currently_ads_are_not_available">В данный момент реклама недоступна</string>
+    <string name="user_name">Имя пользователя</string>
+    <string name="user_id">ID пользователя</string>
+    <string name="click_here_to_copy_user_id">Нажмите здесь, чтобы скопировать ID пользователя</string>
+    <string name="app_name">Название приложения</string>
+</resources>

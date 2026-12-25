@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.support.play.module.foundation.views.shimmerlayout.SessionLibShimmerLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:shimmer_angle="1"
+            app:shimmer_color="?attr/sessionLibColorShimmer"
+            app:shimmer_duration="1500"
+            app:shimmer_width="@dimen/_250sdp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_28sdp"
+                android:layout_marginHorizontal="@dimen/_10sdp"
+                android:adjustViewBounds="true"
+                app:srcCompat="@drawable/session_lib_loading_referral_user"
+                app:tint="?attr/sessionLibColorShimmerBase" />
+        </com.support.play.module.foundation.views.shimmerlayout.SessionLibShimmerLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

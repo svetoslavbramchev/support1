@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--Montserrat font style -->
+    <style name="SessionLibFontSecondaryBold">
+        <item name="android:fontFamily">@font/session_lib_secondary_font</item>
+        <item name="android:lineSpacingMultiplier">0.825</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="FontBebasNeue">
+        <item name="android:fontFamily">@font/session_lib_bebas_neue_regular</item>
+        <item name="android:lineSpacingMultiplier">0.75</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryBold">
+        <item name="android:fontFamily">@font/session_lib_primary_font_bold</item>
+        <item name="android:lineSpacingMultiplier">0.825</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="SessionLibFontPrimarySemiBold">
+        <item name="android:fontFamily">@font/session_lib_primary_font_semi_bold</item>
+        <item name="android:lineSpacingMultiplier">0.825</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryMedium">
+        <item name="android:fontFamily">@font/session_lib_primary_font_medium</item>
+        <item name="android:lineSpacingMultiplier">0.825</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryRegular">
+        <item name="android:fontFamily">@font/session_lib_primary_font_regular</item>
+        <item name="android:lineSpacingMultiplier">0.825</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+
+    <style name="SessionLibFontSecondaryBold.Title" parent="SessionLibFontSecondaryBold">
+        <item name="android:textColor">@color/sessionLibTextColorPrimary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:shadowColor">@color/sessionLibTextColorShadow</item>
+        <item name="android:paddingStart">@dimen/_5sdp</item>
+        <item name="android:paddingEnd">@dimen/_5sdp</item>
+        <item name="android:textSize">@dimen/_35ssp</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:shadowDx">2</item>
+        <item name="android:shadowDy">2</item>
+    </style>
+
+
+    <style name="SessionLibFontSecondaryBold.Sub.Title" parent="SessionLibFontSecondaryBold.Title">
+        <item name="android:textSize">@dimen/_22ssp</item>
+    </style>
+
+    <style name="SessionLibFontSecondaryBold.Field.Label" parent="SessionLibFontSecondaryBold.Title">
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+
+    <style name="SessionLibFontSecondaryBold.Number">
+        <item name="android:fontFamily">@font/session_lib_secondary_font</item>
+        <item name="android:textColor">@color/sessionLibTextColorPrimary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:shadowColor">@color/sessionLibTextColorShadow</item>
+        <item name="android:paddingStart">@dimen/_5sdp</item>
+        <item name="android:paddingEnd">@dimen/_5sdp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:shadowDx">2</item>
+        <item name="android:shadowDy">2</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryBold.TextColor.Primary" parent="SessionLibFontPrimaryBold">
+        <item name="android:textColor">@color/sessionLibTextColorPrimary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryBold.TextColor.Secondary" parent="SessionLibFontPrimaryBold">
+        <item name="android:textColor">@color/sessionLibTextColorSecondary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontPrimarySemiBold.TextColor.Primary" parent="SessionLibFontPrimarySemiBold">
+        <item name="android:textColor">@color/sessionLibTextColorPrimary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontPrimarySemiBold.TextColor.Secondary" parent="SessionLibFontPrimarySemiBold">
+        <item name="android:textColor">@color/sessionLibTextColorSecondary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryMedium.TextColor.Primary" parent="SessionLibFontPrimaryMedium">
+        <item name="android:textColor">@color/sessionLibTextColorPrimary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryMedium.TextColor.Secondary" parent="SessionLibFontPrimaryMedium">
+        <item name="android:textColor">@color/sessionLibTextColorSecondary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryRegular.TextColor.Primary" parent="SessionLibFontPrimaryRegular">
+        <item name="android:textColor">@color/sessionLibTextColorPrimary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontPrimaryRegular.TextColor.Secondary" parent="SessionLibFontPrimaryRegular">
+        <item name="android:textColor">@color/sessionLibTextColorSecondary</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorHint</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontBebasNeue.TextColor.Primary" parent="FontBebasNeue">
+        <item name="android:textColor">@color/sessionLibColorWhite</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorGreyLight</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="SessionLibFontBebasNeue.TextColor.Secondary" parent="FontBebasNeue">
+        <item name="android:textColor">@color/sessionLibTextColorGreyLight</item>
+        <item name="android:textColorHint">@color/sessionLibTextColorGreyDark</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+</resources>

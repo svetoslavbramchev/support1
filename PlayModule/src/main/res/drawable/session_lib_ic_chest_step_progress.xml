@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="76dp"
+    android:height="16dp"
+    android:viewportWidth="76"
+    android:viewportHeight="16">
+    <path
+        android:fillAlpha="0.20"
+        android:fillColor="@color/sessionLibColorTertiary"
+        android:pathData="M8.085,7.601L0,15.201V11.137L3.762,7.601L0,4.063V0L8.085,7.601Z" />
+    <path
+        android:fillAlpha="0.30"
+        android:fillColor="@color/sessionLibColorTertiary"
+        android:pathData="M19.327,7.601L11.242,15.201V11.137L15.004,7.601L11.242,4.063V0L19.327,7.601Z" />
+    <path
+        android:fillAlpha="0.40"
+        android:fillColor="@color/sessionLibColorTertiary"
+        android:pathData="M30.608,7.601L22.523,15.201V11.137L26.285,7.601L22.523,4.063V0L30.608,7.601Z" />
+    <path
+        android:fillAlpha="0.50"
+        android:fillColor="@color/sessionLibColorTertiary"
+        android:pathData="M41.843,7.601L33.758,15.201V11.136L37.52,7.601L33.758,4.064V0L41.843,7.601Z" />
+    <path
+        android:fillAlpha="0.65"
+        android:fillColor="@color/sessionLibColorTertiary"
+        android:pathData="M53.124,7.601L45.039,15.201V11.137L48.801,7.601L45.039,4.063V0L53.124,7.601Z" />
+    <path
+        android:fillAlpha="0.80"
+        android:fillColor="@color/sessionLibColorTertiary"
+        android:pathData="M64.359,7.601L56.273,15.201V11.137L60.035,7.601L56.273,4.063V0L64.359,7.601Z" />
+    <path
+        android:fillColor="@color/sessionLibColorTertiary"
+        android:pathData="M75.64,7.601L67.555,15.201V11.136L71.316,7.601L67.555,4.064V0L75.64,7.601Z" />
+</vector>

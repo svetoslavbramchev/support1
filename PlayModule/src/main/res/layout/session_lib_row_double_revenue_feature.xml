@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools"
+    android:id="@+id/layoutContent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="0dp" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineEnd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="0dp" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineTop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="0dp" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineBottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_end="0dp" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/contentBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginTop="0dp"
+        android:layout_marginEnd="@dimen/_2sdp"
+        android:layout_marginBottom="0dp"
+        android:background="@drawable/session_lib_double_revenue_background"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivDoubleRevenueFeatureIcon"
+        android:layout_width="@dimen/_100sdp"
+        android:layout_height="@dimen/_92sdp"
+        app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+        app:layout_constraintTop_toTopOf="@+id/guideLineTop"
+        sessionLib:src="@drawable/session_lib_double_revenue_referral_program" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txtDoubleRevenueFeatureTitle"
+        style="@style/SessionLibFontSecondaryBold.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:textAllCaps="true"
+        android:textColor="@color/sessionLibTextColorPrimaryInverse"
+        android:textSize="@dimen/_22ssp"
+        app:layout_constraintEnd_toStartOf="@+id/ivDoubleRevenueFeatureIcon"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/guideLineStart"
+        app:layout_constraintTop_toBottomOf="@+id/guideLineTop"
+        sessionLib:text="Feature Title" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txtDoubleRevenueFeatureSubTitle"
+        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/_8ssp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueFeatureTitle"
+        app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
+        app:layout_constraintTop_toBottomOf="@+id/txtDoubleRevenueFeatureTitle"
+        sessionLib:text="Feature Sub Title" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/session_lib_horizontal_dot_separator"
+        android:tint="@color/sessionLibColorWhite"
+        app:layout_constraintBottom_toTopOf="@+id/txtDoubleRevenueFeatureDescription"
+        app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueFeatureTitle"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
+        app:layout_constraintTop_toBottomOf="@+id/txtDoubleRevenueFeatureSubTitle" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txtDoubleRevenueFeatureDescription"
+        style="@style/SessionLibFontPrimaryRegular.TextColor.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:lineSpacingMultiplier="1.05"
+        android:textSize="@dimen/_9ssp"
+        app:layout_constraintBottom_toTopOf="@+id/buttonDoubleRevenue"
+        app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueFeatureTitle"
+        app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
+        app:layout_constraintTop_toBottomOf="@+id/txtDoubleRevenueFeatureSubTitle"
+        app:layout_goneMarginBottom="@dimen/_12sdp"
+        sessionLib:text="@string/session_lib_demo_small" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barrierHeaderContent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="txtDoubleRevenueFeatureDescription,ivDoubleRevenueFeatureIcon" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonDoubleRevenue"
+        style="@style/Session.Lib.Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_20sdp"
+        android:minHeight="@dimen/_40sdp"
+        app:layout_constraintBottom_toTopOf="@id/guideLineBottom"
+        app:layout_constraintEnd_toEndOf="@+id/contentBackground"
+        app:layout_constraintStart_toStartOf="@+id/contentBackground"
+        app:layout_constraintTop_toBottomOf="@+id/barrierHeaderContent"
+        sessionLib:text="Earn more"
+        sessionLib:visibility="visible" />
+</androidx.constraintlayout.widget.ConstraintLayout>

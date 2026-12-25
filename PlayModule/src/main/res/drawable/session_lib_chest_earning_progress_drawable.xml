@@ -1,0 +1,22 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Full Background -->
+    <item android:id="@android:id/background">
+        <inset>
+            <bitmap
+                android:gravity="fill"
+                android:src="@drawable/session_lib_chest_earning_normal_background" />
+        </inset>
+    </item>
+    <!-- Progress (Inset so icons are safe) -->
+    <item android:id="@android:id/progress">
+        <clip
+            android:clipOrientation="horizontal"
+            android:gravity="left">
+            <inset>
+                <bitmap
+                    android:gravity="fill"
+                    android:src="@drawable/session_lib_chest_earning_progress_background" />
+            </inset>
+        </clip>
+    </item>
+</layer-list>

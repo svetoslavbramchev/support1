@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="colorPrimary">#181c25</color>
+    <color name="colorPrimaryLight">#505F75</color>
+    <color name="colorPrimaryVariant">#141821</color>
+    <color name="colorPrimaryDarker">#0A0C10</color>
+
+    <color name="colorTertiary">#FEB91A</color>
+    <color name="colorTertiaryVariant">#FD2F0D</color>
+
+    <color name="colorTextPrimary">#FFFFFF</color>
+    <color name="colorTextSecondary">#F2F1F1</color>
+
+    <color name="colorGrey">#C8C6C6</color>
+    <color name="colorNavigationBar">#01000000</color>
+    <color name="colorBlack">#FF000000</color>
+    <color name="colorWhite">#FFFFFFFF</color>
+
+    <color name="colorGraphStart">#FD2F0D</color>
+    <color name="colorGraphEnd">#FEB91A</color>
+    <color name="colorGraphStrokeStart">#AF350E</color>
+    <color name="colorGraphStrokeEnd">#FCD482</color>
+    <color name="colorStroke">#313340</color>
+    <color name="colorStrokeDark">#111119</color>
+    <color name="colorRipple">#26000000</color>
+    <color name="colorEditTextBg">#0d0f1b</color>
+    <color name="colorWindowBackground">#151520</color>
+</resources>

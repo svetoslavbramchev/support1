@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.Session.Lib" parent="Theme.Material3.Light.NoActionBar">
+       <!-- <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
+        <item name="colorOnPrimary">@color/colorWhite</item>
+        &lt;!&ndash; Secondary brand color. &ndash;&gt;
+        <item name="colorSecondary">@color/colorTertiary</item>
+        <item name="colorSecondaryVariant">@color/colorTertiaryVariant</item>
+        <item name="colorOnSecondary">@color/colorSecondary</item>
+        &lt;!&ndash; Status bar color. &ndash;&gt;
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        &lt;!&ndash; change navigation bar color &ndash;&gt;
+        <item name="android:navigationBarColor">@color/colorNavigationBar</item>
+        <item name="android:windowLightStatusBar" tools:ignore="NewApi">false</item>
+        <item name="android:windowLightNavigationBar" tools:ignore="NewApi">false</item>
+
+        <item name="android:windowBackground">@drawable/window_background</item>
+        <item name="android:windowAnimationStyle">@style/ActivityAnimation</item>
+        &lt;!&ndash; Customize your theme here. &ndash;&gt;
+        <item name="android:fontFamily">@font/montserrat_medium</item>-->
+    </style>
+
+    <style name="Theme.Session.TransparentFix" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+</resources>

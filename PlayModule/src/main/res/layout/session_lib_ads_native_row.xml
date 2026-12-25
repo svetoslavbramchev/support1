@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <com.facebook.ads.NativeAdLayout
+        android:id="@+id/native_ad_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/_5sdp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/_minus6sdp"
+                android:layout_marginTop="@dimen/_minus5sdp"
+                android:layout_marginEnd="@dimen/_minus6sdp"
+                android:layout_marginBottom="@dimen/_minus5sdp"
+                android:background="@drawable/session_lib_night_session_native_ad_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/media_view_holder"
+                app:layout_constraintStart_toStartOf="@+id/media_view_holder"
+                app:layout_constraintTop_toTopOf="@+id/media_view_holder" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/media_view_holder"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_100sdp"
+                android:layout_margin="@dimen/_6sdp"
+                android:elevation="0dp"
+                app:cardBackgroundColor="#33FFFFFF"
+                app:cardCornerRadius="@dimen/_12sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:strokeColor="@android:color/transparent"
+                app:strokeWidth="0dp">
+
+                <com.facebook.ads.MediaView
+                    android:id="@+id/media_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cta"
+                style="@style/Session.Lib.Button.Glass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:background="@drawable/session_lib_rounded_corner_white"
+                android:backgroundTint="@android:color/black"
+                android:gravity="center"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="@dimen/_10sdp"
+                android:paddingTop="@dimen/_2sdp"
+                android:paddingEnd="@dimen/_10sdp"
+                android:paddingBottom="@dimen/_2sdp"
+                android:textSize="@dimen/_8ssp"
+                app:layout_constraintBottom_toBottomOf="@+id/media_view_holder"
+                app:layout_constraintEnd_toEndOf="@+id/media_view_holder"
+                tools:text="@string/session_lib_installed" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/adAttributionView"
+                style="@style/SessionLibFontBebasNeue.TextColor.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:background="@drawable/session_lib_rounded_corner_white"
+                android:backgroundTint="#80000000"
+                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_1sdp"
+                android:text="AD"
+                android:textSize="@dimen/_8ssp"
+                app:layout_constraintStart_toStartOf="@+id/media_view_holder"
+                app:layout_constraintTop_toTopOf="@+id/media_view_holder" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/primary"
+                style="@style/SessionLibFontBebasNeue.TextColor.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:gravity="center"
+                android:text="@string/session_lib_loading_content"
+                android:textSize="@dimen/_12ssp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/media_view_holder"
+                app:layout_constraintWidth_percent="0.6" />
+
+            <LinearLayout
+                android:id="@+id/ad_choices_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_2sdp"
+                android:gravity="start|bottom"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="@+id/media_view_holder"
+                app:layout_constraintTop_toTopOf="@+id/primary" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/body"
+                style="@style/SessionLibFontBebasNeue.TextColor.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:text="@string/session_lib_loading_sponsored_content"
+                android:textSize="@dimen/_7ssp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/primary" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.facebook.ads.NativeAdLayout>
+</layout>

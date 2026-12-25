@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/_4sdp"
+    android:paddingBottom="@dimen/_4sdp">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtMilestoneStepName"
+        style="@style/SessionLibFontBebasNeue.TextColor.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/go_to_next_step"
+        android:textSize="@dimen/_9ssp"
+        app:layout_constraintEnd_toEndOf="@+id/ivMilestoneStepIndicator"
+        app:layout_constraintStart_toStartOf="@+id/ivMilestoneStepIndicator"
+        app:layout_constraintTop_toTopOf="parent"
+        sessionLib:text="1h" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivMilestoneStepIndicatorBackground"
+        android:layout_width="@dimen/_27sdp"
+        android:layout_height="@dimen/_27sdp"
+        android:layout_marginStart="@dimen/_minus3sdp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:src="@drawable/session_lib_milestone_night_session_step_unfilled_center"
+        app:layout_constraintStart_toEndOf="@+id/milestoneProgress"
+        app:layout_constraintTop_toBottomOf="@+id/txtMilestoneStepName" />
+
+    <ProgressBar
+        android:id="@+id/milestoneProgress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_14sdp"
+        android:max="3600"
+        android:paddingVertical="@dimen/_2sdp"
+        android:progress="1800"
+        android:progressDrawable="@drawable/session_lib_milestone_night_session_progressbar_drawable"
+        app:layout_constraintBottom_toBottomOf="@+id/ivMilestoneStepIndicator"
+        app:layout_constraintEnd_toStartOf="@+id/ivMilestoneStepIndicatorBackground"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/ivMilestoneStepIndicator"
+        app:layout_constraintWidth_percent="0.67" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivMilestoneStepIndicator"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="2dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/session_lib_milestone_night_session_step_completed"
+        app:layout_constraintBottom_toBottomOf="@+id/ivMilestoneStepIndicatorBackground"
+        app:layout_constraintEnd_toEndOf="@+id/ivMilestoneStepIndicatorBackground"
+        app:layout_constraintStart_toStartOf="@+id/ivMilestoneStepIndicatorBackground"
+        app:layout_constraintTop_toTopOf="@+id/ivMilestoneStepIndicatorBackground" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtMilestoneStepReward"
+        style="@style/SessionLibFontBebasNeue.TextColor.Primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:gravity="center"
+        android:maxLength="8"
+        android:minWidth="@dimen/_30sdp"
+        android:textSize="@dimen/_8ssp"
+        app:layout_constraintEnd_toEndOf="@+id/ivMilestoneStepIndicatorBackground"
+        app:layout_constraintStart_toStartOf="@+id/ivMilestoneStepIndicatorBackground"
+        app:layout_constraintTop_toBottomOf="@+id/ivMilestoneStepIndicatorBackground"
+        sessionLib:text="$00.0005" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+

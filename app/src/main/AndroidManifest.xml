@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".Controller"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/session_lib_app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SessionLib"
+        android:networkSecurityConfig="@xml/app_network_config"
+        tools:ignore="LockedOrientationActivity,DiscouragedApi"
+        tools:replace="android:label,android:networkSecurityConfig"
+        tools:targetApi="31">
+        <activity
+            android:name=".presentation.activity.MainActivity"
+            android:autoRemoveFromRecents="true"
+            android:configChanges="locale|layoutDirection|screenLayout"
+            android:excludeFromRecents="false"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <action android:name="com.rent.ACTION_MIGRATION" />
+                <action android:name="com.rent.ACTION_CLOSE" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="https" />
+                <data android:pathPrefix="/policePatrol/" />
+                <data android:host="app-earnings-link.com" />
+                <data android:host="dynamic-universal-link-567a0b6a1e8c.herokuapp.com" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.activity.LandingActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <activity
+            android:name=".presentation.activity.GameActivity"
+            android:exported="true"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <!-- Facebook meta -->
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="1867793547348356" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="73c8e57222c9b70da0fb9cbcdca178a5" />
+
+        <activity
+            android:name="com.facebook.FacebookActivity"
+            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+            android:label="@string/app_name" />
+
+        <activity
+            android:name="com.facebook.CustomTabActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="fb1867793547348356" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

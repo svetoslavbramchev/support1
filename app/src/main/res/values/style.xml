@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <!-- Styles for Bottom Sheet Dialog  -->
+    <style name="BottomSheetModal" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="BottomSheetDialogStyle" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="android:windowBackground">@drawable/window_background</item>
+        <item name="android:windowSoftInputMode">adjustResize|stateHidden</item>
+        <item name="bottomSheetStyle">@style/BottomSheetModal</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/colorNavigationBar</item>
+    </style>
+
+    <style name="Session.Lib.Theme" parent="SessionLibTheme">
+        <item name="sessionLibBackground">@drawable/session_lib_window_background</item>
+        <item name="sessionLibSmallViewBackground">@drawable/session_lib_small_view_background
+        </item>
+        <item name="sessionLibIconClose">@drawable/session_lib_close</item>
+        <item name="sessionLibIconLogo">@drawable/session_lib_app_logo</item>
+    </style>
+</resources>

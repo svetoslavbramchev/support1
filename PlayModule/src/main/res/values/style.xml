@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Session.Lib.Dialog.Animation" parent="">
+        <item name="android:windowEnterAnimation">@anim/session_lib_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/session_lib_dialog_exit</item>
+    </style>
+
+    <style name="Session.Lib.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:minHeight">@dimen/_45sdp</item>
+        <item name="android:minWidth">@dimen/_125sdp</item>
+        <item name="android:textSize">@dimen/_24ssp</item>
+        <item name="android:paddingTop">@dimen/_4sdp</item>
+        <item name="android:paddingBottom">@dimen/_7sdp</item>
+        <item name="android:paddingStart">@dimen/_20sdp</item>
+        <item name="android:paddingEnd">@dimen/_20sdp</item>
+        <item name="android:textColor">@color/sessionLibColorWhite</item>
+        <item name="android:fontFamily">@font/session_lib_secondary_font</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/session_lib_button_primary</item>
+        <item name="android:shadowColor">@color/sessionLibTextColorShadow</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:shadowDx">2</item>
+        <item name="android:shadowDy">2</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Session.Lib.Button.Primary.Small" parent="Session.Lib.Button.Primary">
+        <item name="android:minHeight">@dimen/_32sdp</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
+        <item name="android:background">@drawable/session_lib_button_primary_small</item>
+    </style>
+
+    <style name="Session.Lib.Button.Glass" parent="Session.Lib.Button.Primary">
+        <item name="android:background">@drawable/session_lib_button_glass_effect</item>
+        <item name="android:fontFamily">@font/session_lib_bebas_neue_regular</item>
+        <item name="android:shadowColor">@android:color/transparent</item>
+        <item name="android:paddingTop">@dimen/_5sdp</item>
+        <item name="android:paddingBottom">@dimen/_5sdp</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+
+    <style name="SessionLibProgressBar">
+        <item name="android:layout_width">@dimen/_80sdp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="trackThickness">@dimen/_3sdp</item>
+        <item name="trackCornerRadius">@dimen/_3sdp</item>
+        <item name="trackColor">@color/sessionLibTextColorShadow</item>
+        <item name="indicatorColor">@color/sessionLibColorTertiary</item>
+        <item name="indicatorDirectionLinear">startToEnd</item>
+        <item name="android:indeterminate">true</item>
+        <item name="android:backgroundTint">@color/sessionLibTextColorShadow</item>
+        <item name="android:background">@drawable/session_lib_rounded_corner_white</item>
+        <item name="android:padding">1dp</item>
+    </style>
+
+    <style name="SessionLibBottomSheetModal" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="SessionLibBottomSheetDialogStyle" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/SessionLibBottomSheetModal</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">?attr/sessionLibBackground</item>
+        <item name="android:navigationBarColor">#01000000</item>
+        <item name="android:backgroundDimAmount">0.0</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowSoftInputMode">adjustResize|stateHidden</item>
+    </style>
+
+    <style name="SessionLibTheme" parent="Theme.Session.Lib">
+        <item name="sessionLibBackground">@drawable/session_lib_window_background</item>
+        <item name="sessionLibSmallViewBackground">@drawable/session_lib_small_view_background</item>
+        <item name="sessionLibIconClose">@drawable/session_lib_close</item>
+        <item name="sessionLibIconLogo">@drawable/session_lib_app_logo</item>
+        <item name="sessionLibIconEndSession">@drawable/session_lib_icon_end_session</item>
+        <item name="sessionLibIconReward">@drawable/session_lib_icon_reward</item>
+        <item name="sessionLibIconMilestoneReward">?attr/sessionLibIconReward</item>
+        <item name="sessionLibIconLevelUp">@drawable/session_lib_level_up</item>
+        <item name="sessionLibIconNightSessionLevelUp">?attr/sessionLibIconLevelUp</item>
+        <item name="sessionLibIconRevenueEarnMore">@drawable/session_lib_double_revenue_earn_more</item>
+        <item name="sessionLibIconRevenueDownloadFeature">@drawable/session_lib_double_revenue_download_feature</item>
+        <item name="sessionLibIconRevenueReferralProgram">@drawable/session_lib_double_revenue_referral_program</item>
+
+        <item name="sessionLibSeparator">@drawable/session_lib_separator_dot</item>
+        <item name="sessionLibHighlightPrimaryColor">@color/sessionLibTextColorPrimary</item>
+        <item name="sessionLibHighlightSecondaryColor">@color/sessionLibTextColorPrimaryInverse</item>
+        <item name="sessionLibNightSessionBackground">@drawable/session_lib_night_session_background</item>
+        <item name="sessionLibNightSessionListBackground">@drawable/session_lib_night_session_list_background</item>
+        <item name="sessionLibNightSessionIconChargeUp">@drawable/session_lib_night_session_charge_up</item>
+        <item name="sessionLibNightSessionIconDoubleEarning">@drawable/session_lib_night_session_double_earning</item>
+        <item name="sessionLibHighlightBoldFontFamily">@font/session_lib_primary_font_bold</item>
+        <item name="sessionLibNewAppsListBackground">@drawable/session_lib_new_app_background</item>
+
+        <item name="sessionLibColorGradientStart">#FEB91A</item>
+        <item name="sessionLibColorGradientEnd">#FD2F0D</item>
+        <item name="sessionLibColorGradientStrokeStart">#FCD482</item>
+        <item name="sessionLibColorGradientStrokeEnd">#AF350E</item>
+
+        <item name="sessionLibColorShimmer">#000000</item>
+        <item name="sessionLibColorShimmerBase">#26FFFFFF</item>
+        <item name="sessionLibChestUnavailable">@drawable/session_lib_chest_unavailable</item>
+    </style>
+
+    <style name="Session.Lib.Theme" parent="SessionLibTheme"/>
+
+    <style name="Monetization.Lib.Theme" parent="MonetizationConfigTheme"/>
+
+
+    <style name="ShapeAppearance.Shape.Corner.Apps" parent="">
+        <item name="cornerFamily">?attr/shapeCornerFamily</item>
+        <item name="cornerSize">@dimen/_8sdp</item>
+    </style>
+</resources>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.support.play.module.presentation.giveaway.model.SessionLibGiveAway" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="@dimen/_65sdp"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtWinningAmount"
+            style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_5sdp"
+            android:gravity="center_horizontal"
+            android:singleLine="true"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            sessionLib:setValue="@{data.prize}"
+            sessionLib:text="$20" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtWinningDate"
+            style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:singleLine="true"
+            android:textColor="@color/sessionLibColorTertiary"
+            android:textSize="@dimen/_7ssp"
+            app:layout_constraintEnd_toEndOf="@+id/txtWinningAmount"
+            app:layout_constraintStart_toStartOf="@+id/txtWinningAmount"
+            app:layout_constraintTop_toBottomOf="@+id/txtWinningAmount"
+            sessionLib:setValue="@{data.getWinningDate()}"
+            sessionLib:text="04/25/24" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/txtWinnerName"
+            style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="marquee"
+            android:gravity="center_horizontal"
+            android:isSelected="@{true}"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:singleLine="true"
+            android:textSize="@dimen/_7ssp"
+            app:layout_constraintEnd_toEndOf="@+id/txtWinningAmount"
+            app:layout_constraintStart_toStartOf="@+id/txtWinningAmount"
+            app:layout_constraintTop_toBottomOf="@+id/txtWinningDate"
+            sessionLib:setValue="@{data.winnerName}"
+            sessionLib:text="John Smith" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/viewSeparator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:tint="@color/sessionLibColorTertiary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/session_lib_three_dot_vertical" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

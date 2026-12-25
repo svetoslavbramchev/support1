@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="chestConfig"
+            type="com.support.play.module.presentation.chest.model.SessionLibChestConfig" />
+
+        <variable
+            name="nightSession"
+            type="com.support.play.module.presentation.nightsession.model.SessionLibNightSessionConfig" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateLayoutChanges="true"
+        sessionLib:background="?attr/sessionLibBackground"
+        sessionLib:theme="@style/Session.Lib.Theme">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/layoutContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guidelineTop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintGuide_begin="@dimen/_15sdp"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guidelineStart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintGuide_begin="@dimen/_15sdp"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guidelineEnd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintGuide_end="@dimen/_15sdp"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guidelineBottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintGuide_end="@dimen/_15sdp"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/layoutHeader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_minus6sdp"
+                    android:background="@drawable/session_lib_chest_details_background"
+                    android:clipToPadding="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/buttonClose"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:visibility="visible"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="?attr/sessionLibIconClose"
+                        sessionLib:visibility="visible" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/dividerTop1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="1dp"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:background="@drawable/session_lib_line_separator"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/buttonClose" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestName"
+                        style="@style/SessionLibFontSecondaryBold.Sub.Title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        app:layout_constraintEnd_toStartOf="@+id/txtRemainingTime"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/dividerTop1"
+                        sessionLib:setValue="@{chestConfig.chestRewardData.getCurrentChestName(``)}"
+                        sessionLib:text="Rare Chest" />
+
+                    <com.support.play.module.foundation.views.SubTitleMaterialButton
+                        android:id="@+id/txtRemainingTime"
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:gravity="start"
+                        android:isVisible="@{!chestConfig.chestRewardData.chestClaimedToday}"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="@dimen/_10sdp"
+                        android:paddingEnd="@dimen/_10sdp"
+                        android:textSize="@dimen/_12ssp"
+                        app:icon="@drawable/session_lib_ic_clock"
+                        app:iconGravity="start"
+                        app:iconPadding="@dimen/_5sdp"
+                        app:iconTint="@null"
+                        app:layout_constraintBottom_toBottomOf="@+id/txtChestName"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/txtChestName"
+                        app:smb_subtitleAllCaps="false"
+                        app:smb_subtitleFont="@font/session_lib_primary_font_medium"
+                        app:smb_subtitleTextColor="@color/sessionLibColorTertiary"
+                        app:smb_subtitleTextSize="@dimen/_6ssp"
+                        sessionLib:setSubTitle="@{chestConfig.textLabel5}"
+                        sessionLib:setValue="@{chestConfig.chestRewardData.remainingTime}"
+                        sessionLib:text="3h 54m" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/dividerTop2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="1dp"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:background="@drawable/session_lib_line_separator"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestName" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/lblTotalSpendTime"
+                        style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_15sdp"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:gravity="center"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_8ssp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/dividerTop2"
+                        sessionLib:setValue="@{chestConfig.headerLabel}"
+                        sessionLib:text="Total Time" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtTotalSpendTime"
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textAllCaps="true"
+                        android:textSize="@dimen/_25ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintTop_toBottomOf="@+id/lblTotalSpendTime"
+                        sessionLib:setValue="@{chestConfig.chestRewardData.showTimeAndEarning()}"
+                        sessionLib:text="3h 54m" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtTotalSpendTimeInfo"
+                        style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_9ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintTop_toBottomOf="@+id/txtTotalSpendTime"
+                        sessionLib:setValue="@{chestConfig.earningInstruction}"
+                        sessionLib:text="Keep playing to unlock!" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivChestImage"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_120sdp"
+                        android:adjustViewBounds="true"
+                        android:isSelected="@{chestConfig.chestClaimedToday}"
+                        app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintTop_toBottomOf="@+id/txtTotalSpendTimeInfo"
+                        sessionLib:imageResource="@{chestConfig.chestRewardData.getCurrentChestImage()}"
+                        sessionLib:setBouncingEffect="@{true}"
+                        sessionLib:srcCompat="@drawable/session_lib_ic_chest_rare" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtReward"
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:isInvisible="@{chestConfig.chestClaimedToday}"
+                        android:textSize="@dimen/_12ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintTop_toBottomOf="@+id/ivChestImage"
+                        sessionLib:setValue="@{chestConfig.chestRewardData.estimatedReward}"
+                        sessionLib:text="$0.01 – $0.05" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_2sdp"
+                        android:drawableBottom="@drawable/session_lib_circle_dot"
+                        android:drawablePadding="@dimen/_2sdp"
+                        android:text="0h"
+                        android:textSize="@dimen/_10ssp"
+                        app:layout_constraintBottom_toTopOf="@+id/levelProgressBar"
+                        app:layout_constraintStart_toStartOf="@+id/levelProgressBar"
+                        app:textAllCaps="true"
+                        sessionLib:text="0h" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_2sdp"
+                        android:drawableBottom="@drawable/session_lib_circle_dot"
+                        android:drawablePadding="@dimen/_2sdp"
+                        android:textSize="@dimen/_10ssp"
+                        app:layout_constraintBottom_toTopOf="@+id/levelProgressBar"
+                        app:layout_constraintEnd_toEndOf="@+id/levelProgressBar"
+                        app:textAllCaps="true"
+                        sessionLib:setValue="@{chestConfig.chestRewardData.getSessionHour()+`h`}"
+                        sessionLib:text="3h" />
+
+                    <ProgressBar
+                        android:id="@+id/levelProgressBar"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/_minus5sdp"
+                        android:background="@android:color/transparent"
+                        android:indeterminate="false"
+                        android:max="@{chestConfig.chestRewardData.getMaxProgress()}"
+                        android:progress="@{chestConfig.chestRewardData.getCurrentProgress()}"
+                        android:progressDrawable="@drawable/session_lib_chest_earning_progress_drawable"
+                        app:layout_constraintDimensionRatio="w,1:12.5"
+                        app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintTop_toBottomOf="@+id/txtReward"
+                        sessionLib:max="100"
+                        sessionLib:progress="50" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_20sdp"
+                        android:layout_marginTop="@dimen/_minus3sdp"
+                        android:gravity="center"
+                        android:text="@string/session_lib_new_chest_unlock_hint"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
+                        app:layout_constraintTop_toBottomOf="@+id/levelProgressBar"
+                        app:textAllCaps="true" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/_50sdp"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_marginEnd="@dimen/_minus20sdp"
+                    android:src="@drawable/session_lib_ic_blur_coin"
+                    app:layout_constraintBottom_toBottomOf="@+id/layoutHeader"
+                    app:layout_constraintEnd_toEndOf="@+id/layoutHeader"
+                    app:layout_constraintTop_toTopOf="@+id/layoutHeader" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_marginStart="@dimen/_minus10sdp"
+                    android:rotationY="180"
+                    android:src="@drawable/session_lib_ic_blur_coin"
+                    app:layout_constraintBottom_toBottomOf="@+id/layoutHeader"
+                    app:layout_constraintStart_toStartOf="@+id/layoutHeader"
+                    app:layout_constraintTop_toTopOf="@+id/layoutHeader"
+                    app:layout_constraintVertical_bias="0.8" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/layoutChestType"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_minus12sdp"
+                    android:layout_marginTop="@dimen/_minus17sdp"
+                    android:layout_marginEnd="@dimen/_minus12sdp"
+                    android:layout_marginBottom="@dimen/_minus15sdp"
+                    android:clipToPadding="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/layoutHeader">
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/guidelineInnerTop"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:orientation="horizontal"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintGuide_begin="@dimen/_20sdp"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/guidelineInnerStart"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintGuide_begin="@dimen/_26sdp"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/guidelineInnerCenterHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintGuide_percent="0.5"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/guidelineInnerEnd"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintGuide_end="@dimen/_27sdp"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/guidelineInnerBottom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:orientation="horizontal"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintGuide_end="@dimen/_27sdp"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/guidelineInnerCenterVertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:orientation="horizontal"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintGuide_percent="0.480"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/session_lib_chest_types_background"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.support.play.module.foundation.views.SubTitleMaterialButton
+                        android:id="@+id/lblChestType"
+                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:gravity="center"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="@dimen/_2sdp"
+                        android:paddingTop="@dimen/_8sdp"
+                        android:paddingEnd="@dimen/_2sdp"
+                        android:paddingBottom="@dimen/_5sdp"
+                        android:textAllCaps="true"
+                        android:textSize="@dimen/_9ssp"
+                        app:icon="@drawable/session_lib_ic_chest_types"
+                        app:iconGravity="top"
+                        app:iconPadding="0dp"
+                        app:iconTint="@null"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="w,1:1"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_bias="0.480"
+                        app:layout_constraintWidth_percent="0.18"
+                        app:smb_subtitleAllCaps="false"
+                        app:smb_subtitleFont="@font/session_lib_primary_font_medium"
+                        app:smb_subtitleTextSize="@dimen/_5ssp"
+                        sessionLib:setSubTitle="@{chestConfig.textLabel10}"
+                        sessionLib:setValue="@{chestConfig.textLabel9}"
+                        sessionLib:text="Chest" />
+
+                    <!--Common chest UI elements-->
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivChestType1"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="@dimen/_minus5sdp"
+                        android:layout_marginTop="@dimen/_minus10sdp"
+                        android:layout_marginEnd="@dimen/_minus5sdp"
+                        app:layout_constraintBottom_toTopOf="@+id/txtChestTypeReward1"
+                        app:layout_constraintEnd_toStartOf="@+id/txtChestType1"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerStart"
+                        app:layout_constraintTop_toBottomOf="@+id/guidelineInnerTop"
+                        sessionLib:imageResource="@{chestConfig.getChestType1().getChestImage()}"
+                        sessionLib:src="@drawable/session_lib_ic_chest_common" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestType1"
+                        style="@style/SessionLibFontSecondaryBold.Field.Label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:gravity="end"
+                        android:textAllCaps="true"
+                        app:layout_constraintBottom_toTopOf="@+id/txtChestTypeReward1"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintTop_toBottomOf="@+id/guidelineInnerTop"
+                        app:layout_constraintVertical_bias="0.35"
+                        app:layout_constraintWidth_percent="0.20"
+                        sessionLib:setValue="@{chestConfig.getChestType1().name}"
+                        sessionLib:text="Common Chest" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/txtChestType1"
+                        app:layout_constraintStart_toStartOf="@+id/txtChestType1"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestType1"
+                        sessionLib:setValue="@{chestConfig.getChestType1().chancePercentage}"
+                        sessionLib:text="80% Chance to get" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestTypeReward1"
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_15sdp"
+                        android:background="@drawable/session_lib_ic_reward_bg"
+                        android:gravity="center"
+                        android:paddingHorizontal="@dimen/_7sdp"
+                        android:paddingVertical="@dimen/_2sdp"
+                        android:textSize="@dimen/_8ssp"
+                        app:layout_constraintBottom_toTopOf="@+id/guidelineInnerCenterVertical"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerStart"
+                        sessionLib:setValue="@{chestConfig.getChestType1().estimatedReward}"
+                        sessionLib:text="$0.01 - $0.05" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestSessionTime1"
+                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_marginEnd="@dimen/_15sdp"
+                        android:drawablePadding="@dimen/_3sdp"
+                        android:gravity="start"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_7ssp"
+                        app:drawableEndCompat="@drawable/session_lib_ic_session_clock"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toBottomOf="@+id/txtChestTypeReward1"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintHorizontal_bias="0.0"
+                        app:layout_constraintStart_toEndOf="@+id/txtChestTypeReward1"
+                        app:layout_constraintTop_toTopOf="@+id/txtChestTypeReward1"
+                        sessionLib:setValue="@{chestConfig.getChestType1().getSessionHourWithLabel(context)}"
+                        sessionLib:text="1 hours" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_20sdp"
+                        android:gravity="start"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintStart_toStartOf="@+id/txtChestSessionTime1"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestSessionTime1"
+                        sessionLib:setValue="@{chestConfig.getChestType1().requiredHourLabel}"
+                        sessionLib:text="Session Time" />
+
+                    <!--Rare chest UI elements-->
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivChestType2"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="@dimen/_minus7sdp"
+                        android:layout_marginTop="@dimen/_minus10sdp"
+                        android:layout_marginEnd="@dimen/_minus10sdp"
+                        app:layout_constraintBottom_toTopOf="@+id/txtChestTypeReward2"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerEnd"
+                        app:layout_constraintStart_toEndOf="@+id/txtChestType2"
+                        app:layout_constraintTop_toBottomOf="@+id/guidelineInnerTop"
+                        sessionLib:imageResource="@{chestConfig.getChestType2().getChestImage()}"
+                        sessionLib:src="@drawable/session_lib_ic_chest_rare" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestType2"
+                        style="@style/SessionLibFontSecondaryBold.Field.Label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:gravity="start"
+                        android:textAllCaps="true"
+                        app:layout_constraintBottom_toTopOf="@+id/txtChestTypeReward2"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintTop_toBottomOf="@+id/guidelineInnerTop"
+                        app:layout_constraintVertical_bias="0.35"
+                        app:layout_constraintWidth_percent="0.20"
+                        sessionLib:setValue="@{chestConfig.getChestType2().name}"
+                        sessionLib:text="Rare\nChest" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="start"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/txtChestType2"
+                        app:layout_constraintStart_toStartOf="@+id/txtChestType2"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestType2"
+                        sessionLib:setValue="@{chestConfig.getChestType2().chancePercentage}"
+                        sessionLib:text="80% Chance to get" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestTypeReward2"
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_15sdp"
+                        android:background="@drawable/session_lib_ic_reward_bg"
+                        android:gravity="center"
+                        android:paddingHorizontal="@dimen/_7sdp"
+                        android:paddingVertical="@dimen/_2sdp"
+                        android:textSize="@dimen/_8ssp"
+                        app:layout_constraintBottom_toTopOf="@+id/guidelineInnerCenterVertical"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerEnd"
+                        sessionLib:setValue="@{chestConfig.getChestType2().estimatedReward}"
+                        sessionLib:text="$0.01 - $0.05" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestSessionTime2"
+                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:drawablePadding="@dimen/_3sdp"
+                        android:gravity="end"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_7ssp"
+                        app:drawableStartCompat="@drawable/session_lib_ic_session_clock"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toBottomOf="@+id/txtChestTypeReward2"
+                        app:layout_constraintEnd_toStartOf="@+id/txtChestTypeReward2"
+                        app:layout_constraintHorizontal_bias="1.0"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintTop_toTopOf="@+id/txtChestTypeReward2"
+                        sessionLib:setValue="@{chestConfig.getChestType2().getSessionHourWithLabel(context)}"
+                        sessionLib:text="3 hours" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_20sdp"
+                        android:gravity="end"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/txtChestSessionTime2"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestSessionTime2"
+                        sessionLib:setValue="@{chestConfig.getChestType2().requiredHourLabel}"
+                        sessionLib:text="Session Time" />
+
+                    <!--Premium chest UI elements-->
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivChestType3"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="@dimen/_minus13sdp"
+                        android:layout_marginEnd="@dimen/_minus8sdp"
+                        app:layout_constraintBottom_toTopOf="@+id/txtChestTypeReward3"
+                        app:layout_constraintEnd_toStartOf="@+id/txtChestType3"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerStart"
+                        app:layout_constraintTop_toBottomOf="@+id/guidelineInnerCenterVertical"
+                        sessionLib:imageResource="@{chestConfig.getChestType3().getChestImage()}"
+                        sessionLib:src="@drawable/session_lib_ic_chest_premium" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestType3"
+                        style="@style/SessionLibFontSecondaryBold.Field.Label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:gravity="end"
+                        android:textAllCaps="true"
+                        app:layout_constraintBottom_toTopOf="@+id/txtChestTypeReward3"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintTop_toBottomOf="@+id/guidelineInnerCenterVertical"
+                        app:layout_constraintVertical_bias="0.65"
+                        app:layout_constraintWidth_percent="0.20"
+                        sessionLib:setValue="@{chestConfig.getChestType3().name}"
+                        sessionLib:text="Premimum Chest" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/txtChestType3"
+                        app:layout_constraintStart_toStartOf="@+id/txtChestType3"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestType3"
+                        sessionLib:setValue="@{chestConfig.getChestType3().chancePercentage}"
+                        sessionLib:text="80% Chance to get" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestTypeReward3"
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_8sdp"
+                        android:background="@drawable/session_lib_ic_reward_bg"
+                        android:gravity="center"
+                        android:paddingHorizontal="@dimen/_7sdp"
+                        android:paddingVertical="@dimen/_2sdp"
+                        android:textSize="@dimen/_8ssp"
+                        app:layout_constraintBottom_toTopOf="@+id/guidelineInnerBottom"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerStart"
+                        sessionLib:setValue="@{chestConfig.getChestType3().estimatedReward}"
+                        sessionLib:text="$0.01 - $0.05" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestSessionTime3"
+                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/_5sdp"
+                        android:drawablePadding="@dimen/_3sdp"
+                        android:gravity="start"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_7ssp"
+                        app:drawableEndCompat="@drawable/session_lib_ic_session_clock"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toBottomOf="@+id/txtChestTypeReward3"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintHorizontal_bias="0.0"
+                        app:layout_constraintStart_toEndOf="@+id/txtChestTypeReward3"
+                        app:layout_constraintTop_toTopOf="@+id/txtChestTypeReward3"
+                        sessionLib:setValue="@{chestConfig.getChestType3().getSessionHourWithLabel(context)}"
+                        sessionLib:text="5 hours" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:gravity="start"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintStart_toStartOf="@+id/txtChestSessionTime3"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestSessionTime3"
+                        sessionLib:setValue="@{chestConfig.getChestType3().requiredHourLabel}"
+                        sessionLib:text="Session Time" />
+
+                    <!--Legendary chest UI elements-->
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivChestType4"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_marginEnd="@dimen/_minus8sdp"
+                        app:layout_constraintBottom_toTopOf="@+id/txtChestTypeReward3"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerEnd"
+                        app:layout_constraintStart_toEndOf="@+id/txtChestType4"
+                        app:layout_constraintTop_toBottomOf="@+id/guidelineInnerCenterVertical"
+                        sessionLib:imageResource="@{chestConfig.getChestType4().getChestImage()}"
+                        sessionLib:src="@drawable/session_lib_ic_chest_legendary" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestType4"
+                        style="@style/SessionLibFontSecondaryBold.Field.Label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:gravity="start"
+                        android:textAllCaps="true"
+                        app:layout_constraintBottom_toTopOf="@+id/txtChestTypeReward3"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintTop_toBottomOf="@+id/guidelineInnerCenterVertical"
+                        app:layout_constraintVertical_bias="0.65"
+                        app:layout_constraintWidth_percent="0.20"
+                        sessionLib:setValue="@{chestConfig.getChestType4().name}"
+                        sessionLib:text="Legendary Chest" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="start"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/txtChestType4"
+                        app:layout_constraintStart_toStartOf="@+id/txtChestType4"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestType4"
+                        sessionLib:setValue="@{chestConfig.getChestType4().chancePercentage}"
+                        sessionLib:text="80% Chance to get" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestTypeReward4"
+                        style="@style/SessionLibFontSecondaryBold.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/_8sdp"
+                        android:background="@drawable/session_lib_ic_reward_bg"
+                        android:gravity="center"
+                        android:paddingHorizontal="@dimen/_7sdp"
+                        android:paddingVertical="@dimen/_2sdp"
+                        android:textSize="@dimen/_8ssp"
+                        app:layout_constraintBottom_toTopOf="@+id/guidelineInnerBottom"
+                        app:layout_constraintEnd_toStartOf="@+id/guidelineInnerEnd"
+                        sessionLib:setValue="@{chestConfig.getChestType4().estimatedReward}"
+                        sessionLib:text="$0.01 - $0.05" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/txtChestSessionTime4"
+                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/_5sdp"
+                        android:drawablePadding="@dimen/_3sdp"
+                        android:gravity="end"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_7ssp"
+                        app:drawableStartCompat="@drawable/session_lib_ic_session_clock"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toBottomOf="@+id/txtChestTypeReward4"
+                        app:layout_constraintEnd_toStartOf="@+id/txtChestTypeReward4"
+                        app:layout_constraintHorizontal_bias="1.0"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintTop_toTopOf="@+id/txtChestTypeReward4"
+                        sessionLib:setValue="@{chestConfig.getChestType4().getSessionHourWithLabel(context)}"
+                        sessionLib:text="7 hours" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
+                        android:gravity="end"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textSize="@dimen/_5ssp"
+                        app:layout_constraintEnd_toEndOf="@+id/txtChestSessionTime4"
+                        app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
+                        app:layout_constraintTop_toBottomOf="@+id/txtChestSessionTime4"
+                        sessionLib:setValue="@{chestConfig.getChestType4().requiredHourLabel}"
+                        sessionLib:text="Session Time" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.support.play.module.foundation.views.SubTitleMaterialButton
+                    android:id="@+id/buttonStartSession"
+                    style="@style/Session.Lib.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_minus14sdp"
+                    android:layout_marginBottom="@dimen/_6sdp"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp"
+                    android:paddingBottom="@dimen/_3sdp"
+                    android:text="@string/session_lib_start"
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintBottom_toTopOf="@+id/buttonNightSession"
+                    app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+                    app:layout_constraintStart_toStartOf="@+id/guidelineStart"
+                    app:layout_constraintTop_toBottomOf="@+id/layoutChestType"
+                    app:layout_constraintVertical_bias="1.0"
+                    app:layout_constraintWidth_percent="0.635"
+                    app:layout_goneMarginBottom="0dp"
+                    app:smb_subtitleAllCaps="true"
+                    app:smb_subtitleFont="@font/session_lib_primary_font_bold"
+                    app:smb_subtitleTextSize="@dimen/_6ssp" />
+
+                <com.support.play.module.foundation.views.SubTitleMaterialButton
+                    android:id="@+id/buttonNightSession"
+                    style="@style/Session.Lib.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp"
+                    android:paddingBottom="@dimen/_3sdp"
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintBottom_toTopOf="@+id/guidelineBottom"
+                    app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+                    app:layout_constraintStart_toStartOf="@+id/guidelineStart"
+                    app:layout_constraintVertical_bias="1.0"
+                    app:layout_constraintWidth_percent="0.635"
+                    app:smb_subtitleAllCaps="true"
+                    app:smb_subtitleFont="@font/session_lib_primary_font_bold"
+                    app:smb_subtitleTextSize="@dimen/_6ssp"
+                    sessionLib:text="Night Session" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

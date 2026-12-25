@@ -1,0 +1,24 @@
+<resources>
+    <string name="session_lib_app_name">Сесия Либ</string>
+    <string name="level">Ниво</string>
+    <string name="ok">Ок</string>
+    <string name="ending_session">Завършване на сесията?</string>
+    <string name="session_ended_message">Благодарим ви, че прекарахте време с нас! Вашето пътуване не свършва тук — елате скоро за още страхотни открития и забавление. Нямаме търпение да ви видим отново!</string>
+    <string name="session_end_message">Сесията е завършена! Очакваме с нетърпение следващото ни приключение. До тогава бъдете нащрек и ще се видим скоро в световете!</string>
+    <string name="session_ended_title">Развиване на растеж, неоспорима сила!</string>
+    <string name="you_are_so_close">Толкова сте близо!</string>
+    <string name="continue_">Продължи</string>
+    <string name="session_lib_exit">Изход</string>
+    <string name="reward">Награда</string>
+    <string name="congrats">Честито!</string>
+    <string name="close">Затвори</string>
+    <string name="language">Език</string>
+    <string name="choose_preferred_languages">Изберете предпочитания от вас език</string>
+    <string name="session_lib_base_app">Основно приложение Session Lib</string>
+    <string name="lib_version">Версия на библиотеката:</string>
+    <string name="currently_ads_are_not_available">В момента няма налични реклами</string>
+    <string name="user_name">Потребителско име</string>
+    <string name="user_id">Потребителски ID</string>
+    <string name="click_here_to_copy_user_id">Кликнете тук, за да копирате потребителския ID</string>
+    <string name="app_name">Име на приложението</string>
+</resources>

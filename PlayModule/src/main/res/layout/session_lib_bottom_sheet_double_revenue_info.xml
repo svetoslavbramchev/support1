@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools"
+    android:id="@+id/layoutContent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    sessionLib:background="?attr/sessionLibBackground"
+    sessionLib:theme="@style/Session.Lib.Theme">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/buttonClose"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="?attr/sessionLibIconClose"
+        sessionLib:visibility="visible" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/buttonClose">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLineStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_begin="0dp" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLineEnd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_end="0dp" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLineTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_begin="0dp" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLineBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_end="0dp" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/contentBackground"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/_minus2sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_minus8sdp"
+                android:layout_marginBottom="@dimen/_minus8sdp"
+                android:background="@drawable/session_lib_double_revenue_info_page_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivDoubleRevenueInfoPageIcon"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_200sdp"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toTopOf="@+id/guideLineTop"
+                sessionLib:src="@drawable/session_lib_double_revenue_earn_more" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtDoubleRevenueInfoPageTitle"
+                style="@style/SessionLibFontSecondaryBold.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_25sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_25sdp"
+                android:gravity="center"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
+                android:textAllCaps="true"
+                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                android:textSize="@dimen/_36ssp"
+                app:layout_constraintBottom_toTopOf="@id/txtDoubleRevenueInfoPageSubTitle"
+                app:layout_constraintEnd_toStartOf="@+id/guideLineEnd"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toEndOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/ivDoubleRevenueInfoPageIcon"
+                sessionLib:text="Feature Title" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/session_lib_horizontal_dot_separator"
+                android:tint="@color/sessionLibColorWhite"
+                app:layout_constraintBottom_toTopOf="@+id/txtDoubleRevenueInfoPageSubTitle"
+                app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueInfoPageTitle"
+                app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueInfoPageTitle"
+                app:layout_constraintTop_toBottomOf="@+id/txtDoubleRevenueInfoPageTitle" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtDoubleRevenueInfoPageSubTitle"
+                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_25sdp"
+                android:gravity="center"
+                android:textSize="@dimen/_12ssp"
+                app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueInfoPageTitle"
+                app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueInfoPageTitle"
+                app:layout_constraintTop_toBottomOf="@+id/txtDoubleRevenueInfoPageTitle"
+                sessionLib:text="Feature Sub Title" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/session_lib_horizontal_dot_separator"
+                android:tint="@color/sessionLibColorWhite"
+                app:layout_constraintBottom_toTopOf="@+id/txtDoubleRevenueInfoPageDescription"
+                app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueInfoPageTitle"
+                app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueInfoPageTitle"
+                app:layout_constraintTop_toBottomOf="@+id/txtDoubleRevenueInfoPageSubTitle" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtDoubleRevenueInfoPageDescription"
+                style="@style/SessionLibFontPrimaryRegular.TextColor.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_25sdp"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.05"
+                android:textSize="@dimen/_10ssp"
+                app:layout_constraintBottom_toTopOf="@+id/buttonDoubleRevenueInfoPage"
+                app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueInfoPageTitle"
+                app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueInfoPageTitle"
+                app:layout_constraintTop_toBottomOf="@+id/txtDoubleRevenueInfoPageSubTitle"
+                app:layout_constraintVertical_bias="0.0"
+                app:layout_constraintVertical_chainStyle="spread_inside"
+                sessionLib:text="@string/session_lib_demo_small" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonDoubleRevenueInfoPage"
+                style="@style/Session.Lib.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_25sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_25sdp"
+                android:layout_marginBottom="@dimen/_25sdp"
+                app:layout_constraintBottom_toTopOf="@id/guideLineBottom"
+                app:layout_constraintEnd_toStartOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toEndOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/txtDoubleRevenueInfoPageDescription"
+                app:layout_constraintVertical_bias="1.0"
+                sessionLib:text="Get Facebook"
+                sessionLib:visibility="visible" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

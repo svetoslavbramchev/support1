@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:sessionLib="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    sessionLib:background="?attr/sessionLibBackground"
+    sessionLib:theme="@style/Session.Lib.Theme">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_minus12sdp"
+            android:layout_marginEnd="@dimen/_minus12sdp"
+            app:layout_constraintBottom_toTopOf="@+id/buttonPositive"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/_70sdp"
+                android:background="@drawable/session_lib_character_selection_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivCharacterImage"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginBottom="@dimen/_minus50sdp"
+                app:layout_constraintBottom_toTopOf="@+id/txtCharacterName"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                sessionLib:src="?attr/sessionLibIconLogo" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtCharacterName"
+                style="@style/SessionLibFontSecondaryBold.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_40sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:gravity="center"
+                android:textSize="@dimen/_22ssp"
+                app:layout_constraintBottom_toTopOf="@+id/divider"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                sessionLib:text="Pet Name " />
+
+            <View
+                android:id="@+id/divider"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_3sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:background="@drawable/session_lib_horizontal_dot_separator"
+                app:layout_constraintBottom_toTopOf="@+id/txtCharacterDescription"
+                app:layout_constraintEnd_toEndOf="@+id/txtCharacterName"
+                app:layout_constraintStart_toStartOf="@+id/txtCharacterName" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtCharacterDescription"
+                style="@style/SessionLibFontPrimaryMedium.TextColor.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_45sdp"
+                android:gravity="center"
+                android:minLines="4"
+                android:textSize="@dimen/_10ssp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/txtCharacterName"
+                app:layout_constraintStart_toStartOf="@+id/txtCharacterName"
+                sessionLib:text="@string/session_lib_demo_small" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,24 @@
+<resources>
+    <string name="session_lib_app_name">सत्र लिब</string>
+    <string name="level">स्तर</string>
+    <string name="ok">ठीक है</string>
+    <string name="ending_session">क्या आप सत्र समाप्त करना चाहते हैं?</string>
+    <string name="session_ended_message">हमारे साथ समय बिताने के लिए धन्यवाद! आपकी यात्रा यहाँ समाप्त नहीं होती — और अधिक अद्भुत खोजों और मज़े के लिए जल्द ही वापस आएं। हम आपको फिर से देखने का इंतजार नहीं कर सकते!</string>
+    <string name="session_end_message">सत्र समाप्त! हमारी अगली यात्रा का इंतजार कर रहे हैं। तब तक, सतर्क रहें, और जल्द ही फिर से हमारे साथ रहें!</string>
+    <string name="session_ended_title">अनलॉक की गई वृद्धि, अपराजेय ताकत!</string>
+    <string name="you_are_so_close">आप इतने करीब हैं!</string>
+    <string name="continue_">जारी रखें</string>
+    <string name="session_lib_exit">बाहर जाएं</string>
+    <string name="reward">इनाम</string>
+    <string name="congrats">बधाई हो!</string>
+    <string name="close">बंद करें</string>
+    <string name="language">भाषा</string>
+    <string name="choose_preferred_languages">अपनी पसंदीदा भाषा चुनें</string>
+    <string name="session_lib_base_app">सत्र लिब बेस ऐप</string>
+    <string name="lib_version">लाइब्रेरी संस्करण:</string>
+    <string name="currently_ads_are_not_available">वर्तमान में विज्ञापन उपलब्ध नहीं हैं</string>
+    <string name="user_name">उपयोगकर्ता नाम</string>
+    <string name="user_id">उपयोगकर्ता आईडी</string>
+    <string name="click_here_to_copy_user_id">उपयोगकर्ता आईडी कॉपी करने के लिए यहां क्लिक करें</string>
+    <string name="app_name">ऐप का नाम</string>
+</resources>
