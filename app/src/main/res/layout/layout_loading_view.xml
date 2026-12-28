@@ -26,14 +26,14 @@
             app:layout_constraintVertical_bias="0.35"
             app:layout_constraintWidth_percent="1.175"
             app:lottie_autoPlay="false"
-            app:lottie_imageAssetsFolder="sessionlibhomepage/"
+            app:lottie_imageAssetsFolder="enoraKithomepage/"
             app:lottie_loop="true"
             app:lottie_rawRes="@raw/session_lib_lottie_home_page"
             app:lottie_repeatMode="reverse" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtErrorMessage"
-            style="@style/SessionLibFontSecondaryBold.Sub.Title"
+            style="@style/EnoraKitFontSecondaryBold.Sub.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_30sdp"

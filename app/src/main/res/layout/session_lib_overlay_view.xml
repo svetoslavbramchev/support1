@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:sessionLib="http://schemas.android.com/tools">
+    xmlns:enoraKit="http://schemas.android.com/tools">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:animateLayoutChanges="true"
-        android:background="?attr/sessionLibBackground"
+        android:background="?attr/enoraKitBackground"
         android:keepScreenOn="true"
-        android:theme="@style/Theme.Session.Lib"
-        sessionLib:background="?attr/sessionLibBackground"
-        sessionLib:theme="@style/Session.Lib.Theme">
+        android:theme="@style/Theme.Enora.Kit"
+        enoraKit:background="?attr/enoraKitBackground"
+        enoraKit:theme="@style/Enora.Kit.Theme">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/layoutMainContainer"
@@ -21,7 +21,7 @@
             android:visibility="visible"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            sessionLib:visibility="visible">
+            enoraKit:visibility="visible">
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guidelineTop"
@@ -70,7 +70,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/guidelineTop"
                 app:lottie_autoPlay="true"
-                app:lottie_imageAssetsFolder="sessionlibearningpage/"
+                app:lottie_imageAssetsFolder="enoraKitearningpage/"
                 app:lottie_loop="true"
                 app:lottie_rawRes="@raw/session_lib_lottie_earning_page" />
 
@@ -83,12 +83,12 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/guidelineTop"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="?attr/sessionLibIconClose"
-                sessionLib:visibility="visible" />
+                app:srcCompat="?attr/enoraKitIconClose"
+                enoraKit:visibility="visible" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/lblLevel"
-                style="@style/SessionLibFontSecondaryBold.Title"
+                style="@style/EnoraKitFontSecondaryBold.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -101,7 +101,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtCurrentLevel"
-                style="@style/SessionLibFontSecondaryBold.Title"
+                style="@style/EnoraKitFontSecondaryBold.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_5sdp"
@@ -115,7 +115,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtEarningInCredits"
-                style="@style/SessionLibFontSecondaryBold.Number"
+                style="@style/EnoraKitFontSecondaryBold.Number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -124,16 +124,16 @@
                 app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
                 app:layout_constraintStart_toEndOf="@+id/guidelineStart"
                 app:layout_constraintTop_toBottomOf="@+id/txtCurrentLevel"
-                sessionLib:text="000,000,000" />
+                enoraKit:text="000,000,000" />
 
-            <com.support.play.module.foundation.views.AnimatedReplaceTextView
+            <com.support.play.module.foundation.widgets.EnoraKitMotionTextView
                 android:id="@+id/txtEarningInUsd"
-                style="@style/SessionLibFontSecondaryBold.Number"
+                style="@style/EnoraKitFontSecondaryBold.Number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="$0.0000"
-                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                android:textColor="@color/enoraKitTextColorPrimaryInverse"
                 android:textSize="@dimen/_10ssp"
                 app:animateOnSetText="true"
                 app:animationDirection="rightToLeft"
@@ -148,14 +148,14 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtMilestoneRewardInfo"
-                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
                 android:gravity="center"
                 android:text="@string/session_lib_earn_an_extra_0_50_every_hour"
                 android:textAllCaps="true"
-                android:textColorLink="@color/sessionLibTextColorPrimaryInverse"
+                android:textColorLink="@color/enoraKitTextColorPrimaryInverse"
                 android:textSize="@dimen/_10ssp"
                 app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
                 app:layout_constraintStart_toEndOf="@+id/guidelineStart"
@@ -163,7 +163,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtMilestoneRewardSubTitle"
-                style="@style/SessionLibFontPrimaryRegular.TextColor.Primary"
+                style="@style/EnoraKitFontPrimaryRegular.TextColor.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -177,7 +177,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtTotalFocusedTimeInToday"
-                style="@style/SessionLibFontSecondaryBold.Number"
+                style="@style/EnoraKitFontSecondaryBold.Number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_4sdp"
@@ -204,8 +204,8 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/txtTotalFocusedTimeInToday"
-                sessionLib:itemCount="3"
-                sessionLib:listitem="@layout/session_lib_row_milestone" />
+                enoraKit:itemCount="3"
+                enoraKit:listitem="@layout/session_lib_row_milestone" />
 
             <androidx.constraintlayout.widget.Group
                 android:id="@+id/milestoneDetailsContainer"
@@ -213,11 +213,11 @@
                 android:layout_height="wrap_content"
                 android:visibility="gone"
                 app:constraint_referenced_ids="txtMilestoneRewardInfo,txtTotalFocusedTimeInToday,mileStoneProgressBar,txtMilestoneRewardSubTitle"
-                sessionLib:visibility="visible" />
+                enoraKit:visibility="visible" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtEarningInGivvyCoins"
-                style="@style/SessionLibFontSecondaryBold.Number"
+                style="@style/EnoraKitFontSecondaryBold.Number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -226,38 +226,38 @@
                 app:layout_constraintBottom_toTopOf="@+id/txtPercentageLeftToCompleteGrowth"
                 app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
                 app:layout_constraintStart_toEndOf="@+id/guidelineStart"
-                sessionLib:text="000,000,000" />
+                enoraKit:text="000,000,000" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtPercentageLeftToCompleteGrowth"
-                style="@style/SessionLibFontSecondaryBold.Field.Label"
+                style="@style/EnoraKitFontSecondaryBold.Field.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_5sdp"
                 android:gravity="center"
                 android:text="000%"
                 android:textAllCaps="true"
-                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                android:textColor="@color/enoraKitTextColorPrimaryInverse"
                 app:layout_constraintBottom_toTopOf="@+id/txtEarningPercentageInstruction"
                 app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
                 app:layout_constraintStart_toEndOf="@+id/guidelineStart" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtEarningPercentageInstruction"
-                style="@style/SessionLibFontSecondaryBold.Field.Label"
+                style="@style/EnoraKitFontSecondaryBold.Field.Label"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_5sdp"
                 android:gravity="center"
                 android:textAllCaps="true"
-                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                android:textColor="@color/enoraKitTextColorPrimaryInverse"
                 app:layout_constraintBottom_toTopOf="@+id/earningProgressBar"
                 app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
                 app:layout_constraintStart_toEndOf="@+id/guidelineStart"
                 app:layout_constraintWidth_percent="0.75"
-                sessionLib:text="@string/session_lib_gain_coin_message" />
+                enoraKit:text="@string/session_lib_gain_coin_message" />
 
-            <com.support.play.module.foundation.views.stepprogress.SessionLibStageStepBar
+            <com.support.play.module.foundation.widgets.stepprogress.EnoraKitProgressTrack
                 android:id="@+id/earningProgressBar"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_11sdp"
@@ -302,7 +302,7 @@
                 android:layout_marginTop="@dimen/_minus42sdp"
                 app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
                 app:layout_constraintTop_toTopOf="@+id/txtDoubleRevenueFeatureTitle"
-                sessionLib:src="@drawable/session_lib_double_revenue_referral_program" />
+                enoraKit:src="@drawable/session_lib_double_revenue_referral_program" />
 
             <include
                 layout="@layout/session_lib_chest_feature_item"
@@ -312,7 +312,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtDoubleRevenueFeatureTitle"
-                style="@style/SessionLibFontSecondaryBold.Title"
+                style="@style/EnoraKitFontSecondaryBold.Title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_14sdp"
@@ -320,17 +320,17 @@
                 android:paddingStart="0dp"
                 android:paddingEnd="0dp"
                 android:textAllCaps="true"
-                android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                android:textColor="@color/enoraKitTextColorPrimaryInverse"
                 android:textSize="@dimen/_22ssp"
                 app:layout_constraintBottom_toTopOf="@id/txtDoubleRevenueFeatureSubTitle"
                 app:layout_constraintEnd_toStartOf="@+id/ivDoubleRevenueFeatureIcon"
                 app:layout_constraintStart_toEndOf="@+id/guidelineStart"
                 app:layout_goneMarginBottom="@dimen/_10sdp"
-                sessionLib:text="Feature Title" />
+                enoraKit:text="Feature Title" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtDoubleRevenueFeatureSubTitle"
-                style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_4sdp"
@@ -340,7 +340,7 @@
                 app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueFeatureTitle"
                 app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
                 app:layout_goneMarginBottom="@dimen/_8sdp"
-                sessionLib:text="Feature Sub Title" />
+                enoraKit:text="Feature Sub Title" />
 
             <ProgressBar
                 android:id="@+id/levelProgressBar"
@@ -352,12 +352,12 @@
                 app:layout_constraintBottom_toTopOf="@+id/txtDoubleRevenueFeatureDescription"
                 app:layout_constraintEnd_toEndOf="@+id/txtDoubleRevenueFeatureTitle"
                 app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
-                sessionLib:max="100"
-                sessionLib:progress="50" />
+                enoraKit:max="100"
+                enoraKit:progress="50" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtLevelProgressLabelStart"
-                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_5sdp"
@@ -370,11 +370,11 @@
                 app:layout_constraintStart_toStartOf="@+id/levelProgressBar"
                 app:layout_constraintTop_toBottomOf="@+id/levelProgressBar"
                 app:layout_goneMarginBottom="@dimen/_8sdp"
-                sessionLib:text="0 min" />
+                enoraKit:text="0 min" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtLevelProgressLabelCenter"
-                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -386,11 +386,11 @@
                 app:layout_constraintStart_toEndOf="@+id/txtLevelProgressLabelStart"
                 app:layout_constraintTop_toTopOf="@+id/txtLevelProgressLabelStart"
                 app:layout_goneMarginBottom="@dimen/_8sdp"
-                sessionLib:text="3 min" />
+                enoraKit:text="3 min" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtLevelProgressLabelEnd"
-                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_5sdp"
@@ -403,11 +403,11 @@
                 app:layout_constraintStart_toEndOf="@+id/txtLevelProgressLabelCenter"
                 app:layout_constraintTop_toTopOf="@+id/txtLevelProgressLabelStart"
                 app:layout_goneMarginBottom="@dimen/_8sdp"
-                sessionLib:text="5 min" />
+                enoraKit:text="5 min" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtDoubleRevenueFeatureDescription"
-                style="@style/SessionLibFontPrimaryRegular.TextColor.Primary"
+                style="@style/EnoraKitFontPrimaryRegular.TextColor.Primary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_23sdp"
@@ -417,11 +417,11 @@
                 app:layout_constraintBottom_toTopOf="@id/buttonDoubleRevenue"
                 app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
                 app:layout_constraintStart_toStartOf="@+id/txtDoubleRevenueFeatureTitle"
-                sessionLib:text="@string/session_lib_demo_small" />
+                enoraKit:text="@string/session_lib_demo_small" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonDoubleRevenue"
-                style="@style/Session.Lib.Button.Primary"
+                style="@style/Enora.Kit.Button.Primary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_14sdp"
@@ -433,8 +433,8 @@
                 app:layout_constraintBottom_toTopOf="@id/buttonEndSession"
                 app:layout_constraintEnd_toEndOf="@+id/contentBackground"
                 app:layout_constraintStart_toStartOf="@+id/contentBackground"
-                sessionLib:text="Earn more"
-                sessionLib:visibility="visible" />
+                enoraKit:text="Earn more"
+                enoraKit:visibility="visible" />
 
             <androidx.constraintlayout.widget.Group
                 android:id="@+id/groupDoubleRevenueInfo"
@@ -444,7 +444,7 @@
                 app:constraint_referenced_ids="buttonDoubleRevenue,txtDoubleRevenueFeatureDescription,
             txtDoubleRevenueFeatureSubTitle,txtDoubleRevenueFeatureTitle,contentBackground,
             ivDoubleRevenueFeatureIcon,levelProgressBar,txtLevelProgressLabelStart,txtLevelProgressLabelCenter,txtLevelProgressLabelEnd"
-                sessionLib:visibility="visible" />
+                enoraKit:visibility="visible" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/sessionDetailsContainer"
@@ -490,7 +490,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/txtSpentSessionTime"
-                    style="@style/SessionLibFontSecondaryBold.Number"
+                    style="@style/EnoraKitFontSecondaryBold.Number"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_5sdp"
@@ -502,7 +502,7 @@
                     android:maxLines="1"
                     android:minWidth="@dimen/_35sdp"
                     android:text="00:00:00"
-                    android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                    android:textColor="@color/enoraKitTextColorPrimaryInverse"
                     android:textSize="@dimen/_8ssp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toTopOf="@+id/dot2"
@@ -522,7 +522,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/txtGCminingSpeedPerHour"
-                    style="@style/SessionLibFontSecondaryBold.Number"
+                    style="@style/EnoraKitFontSecondaryBold.Number"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:drawableTop="@drawable/session_lib_speed"
@@ -531,7 +531,7 @@
                     android:maxLines="1"
                     android:minWidth="@dimen/_35sdp"
                     android:text="00 GC/H "
-                    android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                    android:textColor="@color/enoraKitTextColorPrimaryInverse"
                     android:textSize="@dimen/_8ssp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toTopOf="@+id/dot3"
@@ -551,7 +551,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/txtPercentageLeftForNextLevel"
-                    style="@style/SessionLibFontSecondaryBold.Number"
+                    style="@style/EnoraKitFontSecondaryBold.Number"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:drawableTop="@drawable/session_lib_next_level_percentage"
@@ -560,7 +560,7 @@
                     android:maxLines="1"
                     android:minWidth="@dimen/_35sdp"
                     android:text="000%"
-                    android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                    android:textColor="@color/enoraKitTextColorPrimaryInverse"
                     android:textSize="@dimen/_8ssp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toTopOf="@+id/dot4"
@@ -580,7 +580,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/txtTimeLeftForNextLevel"
-                    style="@style/SessionLibFontSecondaryBold.Number"
+                    style="@style/EnoraKitFontSecondaryBold.Number"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/_10sdp"
@@ -590,7 +590,7 @@
                     android:maxLines="1"
                     android:minWidth="@dimen/_35sdp"
                     android:text="00:00:00"
-                    android:textColor="@color/sessionLibTextColorPrimaryInverse"
+                    android:textColor="@color/enoraKitTextColorPrimaryInverse"
                     android:textSize="@dimen/_8ssp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -600,7 +600,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/lblTimeLeftForNextLevel"
-                    style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                    style="@style/EnoraKitFontPrimaryMedium.TextColor.Primary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
@@ -615,7 +615,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonEndSession"
-                style="@style/Session.Lib.Button.Primary"
+                style="@style/Enora.Kit.Button.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_15sdp"

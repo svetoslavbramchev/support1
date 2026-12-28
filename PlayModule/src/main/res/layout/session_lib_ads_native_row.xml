@@ -50,7 +50,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cta"
-                style="@style/Session.Lib.Button.Glass"
+                style="@style/Enora.Kit.Button.Glass"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_5sdp"
@@ -71,7 +71,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/adAttributionView"
-                style="@style/SessionLibFontBebasNeue.TextColor.Primary"
+                style="@style/EnoraKitFontBebasNeue.TextColor.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_5sdp"
@@ -87,7 +87,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/primary"
-                style="@style/SessionLibFontBebasNeue.TextColor.Primary"
+                style="@style/EnoraKitFontBebasNeue.TextColor.Primary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -111,7 +111,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/body"
-                style="@style/SessionLibFontBebasNeue.TextColor.Secondary"
+                style="@style/EnoraKitFontBebasNeue.TextColor.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_15sdp"

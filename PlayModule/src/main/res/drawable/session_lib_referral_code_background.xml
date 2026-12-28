@@ -4,7 +4,7 @@
     <solid android:color="#9912151B" />
     <stroke
         android:width="@dimen/_1sdp"
-        android:color="@color/sessionLibColorTertiary"
+        android:color="@color/enoraKitColorTertiary"
         android:dashWidth="@dimen/_2sdp"
         android:dashGap="@dimen/_2sdp" />
     <corners android:radius="@dimen/_6sdp" />

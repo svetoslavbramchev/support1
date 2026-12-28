@@ -3,8 +3,8 @@
     android:shape="rectangle">
     <gradient
         android:angle="0"
-        android:endColor="@color/sessionLibColorTertiaryVariant"
-        android:startColor="@color/sessionLibColorTertiary" />
+        android:endColor="@color/enoraKitColorTertiaryVariant"
+        android:startColor="@color/enoraKitColorTertiary" />
     <corners android:radius="40dp" />
     <size
         android:width="20dp"

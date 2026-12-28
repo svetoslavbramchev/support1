@@ -9,48 +9,48 @@ import androidx.fragment.app.FragmentTransaction
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.support.play.module.buildora.SessionLibManager
-import com.support.play.module.foundation.base.RewardAdsListener
-import com.support.play.module.foundation.extension.closeAppForcefully
-import com.support.play.module.foundation.extension.lifecycleOwner
-import com.support.play.module.foundation.extension.safeBind
-import com.support.play.module.foundation.extension.toJson
-import com.support.play.module.presentation.character.model.SessionLibCharacter
-import com.support.play.module.presentation.earning.state.SessionLibUiState
+import com.support.play.module.buildora.EnoraKitEngine
+import com.support.play.module.foundation.core.EnoraKitActionAdListener
+import com.support.play.module.foundation.plugins.closeAppForcefully
+import com.support.play.module.foundation.plugins.lifecycleOwner
+import com.support.play.module.foundation.plugins.safeBind
+import com.support.play.module.foundation.plugins.toJson
+import com.support.play.module.presentation.persona.model.EnoraKitPersona
+import com.support.play.module.presentation.revenue.state.EnoraKitUiState
 import com.support.playlib.R
-import com.support.playlib.foundation.BaseFragment
+import com.support.playlib.foundation.CoreFragment
 import com.support.playlib.databinding.FragmentHomeBinding
-import com.support.playlib.persistentcache.LocalDataHelper
-import com.support.playlib.persistentcache.LocaleHelper
-import com.support.playlib.presentation.activity.MainActivity
-import com.support.playlib.presentation.activity.MainActivity.Companion.isDebuggerOptionAvailable
-import com.support.playlib.presentation.activity.MainActivity.Companion.isDownloadFeatureAvailable
-import com.support.playlib.presentation.activity.MainActivity.Companion.isFacebookLoginFeatureAvailable
-import com.support.playlib.presentation.activity.MainActivity.Companion.isYoutubeRewardFeatureAvailable
+import com.support.playlib.persistentcache.LocalDataStore
+import com.support.playlib.persistentcache.LanguageManager
+import com.support.playlib.presentation.activity.HomeActivity
+import com.support.playlib.presentation.activity.HomeActivity.Companion.isDebuggerOptionAvailable
+import com.support.playlib.presentation.activity.HomeActivity.Companion.isDownloadFeatureAvailable
+import com.support.playlib.presentation.activity.HomeActivity.Companion.isFacebookLoginFeatureAvailable
+import com.support.playlib.presentation.activity.HomeActivity.Companion.isYoutubeRewardFeatureAvailable
 import com.support.playlib.toolkit.handleVisualOverlaps
 import com.support.playlib.toolkit.toast
-import com.support.playlib.screenlogic.UserViewModel
+import com.support.playlib.screenlogic.AccountViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate),
-    View.OnClickListener, RewardAdsListener {
-    private val TAG = "SessionLibManager"
+class HomeFragment : CoreFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate),
+    View.OnClickListener, EnoraKitActionAdListener {
+    private val TAG = "EnoraKitManager"
     private var sessionLibHomeFragment: Fragment? = null
 
     // private var mSessionBinding: SessionLibOverlayViewBinding? = null
   /*  private var mHomeBinding: SessionLibFragmentHomeBinding? = null*/
-    private val userViewModel: UserViewModel by viewModels()
+    private val userViewModel: AccountViewModel by viewModels()
     override fun initUI() {
         mBinding?.root?.handleVisualOverlaps(marginInsteadOfPadding = false, Gravity.NO_GRAVITY)
         mBinding?.layoutToolbar?.clickListener = this
-        SessionLibManager.setMonetizationObserver()
+        EnoraKitEngine.setMonetizationObserver()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        SessionLibManager.destroyMonetizationObserver()
+        EnoraKitEngine.destroyMonetizationObserver()
     }
 
     override fun initDATA() {
@@ -71,9 +71,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private fun observeSessionEvents() {
         lifecycleScope.launch {
             //viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            SessionLibManager.getSessionLibUiState().collectLatest {
+            EnoraKitEngine.getEnoraKitUiState().collectLatest {
                 when (it) {
-                    is SessionLibUiState.OnHomePageLoaded -> {
+                    is EnoraKitUiState.OnHomePageLoaded -> {
                         Log.e(TAG, "OnHomePageLoaded")
                         it.fragment?.let { fragment ->
                             sessionLibHomeFragment = fragment
@@ -81,7 +81,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                         }
                     }
 
-                    is SessionLibUiState.OnHomePageView -> {
+                    is EnoraKitUiState.OnHomePageView -> {
                         Log.e(TAG, "OnHomePageView")
                         it.rootView?.safeBind { view ->
                             Log.e(TAG, "OnHomePageView : Created")
@@ -90,21 +90,21 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                         }
                     }
 
-                    is SessionLibUiState.OnClickedOnHomeButton -> {
+                    is EnoraKitUiState.OnClickedOnHomeButton -> {
                         Log.e(TAG, "OnClickedOnHomeButton")
-                        /*SessionLibManager.triggerGeneralAds(
+                        /*EnoraKitEngine.triggerGeneralAds(
                             AdRequestType.NONE,
                             shouldTryToMuteAdsSound = false,
                             this@HomeFragment
                         )*/
                     }
 
-                    is SessionLibUiState.OnLibInitialized -> {
+                    is EnoraKitUiState.OnLibInitialized -> {
                         Log.e(TAG, "OnLibInitialized")
                         checkAndTriggersWebViewFeature()
                     }
 
-                    is SessionLibUiState.OnSessionStarted -> {
+                    is EnoraKitUiState.OnSessionStarted -> {
                         Log.e(TAG, "OnSessionStarted")
                         it.sessionPageView?.safeBind { view ->
                             /*mSessionBinding = SessionLibOverlayViewBinding.bind(view)
@@ -112,11 +112,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                         }
                     }
 
-                    is SessionLibUiState.OnSessionSmallView -> {
+                    is EnoraKitUiState.OnSessionSmallView -> {
                         Log.e(TAG, "OnSessionSmallView")
                     }
 
-                    is SessionLibUiState.OnSessionGameStart -> {
+                    is EnoraKitUiState.OnSessionGameStart -> {
                         Log.e(TAG, "OnSessionGameStart")
                         /* invokeWhenReady {
                              findNavController().navigate(HomeFragmentDirections.actionNavHomeToGameFragment())
@@ -127,18 +127,18 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                         }
                     }
 
-                    is SessionLibUiState.OnLoadNextAssets -> {
+                    is EnoraKitUiState.OnLoadNextAssets -> {
                         Log.e(
                             TAG,
                             "OnLoadNextAssets: ${it.currentCharacter}[Lvl:${it.currentLevel}]"
                         )
                     }
 
-                    is SessionLibUiState.OnSessionEarningData -> {
+                    is EnoraKitUiState.OnSessionEarningData -> {
                         Log.e(TAG, "OnSessionEarningData")
                         it.sessionData?.let { info ->
-                            LocalDataHelper.setUserDetail(
-                                LocalDataHelper.getUserDetail()?.apply {
+                            LocalDataStore.setUserDetail(
+                                LocalDataStore.getUserDetail()?.apply {
                                     coinBalance = info.currentEarningsData.userCredits
                                     userBalance = info.currentEarningsData.userCreditsInUSD
                                     userBalanceDouble =
@@ -147,11 +147,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                         }
                     }
 
-                    is SessionLibUiState.OnEarnedAdditionalReward -> {
+                    is EnoraKitUiState.OnEarnedAdditionalReward -> {
                         Log.e(TAG, "OnEarnedAdditionalReward")
                         it.earnedCredits?.let { earnedCredits ->
-                            LocalDataHelper.setUserDetail(
-                                LocalDataHelper.getUserDetail()?.apply {
+                            LocalDataStore.setUserDetail(
+                                LocalDataStore.getUserDetail()?.apply {
                                     coinBalance = earnedCredits.credits
                                     userBalance = earnedCredits.userBalance.toFloat()
                                     userBalanceDouble =
@@ -160,104 +160,104 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                         }
                     }
 
-                    is SessionLibUiState.OnUpdateUserEarningInfo -> {
+                    is EnoraKitUiState.OnUpdateUserEarningInfo -> {
                         Log.e(TAG, "OnUpdateUserEarningInfo")
                         userViewModel.getUserInfo(onSuccess = {}, onFailure = {})
                     }
 
-                    is SessionLibUiState.OnSessionEnded -> {
+                    is EnoraKitUiState.OnSessionEnded -> {
                         Log.e(TAG, "OnSessionEnded")
                     }
 
-                    is SessionLibUiState.OnCloseAppForcefully -> {
+                    is EnoraKitUiState.OnCloseAppForcefully -> {
                         Log.e(TAG, "OnCloseAppToSecurityReason")
                         activity?.closeAppForcefully()
                     }
 
-                    is SessionLibUiState.OnEnabledDownloadFeature -> {
+                    is EnoraKitUiState.OnEnabledDownloadFeature -> {
                         Log.e(TAG, "OnEnabledDownloadFeature : ${it.isAvailable}")
-                        if (LocalDataHelper.isOnProduction() && it.isAvailable) {
+                        if (LocalDataStore.isOnProduction() && it.isAvailable) {
                             isDownloadFeatureAvailable = true
                             mBinding?.layoutToolbar?.showDownloadFeature =
                                 isDownloadFeatureAvailable
                         }
                     }
 
-                    is SessionLibUiState.OnEnabledDebugOption -> {
+                    is EnoraKitUiState.OnEnabledDebugOption -> {
                         Log.e(TAG, "OnEnabledDebugOption")
-                        if (LocalDataHelper.isOnProduction()) {
+                        if (LocalDataStore.isOnProduction()) {
                             isDebuggerOptionAvailable = true
                             mBinding?.layoutToolbar?.showAdDebuggerOption =
                                 isDebuggerOptionAvailable
                         }
                     }
 
-                    is SessionLibUiState.OnEnabledFacebookLoginFeature -> {
+                    is EnoraKitUiState.OnEnabledFacebookLoginFeature -> {
                         Log.e(TAG, "OnEnabledFacebookLoginFeature")
-                        if (LocalDataHelper.isOnProduction()) {
+                        if (LocalDataStore.isOnProduction()) {
                             isFacebookLoginFeatureAvailable = it.shouldShow  /*true*/
                             mBinding?.layoutToolbar?.showFacebookLoginFeature =
                                 isFacebookLoginFeatureAvailable
                         }
                     }
 
-                    is SessionLibUiState.OnEnabledYoutubeRewardFeature -> {
+                    is EnoraKitUiState.OnEnabledYoutubeRewardFeature -> {
                         Log.e(TAG, "OnEnabledYoutubeRewardFeature")
-                        if (LocalDataHelper.isOnProduction()) {
+                        if (LocalDataStore.isOnProduction()) {
                             isYoutubeRewardFeatureAvailable = it.isFeatureViable /*true*/
                             mBinding?.layoutToolbar?.showYoutubeRewardFeature =
                                 isYoutubeRewardFeatureAvailable
                         }
                     }
 
-                    is SessionLibUiState.OnPendingRewardFaceTecVerification -> {
+                    is EnoraKitUiState.OnPendingRewardFaceTecVerification -> {
                         Log.e(TAG, "OnPendingRewardFaceTecVerification")
                     }
 
-                    is SessionLibUiState.OnSessionLibFailure -> {
+                    is EnoraKitUiState.OnEnoraKitFailure -> {
                         Log.e(TAG, "OnSessionLibFailure")
                     }
 
-                    is SessionLibUiState.OnTriggerOtherChildAppFlow -> {
+                    is EnoraKitUiState.OnTriggerOtherChildAppFlow -> {
                         Log.e(TAG, "OnTriggerOtherChildAppFlow")
                     }
 
-                    is SessionLibUiState.OnCharacterSelectionDetailsPageView -> {
+                    is EnoraKitUiState.OnCharacterSelectionDetailsPageView -> {
                         Log.e(TAG, "OnCharacterSelectionDetailsView")
                     }
 
-                    is SessionLibUiState.OnCharacterSelectionHomePageView -> {
+                    is EnoraKitUiState.OnCharacterSelectionHomePageView -> {
                         Log.e(TAG, "OnCharacterSelectionHomeView")
                     }
 
-                    is SessionLibUiState.OnTriggerReferralFlow -> {
+                    is EnoraKitUiState.OnTriggerReferralFlow -> {
                         Log.e(TAG, "OnTriggerReferralFlow")
                         activity?.let { act ->
-                            (act as MainActivity).changeTab(R.id.navReferral)
+                            (act as HomeActivity).changeTab(R.id.navReferral)
                         }
                     }
 
-                    is SessionLibUiState.EnabledTamagotchiFlow -> {
+                    is EnoraKitUiState.EnabledTamagotchiFlow -> {
                         Log.e(TAG, "OnHomePageLoaded")
                         toast("EnabledTamagotchiFlow")
 
                         lifecycleScope.launch {
                             delay(33000)
-                            SessionLibManager.resetTamagotchiTimer()
+                            EnoraKitEngine.resetTamagotchiTimer()
                         }
                     }
 
-                    is SessionLibUiState.OnTriggerCharacterSelection -> {
+                    is EnoraKitUiState.OnTriggerCharacterSelection -> {
                         Log.e(TAG, "OnTriggerCharacterSelection")
-                        SessionLibManager.startSessionFromChildApp(getCharacterList()[0].characterId)
+                        EnoraKitEngine.startSessionFromChildApp(getCharacterList()[0].characterId)
                     }
 
-                    is SessionLibUiState.OnForceRestartTrigger -> {
+                    is EnoraKitUiState.OnForceRestartTrigger -> {
                         Log.e(TAG, "OnForceRestartTrigger")
                         toast("OnForceRestartTrigger")
                     }
 
-                    is SessionLibUiState.OnAppTransferFirebaseEvent -> {
+                    is EnoraKitUiState.OnAppTransferFirebaseEvent -> {
                         Log.e(
                             TAG,
                             "OnAppTransferFirebaseEvent : ${it.appTransferFirebaseEvent.toJson()}"
@@ -274,8 +274,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun requestToLoadHomeFragment() {
         requireContext().lifecycleOwner()?.let {
-            LocalDataHelper.getSessionUserInfo()?.let { user ->
-                SessionLibManager.getSessionHomeFragment(
+            LocalDataStore.getSessionUserInfo()?.let { user ->
+                EnoraKitEngine.getSessionHomeFragment(
                     lifecycleOwner = it,
                     userInfo = user,
                     characters = null/*getCharacterList()*/,
@@ -288,17 +288,17 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         }
     }
 
-    private fun getCharacterList(): MutableList<SessionLibCharacter> {
-        val items: ArrayList<SessionLibCharacter> = ArrayList()
+    private fun getCharacterList(): MutableList<EnoraKitPersona> {
+        val items: ArrayList<EnoraKitPersona> = ArrayList()
         items.add(
-            SessionLibCharacter(
+            EnoraKitPersona(
                 characterId = "character_1",
                 title = "Nyx, The Phantom Blade",
                 description = "Silent as the night and deadly as a shadow, Nyx is a master of speed and precision. Her dual-wielding daggers slice through enemies before they even sense her presence. With unmatched agility and a relentless pursuit of treasure, she is both a ghost and a nightmare to those who stand in her way.",
             )
         )
         items.add(
-            SessionLibCharacter(
+            EnoraKitPersona(
                 characterId = "character_2",
                 title = "Raven, The Shadow Reaper",
                 description = "A figure of darkness and death, Raven is a cold-blooded warrior who strikes with brutal efficiency. Armed with a curved blade and throwing knives, he eliminates foes from both close and long range. His strength and cunning make him an unstoppable force on the hunt for treasure and vengeance.",
@@ -318,25 +318,25 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     override fun onClick(view: View?) {
         when (view) {
             mBinding?.layoutToolbar?.btnDownloadFeature -> {
-                SessionLibManager.openDownloadFeature()
+                EnoraKitEngine.openDownloadFeature()
             }
 
             mBinding?.layoutToolbar?.btnAdDebugger -> {
-                SessionLibManager.openDebuggerOption()
+                EnoraKitEngine.openDebuggerOption()
             }
 
             mBinding?.layoutToolbar?.btnFacebookLogin -> {
-                SessionLibManager.openFacebookLoginFeature()
+                EnoraKitEngine.openFacebookLoginFeature()
             }
 
             mBinding?.layoutToolbar?.btnYoutube -> {
-                SessionLibManager.openYouTubeRewardFeature()
+                EnoraKitEngine.openYouTubeRewardFeature()
             }
 
             mBinding?.layoutToolbar?.btnSettings -> {
-                showLanguageDialog(LocaleHelper.getLanguage()) {
+                showLanguageDialog(LanguageManager.getLanguage()) {
                     lifecycleScope.launch {
-                        LocaleHelper.setLanguage(it)
+                        LanguageManager.setLanguage(it)
                         /* delay(200)
                          activity?.forceRestart()*/
                     }
@@ -410,7 +410,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     }
 
     private fun checkAndTriggersWebViewFeature() {
-        SessionLibManager.checkAndTriggersWebViewFeature(
+        EnoraKitEngine.checkAndTriggersWebViewFeature(
             onUpdateCoins = {
                 Log.e("WebViewFeature", "onUpdateCoins")
             },

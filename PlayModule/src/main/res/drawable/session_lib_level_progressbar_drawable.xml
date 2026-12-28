@@ -41,8 +41,8 @@
                         <corners android:radius="@dimen/_30sdp" />
                         <gradient
                             android:angle="90"
-                            android:endColor="@color/sessionLibColorTertiary"
-                            android:startColor="@color/sessionLibColorTertiaryVariant" />
+                            android:endColor="@color/enoraKitColorTertiary"
+                            android:startColor="@color/enoraKitColorTertiaryVariant" />
                     </shape>
                 </item>
                 <item
@@ -67,8 +67,8 @@
                         <corners android:radius="@dimen/_30sdp" />
                         <gradient
                             android:angle="90"
-                            android:endColor="@color/sessionLibColorTertiary"
-                            android:startColor="@color/sessionLibColorTertiaryVariant" />
+                            android:endColor="@color/enoraKitColorTertiary"
+                            android:startColor="@color/enoraKitColorTertiaryVariant" />
                     </shape>
                 </item>
             </layer-list>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:sessionLib="http://schemas.android.com/tools">
+    xmlns:enoraKit="http://schemas.android.com/tools">
 
     <data>
 
@@ -27,7 +27,7 @@
             app:layout_constraintEnd_toStartOf="@+id/load_state_retry"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            sessionLib:text="Failed to load" />
+            enoraKit:text="Failed to load" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/load_state_retry"
@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/_12sdp"
             android:background="@drawable/session_lib_rounded_corner_white"
-            android:backgroundTint="@color/sessionLibColorTertiary"
+            android:backgroundTint="@color/enoraKitColorTertiary"
             android:paddingHorizontal="@dimen/_15sdp"
             android:paddingVertical="@dimen/_5sdp"
             android:text="Retry"

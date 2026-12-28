@@ -7,7 +7,7 @@
 
         <variable
             name="sessionData"
-            type="com.support.play.module.presentation.earning.model.SessionLibEarningData" />
+            type="com.support.play.module.presentation.revenue.model.EnoraKitRevenueData" />
 
         <variable
             name="clickListener"
@@ -53,7 +53,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtLevel"
-                style="@style/SessionLibFontSecondaryBold.Title"
+                style="@style/EnoraKitFontSecondaryBold.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -66,7 +66,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtEarning"
-                style="@style/SessionLibFontSecondaryBold.Number"
+                style="@style/EnoraKitFontSecondaryBold.Number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -80,7 +80,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtEarningInUsd"
-                style="@style/SessionLibFontSecondaryBold.Number"
+                style="@style/EnoraKitFontSecondaryBold.Number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"

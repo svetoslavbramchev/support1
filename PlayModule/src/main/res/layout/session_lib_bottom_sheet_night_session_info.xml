@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:sessionLib="http://schemas.android.com/tools"
+    xmlns:enoraKit="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:overScrollMode="never"
-    sessionLib:background="?attr/sessionLibBackground"
-    sessionLib:theme="@style/Session.Lib.Theme"
-    sessionLib:visibility="visible">
+    enoraKit:background="?attr/enoraKitBackground"
+    enoraKit:theme="@style/Enora.Kit.Theme"
+    enoraKit:visibility="visible">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -56,7 +56,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginEnd="@dimen/_minus2sdp"
-            android:background="?attr/sessionLibNightSessionListBackground"
+            android:background="?attr/enoraKitNightSessionListBackground"
             app:layout_constraintBottom_toBottomOf="@+id/txtNightSessionDescription"
             app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
             app:layout_constraintStart_toStartOf="@+id/guidelineStart"
@@ -64,7 +64,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtTitle"
-            style="@style/SessionLibFontSecondaryBold.Title"
+            style="@style/EnoraKitFontSecondaryBold.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_35sdp"
@@ -73,11 +73,11 @@
             app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
             app:layout_constraintStart_toStartOf="@+id/guidelineStart"
             app:layout_constraintTop_toBottomOf="@+id/guidelineTop"
-            sessionLib:text="Night Session" />
+            enoraKit:text="Night Session" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtNightSessionTitle"
-            style="@style/SessionLibFontSecondaryBold.Sub.Title"
+            style="@style/EnoraKitFontSecondaryBold.Sub.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_20sdp"
@@ -85,17 +85,17 @@
             android:gravity="center"
             android:paddingStart="0dp"
             android:paddingEnd="0dp"
-            android:textColor="@color/sessionLibTextColorPrimaryInverse"
+            android:textColor="@color/enoraKitTextColorPrimaryInverse"
             app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
             app:layout_constraintStart_toStartOf="@+id/guidelineStart"
             app:layout_constraintTop_toBottomOf="@+id/txtTitle"
-            sessionLib:text="Earn More\nWhile You Sleep" />
+            enoraKit:text="Earn More\nWhile You Sleep" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
-            android:src="?attr/sessionLibSeparator"
+            android:src="?attr/enoraKitSeparator"
             app:layout_constraintBottom_toTopOf="@+id/txtNightSessionDescription"
             app:layout_constraintEnd_toEndOf="@+id/txtNightSessionTitle"
             app:layout_constraintStart_toStartOf="@+id/txtNightSessionTitle"
@@ -103,7 +103,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtNightSessionDescription"
-            style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryMedium.TextColor.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_25sdp"
@@ -116,13 +116,13 @@
             app:layout_constraintEnd_toEndOf="@+id/txtNightSessionTitle"
             app:layout_constraintStart_toStartOf="@+id/txtNightSessionTitle"
             app:layout_constraintTop_toBottomOf="@+id/txtNightSessionTitle"
-            sessionLib:text="Turn your nights into profit: Earn 2x more while you sleep and wake up to a bigger reward. The Night Session runs from 8:00 PM to 8:00 AM." />
+            enoraKit:text="Turn your nights into profit: Earn 2x more while you sleep and wake up to a bigger reward. The Night Session runs from 8:00 PM to 8:00 AM." />
 
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginEnd="@dimen/_minus2sdp"
-            android:background="?attr/sessionLibNightSessionListBackground"
+            android:background="?attr/enoraKitNightSessionListBackground"
             app:layout_constraintBottom_toBottomOf="@+id/txtChargeUpDescription"
             app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
             app:layout_constraintStart_toStartOf="@+id/guidelineStart"
@@ -130,7 +130,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtChargeUpTitle"
-            style="@style/SessionLibFontSecondaryBold.Sub.Title"
+            style="@style/EnoraKitFontSecondaryBold.Sub.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
@@ -138,24 +138,24 @@
             android:paddingStart="0dp"
             android:paddingTop="@dimen/_16sdp"
             android:paddingEnd="0dp"
-            android:textColor="@color/sessionLibTextColorPrimaryInverse"
+            android:textColor="@color/enoraKitTextColorPrimaryInverse"
             app:layout_constraintEnd_toStartOf="@+id/ivChargeUp"
             app:layout_constraintStart_toStartOf="@+id/guidelineStart"
             app:layout_constraintTop_toBottomOf="@+id/txtNightSessionDescription"
-            sessionLib:text="Charge up\nand earn 15% more" />
+            enoraKit:text="Charge up\nand earn 15% more" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
-            android:src="?attr/sessionLibSeparator"
+            android:src="?attr/enoraKitSeparator"
             app:layout_constraintBottom_toTopOf="@+id/txtChargeUpDescription"
             app:layout_constraintStart_toStartOf="@+id/txtChargeUpTitle"
             app:layout_constraintTop_toBottomOf="@+id/txtChargeUpTitle" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtChargeUpDescription"
-            style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryMedium.TextColor.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_25sdp"
@@ -168,7 +168,7 @@
             app:layout_constraintEnd_toEndOf="@+id/txtChargeUpTitle"
             app:layout_constraintStart_toStartOf="@+id/txtChargeUpTitle"
             app:layout_constraintTop_toBottomOf="@+id/txtChargeUpTitle"
-            sessionLib:text="If you keep your phone Charging in during the Night Session, your earnings will automatically increase by an additional 15%" />
+            enoraKit:text="If you keep your phone Charging in during the Night Session, your earnings will automatically increase by an additional 15%" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ivChargeUp"
@@ -176,7 +176,7 @@
             android:layout_height="0dp"
             android:layout_marginEnd="@dimen/_minus10sdp"
             android:adjustViewBounds="true"
-            android:src="?attr/sessionLibNightSessionIconChargeUp"
+            android:src="?attr/enoraKitNightSessionIconChargeUp"
             app:layout_constraintBottom_toBottomOf="@+id/txtChargeUpDescription"
             app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
             app:layout_constraintTop_toTopOf="@+id/txtChargeUpTitle" />
@@ -186,7 +186,7 @@
             android:layout_height="0dp"
             android:layout_marginEnd="@dimen/_minus2sdp"
             android:layout_marginBottom="@dimen/_minus22sdp"
-            android:background="?attr/sessionLibNightSessionListBackground"
+            android:background="?attr/enoraKitNightSessionListBackground"
             app:layout_constraintBottom_toBottomOf="@+id/buttonNightSession"
             app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
             app:layout_constraintStart_toStartOf="@+id/guidelineStart"
@@ -194,7 +194,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtDoubleEarningTitle"
-            style="@style/SessionLibFontSecondaryBold.Sub.Title"
+            style="@style/EnoraKitFontSecondaryBold.Sub.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
@@ -202,24 +202,24 @@
             android:paddingStart="0dp"
             android:paddingTop="@dimen/_16sdp"
             android:paddingEnd="0dp"
-            android:textColor="@color/sessionLibTextColorPrimaryInverse"
+            android:textColor="@color/enoraKitTextColorPrimaryInverse"
             app:layout_constraintEnd_toStartOf="@+id/ivDoubleEarning"
             app:layout_constraintStart_toStartOf="@+id/guidelineStart"
             app:layout_constraintTop_toBottomOf="@+id/txtChargeUpDescription"
-            sessionLib:text="Double\nYour Earnings" />
+            enoraKit:text="Double\nYour Earnings" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
-            android:src="?attr/sessionLibSeparator"
+            android:src="?attr/enoraKitSeparator"
             app:layout_constraintBottom_toTopOf="@+id/txtDoubleEarningDescription"
             app:layout_constraintStart_toStartOf="@+id/txtDoubleEarningTitle"
             app:layout_constraintTop_toBottomOf="@+id/txtDoubleEarningTitle" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtDoubleEarningDescription"
-            style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryMedium.TextColor.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_25sdp"
@@ -232,11 +232,11 @@
             app:layout_constraintEnd_toEndOf="@+id/txtDoubleEarningTitle"
             app:layout_constraintStart_toStartOf="@+id/txtDoubleEarningTitle"
             app:layout_constraintTop_toBottomOf="@+id/txtDoubleEarningTitle"
-            sessionLib:text="Complete a 5-hour Night Session and we’ll double everything you Have earned including the bonuses above And the best part? It all happens while you sleep!" />
+            enoraKit:text="Complete a 5-hour Night Session and we’ll double everything you Have earned including the bonuses above And the best part? It all happens while you sleep!" />
 
-        <com.support.play.module.foundation.views.SubTitleMaterialButton
+        <com.support.play.module.foundation.widgets.EnoraKitCaptionButton
             android:id="@+id/buttonNightSession"
-            style="@style/Session.Lib.Button.Primary"
+            style="@style/Enora.Kit.Button.Primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
@@ -247,9 +247,9 @@
             app:layout_constraintStart_toStartOf="@+id/guidelineStart"
             app:layout_constraintTop_toBottomOf="@+id/txtDoubleEarningDescription"
             app:smb_subtitleFont="@font/session_lib_primary_font_bold"
-            app:smb_subtitleTextColor="@color/sessionLibTextColorPrimary"
+            app:smb_subtitleTextColor="@color/enoraKitTextColorPrimary"
             app:smb_subtitleTextSize="@dimen/_6ssp"
-            sessionLib:text="Night Session" />
+            enoraKit:text="Night Session" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ivDoubleEarning"
@@ -257,7 +257,7 @@
             android:layout_height="0dp"
             android:layout_marginEnd="@dimen/_minus8sdp"
             android:adjustViewBounds="true"
-            android:src="?attr/sessionLibNightSessionIconDoubleEarning"
+            android:src="?attr/enoraKitNightSessionIconDoubleEarning"
             app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
             app:layout_constraintTop_toTopOf="@+id/txtDoubleEarningTitle" />
 
@@ -268,6 +268,6 @@
             android:layout_margin="@dimen/_12sdp"
             app:layout_constraintEnd_toStartOf="@+id/guidelineEnd"
             app:layout_constraintTop_toBottomOf="@+id/guidelineTop"
-            app:srcCompat="?attr/sessionLibIconClose" />
+            app:srcCompat="?attr/enoraKitIconClose" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

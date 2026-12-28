@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:sessionLib="http://schemas.android.com/tools"
+    xmlns:enoraKit="http://schemas.android.com/tools"
     android:id="@+id/layoutAlertDialog"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:animateLayoutChanges="true"
-    android:background="?attr/sessionLibBackground"
+    android:background="?attr/enoraKitBackground"
     android:clipToPadding="false"
     android:visibility="gone"
-    sessionLib:background="?attr/sessionLibBackground"
-    sessionLib:theme="@style/Session.Lib.Theme"
-    sessionLib:visibility="gone">
+    enoraKit:background="?attr/enoraKitBackground"
+    enoraKit:theme="@style/Enora.Kit.Theme"
+    enoraKit:visibility="gone">
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/buttonDialogClose"
@@ -20,7 +20,7 @@
         android:layout_marginEnd="@dimen/_10sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="?attr/sessionLibIconClose" />
+        app:srcCompat="?attr/enoraKitIconClose" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -86,7 +86,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/txtDialogTitle"
-                    style="@style/SessionLibFontSecondaryBold.Title"
+                    style="@style/EnoraKitFontSecondaryBold.Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -106,11 +106,11 @@
                     app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
                     app:layout_constraintStart_toStartOf="@+id/guidelineStart"
                     app:layout_constraintTop_toBottomOf="@+id/txtDialogTitle"
-                    app:srcCompat="?attr/sessionLibIconLogo" />
+                    app:srcCompat="?attr/enoraKitIconLogo" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/txtDialogSubTitle"
-                    style="@style/SessionLibFontSecondaryBold.Sub.Title"
+                    style="@style/EnoraKitFontSecondaryBold.Sub.Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_10sdp"
@@ -141,7 +141,7 @@
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtDialogEarning"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -152,12 +152,12 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        sessionLib:text="000000"
-                        sessionLib:visibility="visible" />
+                        enoraKit:text="000000"
+                        enoraKit:visibility="visible" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtDialogAdditionalEarning"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -168,8 +168,8 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/txtDialogEarning"
-                        sessionLib:text="000000"
-                        sessionLib:visibility="visible" />
+                        enoraKit:text="000000"
+                        enoraKit:visibility="visible" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -184,7 +184,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/txtDialogMessage"
-                    style="@style/SessionLibFontPrimaryRegular.TextColor.Secondary"
+                    style="@style/EnoraKitFontPrimaryRegular.TextColor.Secondary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_10sdp"
@@ -200,7 +200,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonDialogPositive"
-                style="@style/Session.Lib.Button.Primary"
+                style="@style/Enora.Kit.Button.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_15sdp"
@@ -215,7 +215,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonDialogNegative"
-                style="@style/Session.Lib.Button.Primary"
+                style="@style/Enora.Kit.Button.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_25sdp"
@@ -229,7 +229,7 @@
 
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/progressDialogView"
-                style="@style/SessionLibProgressBar"
+                style="@style/EnoraKitProgressBar"
                 android:layout_marginHorizontal="@dimen/_5sdp"
                 android:visibility="invisible"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -239,7 +239,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtDialogInstruction"
-                style="@style/SessionLibFontPrimaryRegular.TextColor.Secondary"
+                style="@style/EnoraKitFontPrimaryRegular.TextColor.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_20sdp"
@@ -251,8 +251,8 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/buttonDialogNegative"
                 app:layout_goneMarginTop="@dimen/_minus18sdp"
-                sessionLib:text="You will be returned to your active session after 10 seconds"
-                sessionLib:visibility="visible" />
+                enoraKit:text="You will be returned to your active session after 10 seconds"
+                enoraKit:visibility="visible" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -9,7 +9,7 @@
             name="clickListener"
             type="android.view.View.OnClickListener" />
 
-        <import type="com.support.playlib.persistentcache.LocalDataHelper" />
+        <import type="com.support.playlib.persistentcache.LocalDataStore" />
 
         <variable
             name="appTitle"
@@ -124,7 +124,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvName"
-                style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_5sdp"
@@ -134,7 +134,7 @@
                 android:maxWidth="@dimen/_120sdp"
                 android:maxLines="1"
                 android:minWidth="@dimen/_40sdp"
-                android:setNumericAdverb="@{LocalDataHelper.INSTANCE.userDetail.coinBalance}"
+                android:setNumericAdverb="@{LocalDataStore.INSTANCE.userDetail.coinBalance}"
                 android:textSize="@dimen/_9ssp"
                 app:layout_constraintStart_toEndOf="@+id/userImage"
                 app:layout_constraintTop_toTopOf="@+id/userImage"
@@ -142,10 +142,10 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvAmount"
-                style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                style="@style/EnoraKitFontPrimaryMedium.TextColor.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:setValue="@{LocalDataHelper.INSTANCE.userDetail.getBalanceWithCurrency()}"
+                android:setValue="@{LocalDataStore.INSTANCE.userDetail.getBalanceWithCurrency()}"
                 android:textColor="@color/colorTertiary"
                 android:textSize="@dimen/_6ssp"
                 app:layout_constraintStart_toStartOf="@+id/tvName"
@@ -163,7 +163,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtTitle"
-                style="@style/SessionLibFontSecondaryBold.Title"
+                style="@style/EnoraKitFontSecondaryBold.Title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_5sdp"
@@ -181,7 +181,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/txtSubTitle"
-                style="@style/SessionLibFontPrimaryRegular.TextColor.Secondary"
+                style="@style/EnoraKitFontPrimaryRegular.TextColor.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_35sdp"

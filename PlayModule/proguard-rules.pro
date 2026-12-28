@@ -129,7 +129,7 @@
     native <methods>;
 }
 -keep class androidx.databinding.** { *; }
--keep class com.support.play.module.foundation.extension.** { *; }
+-keep class com.support.play.module.foundation.plugins.** { *; }
 
 
 #------------------PubScale ----------------------------------------

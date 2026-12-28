@@ -35,7 +35,7 @@ data class User(
     @SerializedName("watchVideoForPresent") private var _bonusRewardProgress: Int = 0,
     var externalSessionCode: String? = null,
 
-    @SerializedName("showCycleAds") var showCycleAds: Boolean = false,
+    @SerializedName("showCycleAds") var showOrbitAds: Boolean = false,
     @SerializedName("maxTryForAds") var maxTryForAds: Int = 20,
     @SerializedName("appWillReopenAfterTimeDecrement") var appWillReopenAfterTimeDecrement: Int = 31000,
     @SerializedName("clickPercentage") var clickPercentage: Int? = 0,

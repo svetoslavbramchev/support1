@@ -41,7 +41,7 @@ object SessionLibInitializer {
     fun initialize(onSetupCompleted: (() -> Unit)? = null, onSetupFailure: (() -> Unit)? = null) {
         val langCode = LocaleHelper.getLanguage().locale
         val langName = LocaleHelper.getLanguage().name
-        SessionLibManager.initializeSessionLib(
+        EnoraKitEngine.initializeSessionLib(
             lifecycleOwner = ProcessLifecycleOwner.get(),
             application = Controller.instance,
             applicationId = BuildConfig.APPLICATION_ID,
@@ -75,7 +75,7 @@ object SessionLibInitializer {
         Log.e("AppConfig", "Changed")
         val langCode = LocaleHelper.getLanguage().locale
         val langName = LocaleHelper.getLanguage().name
-        SessionLibManager.updateSessionLibLocal(
+        EnoraKitEngine.updateSessionLibLocal(
             languageCode = langCode,
             languageName = langName,
             null
@@ -108,17 +108,17 @@ Describe the purpose of all the properties used during the initialization of the
 - **nextSyncTime:** You can modify the API call interval for the saved focus time. By default, value is 30 seconds.
 - **isAppInXPMode:** If your app includes XP mode, you need to set this value to `true`. The default value is `false`.
 - **shouldShowDoubleRevenueFeature:** Although the Double Revenue feature is controlled by the back-end, it can be forcibly disabled by setting the flag to `false`. By default, the flag is set to `true`.
-- **shouldInitDefaultMonetization:** If you want to initialize the monetization library from the child, you need to set this flag to `false` and call the method `SessionLibManager.initMonetization()` to initialize it. By default, the flag is set to `true`.
+- **shouldInitDefaultMonetization:** If you want to initialize the monetization library from the child, you need to set this flag to `false` and call the method `EnoraKitEngine.initMonetization()` to initialize it. By default, the flag is set to `true`.
 
 <br><br>
 **Step 5 : Load home page** <br>
 
-The following method can be used to request a fragment of the home page. So it will be return fragment in `OnHomePageLoaded` event of `SessionLibManager.getSessionLibUiState()` shared flow.
+The following method can be used to request a fragment of the home page. So it will be return fragment in `OnHomePageLoaded` event of `EnoraKitEngine.getSessionLibUiState()` shared flow.
 
 ```
 private fun requestToLoadHomeFragment() {
-        LocalDataHelper.getSessionUserInfo()?.let { user ->
-            SessionLibManager.getSessionHomeFragment(
+        LocalDataStore.getSessionUserInfo()?.let { user ->
+            EnoraKitEngine.getSessionHomeFragment(
                 lifecycleOwner = this,
                 userInfo = user,
                 characters = null,
@@ -130,7 +130,7 @@ private fun requestToLoadHomeFragment() {
     }
 ```
 **The Session library requires data**<br>
-Please include this method in the `LocalDataHelper` class.
+Please include this method in the `LocalDataStore` class.
 
 ```
 fun getSessionUserInfo(): SessionLibUserInfo? {
@@ -139,7 +139,7 @@ fun getSessionUserInfo(): SessionLibUserInfo? {
                 userId = user.id,
                 userName = user.name,
                 email = user.email,
-                showCycleAds = user.showCycleAds,
+                showOrbitAds = user.showCycleAds,
                 canUseTransparentOverlay = user.canUseTransparentOverlay,
                 isOnProduction = user.isOnProduction
             )
@@ -165,7 +165,7 @@ sessionLibHomeFragment
 
 /** Assign the loaded library fragment to sessionLibHomeFragment for reuse later. **/
 lifecycleScope.launch {
-            SessionLibManager.getSessionLibUiState().collectLatest {
+            EnoraKitEngine.getSessionLibUiState().collectLatest {
                 when (it) {
                     is SessionLibUiState.OnHomePageLoaded -> {
                         it.fragment?.let { fragment ->
@@ -184,7 +184,7 @@ lifecycleScope.launch {
 To load the Session Library home screen in your fragment or activity, you must first observe the session state callback provided by the library. This observation should be initialized in the `onCreate()` method of your activity or fragment not in `onCreateView()` or `onResume()` as it only needs to be set once. You may also implement additional validation based on your specific use case to load session state callback.
 ```
 lifecycleScope.launch {
-            SessionLibManager.getSessionLibUiState().collectLatest {
+            EnoraKitEngine.getSessionLibUiState().collectLatest {
                 when (it) {
                     is SessionLibUiState.OnHomePageLoaded -> {}
                     is SessionLibUiState.OnHomePageView -> {}
@@ -220,23 +220,23 @@ lifecycleScope.launch {
 - **OnSessionEnded:** You have received this event when session is ended and also event returns the current session data in both object and JSONObject formats, allowing you to utilize the data as needed within your base app..
 - **OnSessionGameStart:** You can navigate to the game page when this event is received.
 - **OnSessionStarted:** You have received the root view of the session library’s session page and alert dialog page, so it's allowing you to manage additional functionality within your base app.
-- **OnTriggerCharacterSelection:** If you want to integrate the character selection module from your base, you can set `shouldShowCharacterSelectionFromChildApp: true` when requesting the home page, and call the method `SessionLibManager.startSessionFromChildApp(characterId)` after a character is selected..
+- **OnTriggerCharacterSelection:** If you want to integrate the character selection module from your base, you can set `shouldShowCharacterSelectionFromChildApp: true` when requesting the home page, and call the method `EnoraKitEngine.startSessionFromChildApp(characterId)` after a character is selected..
 - **OnTriggerOtherChildAppFlow:** If you want to trigger any other flow of the base app after the session has ended, such as showing a special offer flow from the offer-wall library, you can do so accordingly.
-- **OnEnabledDebugOption:** This event enables the display of the debug option icon in the base app. When the icon is clicked, you should call `SessionLibManager.openDebuggerOption()` to launch the debugging features of the monetization library.
-- **OnEnabledDownloadFeature:** This event enables the display of the download feature icon in the base app. When the icon is clicked, you should call `SessionLibManager.openDownloadFeature()` to launch the download features of the monetization library.
+- **OnEnabledDebugOption:** This event enables the display of the debug option icon in the base app. When the icon is clicked, you should call `EnoraKitEngine.openDebuggerOption()` to launch the debugging features of the monetization library.
+- **OnEnabledDownloadFeature:** This event enables the display of the download feature icon in the base app. When the icon is clicked, you should call `EnoraKitEngine.openDownloadFeature()` to launch the download features of the monetization library.
 - **OnTriggerReferralFlow:** You need to navigate to the offer page when this event is received from the 2x features, if they are enabled.
 - **OnCharacterSelectionHomePageView:** You have received the root view of the session Library’s character home page and allowing you to manage additional functionality within your base app.
 - **OnCharacterSelectionDetailsPageView:** You have received the root view of the session Library’s character selection details page and allowing you to manage additional functionality within your base app.
-- **OnPendingRewardFaceTecVerification:** Use this event to verify the pending reward flow with FaceTec. After verification, report the result to the session library by invoking `SessionLibManager.updateFaceTecStatus(true/false)`.
+- **OnPendingRewardFaceTecVerification:** Use this event to verify the pending reward flow with FaceTec. After verification, report the result to the session library by invoking `EnoraKitEngine.updateFaceTecStatus(true/false)`.
 - **OnUpdateUserEarningInfo:** You need to call the `getUser()` API within this event to retrieve the updated user earnings data.
 - **OnCloseAppForcefully:** In case of any security concerns, the application can be forcibly closed to ensure user safety and data protection.
 
 **Send the Intent data to the Session Library**<br>
-You need to pass intent data to the session library to handle features such as Double Revenue, Special Offers, and others. Ensure that you call the method `SessionLibManager.onNewIntent(intent)` within the `onNewIntent()` override method, do not simply replace the existing code.
+You need to pass intent data to the session library to handle features such as Double Revenue, Special Offers, and others. Ensure that you call the method `EnoraKitEngine.onNewIntent(intent)` within the `onNewIntent()` override method, do not simply replace the existing code.
 ```
 override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        SessionLibManager.onNewIntent(intent)
+        EnoraKitEngine.onNewIntent(intent)
     }
 ```
 

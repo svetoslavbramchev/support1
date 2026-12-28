@@ -13,10 +13,10 @@
                 android:startY="0.862"
                 android:type="linear">
                 <item
-                    android:color="?attr/sessionLibColorGradientStart"
+                    android:color="?attr/enoraKitColorGradientStart"
                     android:offset="0" />
                 <item
-                    android:color="?attr/sessionLibColorGradientEnd"
+                    android:color="?attr/enoraKitColorGradientEnd"
                     android:offset="1" />
             </gradient>
         </aapt:attr>
@@ -30,10 +30,10 @@
                 android:startY="0.862"
                 android:type="linear">
                 <item
-                    android:color="?attr/sessionLibColorGradientStart"
+                    android:color="?attr/enoraKitColorGradientStart"
                     android:offset="0" />
                 <item
-                    android:color="?attr/sessionLibColorGradientEnd"
+                    android:color="?attr/enoraKitColorGradientEnd"
                     android:offset="1" />
             </gradient>
         </aapt:attr>
@@ -47,10 +47,10 @@
                 android:startY="0.862"
                 android:type="linear">
                 <item
-                    android:color="?attr/sessionLibColorGradientStart"
+                    android:color="?attr/enoraKitColorGradientStart"
                     android:offset="0" />
                 <item
-                    android:color="?attr/sessionLibColorGradientEnd"
+                    android:color="?attr/enoraKitColorGradientEnd"
                     android:offset="1" />
             </gradient>
         </aapt:attr>

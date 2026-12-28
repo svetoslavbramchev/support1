@@ -35,7 +35,7 @@ data class UserConfig(
     @SerializedName("countries") var countries: ArrayList<String>? = null,
     @SerializedName("multiplePlayerPeopleInfo") var multiplePlayerPeopleInfo: String = "",
     @SerializedName("contactFormText") val contactUsInfo: String? = null,
-    @SerializedName("getCycleAdsRewardForceTime") var getCycleAdsRewardForceTime: Long = 60000,
+    @SerializedName("getCycleAdsRewardForceTime") var getOrbitAdsRewardForceTime: Long = 60000,
     var downloadBonusForMiningSession: Int = 0,
     @SerializedName("gcid") var googleClientId: String? = "",
     @SerializedName("downloadsNeededForCyclicAds")

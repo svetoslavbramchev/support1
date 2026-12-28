@@ -113,38 +113,38 @@
         </attr>
     </declare-styleable>
 
-    <declare-styleable name="SessionLib">
-        <attr name="sessionLibBackground" format="reference|color" />
-        <attr name="sessionLibSmallViewBackground" format="reference|color" />
-        <attr name="sessionLibIconClose" format="reference" />
-        <attr name="sessionLibIconLogo" format="reference" />
-        <attr name="sessionLibIconEndSession" format="reference" />
-        <attr name="sessionLibIconReward" format="reference" />
-        <attr name="sessionLibIconMilestoneReward" format="reference" />
-        <attr name="sessionLibIconLevelUp" format="reference" />
-        <attr name="sessionLibIconNightSessionLevelUp" format="reference" />
-        <attr name="sessionLibIconRevenueEarnMore" format="reference" />
-        <attr name="sessionLibIconRevenueDownloadFeature" format="reference" />
-        <attr name="sessionLibIconRevenueReferralProgram" format="reference" />
+    <declare-styleable name="EnoraKit">
+        <attr name="enoraKitBackground" format="reference|color" />
+        <attr name="enoraKitSmallViewBackground" format="reference|color" />
+        <attr name="enoraKitIconClose" format="reference" />
+        <attr name="enoraKitIconLogo" format="reference" />
+        <attr name="enoraKitIconEndSession" format="reference" />
+        <attr name="enoraKitIconReward" format="reference" />
+        <attr name="enoraKitIconMilestoneReward" format="reference" />
+        <attr name="enoraKitIconLevelUp" format="reference" />
+        <attr name="enoraKitIconNightSessionLevelUp" format="reference" />
+        <attr name="enoraKitIconRevenueEarnMore" format="reference" />
+        <attr name="enoraKitIconRevenueDownloadFeature" format="reference" />
+        <attr name="enoraKitIconRevenueReferralProgram" format="reference" />
 
-        <attr name="sessionLibSeparator" format="reference" />
-        <attr name="sessionLibNightSessionBackground" format="reference|color" />
-        <attr name="sessionLibHighlightPrimaryColor" format="color" />
-        <attr name="sessionLibHighlightSecondaryColor" format="color" />
-        <attr name="sessionLibNightSessionListBackground" format="reference|color" />
-        <attr name="sessionLibNightSessionIconChargeUp" format="reference|color" />
-        <attr name="sessionLibNightSessionIconDoubleEarning" format="reference|color" />
-        <attr name="sessionLibHighlightBoldFontFamily" format="reference" />
-        <attr name="sessionLibNewAppsListBackground" format="reference|color" />
+        <attr name="enoraKitSeparator" format="reference" />
+        <attr name="enoraKitNightSessionBackground" format="reference|color" />
+        <attr name="enoraKitHighlightPrimaryColor" format="color" />
+        <attr name="enoraKitHighlightSecondaryColor" format="color" />
+        <attr name="enoraKitNightSessionListBackground" format="reference|color" />
+        <attr name="enoraKitNightSessionIconChargeUp" format="reference|color" />
+        <attr name="enoraKitNightSessionIconDoubleEarning" format="reference|color" />
+        <attr name="enoraKitHighlightBoldFontFamily" format="reference" />
+        <attr name="enoraKitNewAppsListBackground" format="reference|color" />
 
-        <attr name="sessionLibColorGradientStart" format="color" />
-        <attr name="sessionLibColorGradientEnd" format="color" />
-        <attr name="sessionLibColorGradientStrokeStart" format="color" />
-        <attr name="sessionLibColorGradientStrokeEnd" format="color" />
+        <attr name="enoraKitColorGradientStart" format="color" />
+        <attr name="enoraKitColorGradientEnd" format="color" />
+        <attr name="enoraKitColorGradientStrokeStart" format="color" />
+        <attr name="enoraKitColorGradientStrokeEnd" format="color" />
 
-        <attr name="sessionLibColorShimmer" format="color" />
-        <attr name="sessionLibColorShimmerBase" format="color" />
-        <attr name="sessionLibChestUnavailable" format="reference" />
+        <attr name="enoraKitColorShimmer" format="color" />
+        <attr name="enoraKitColorShimmerBase" format="color" />
+        <attr name="enoraKitChestUnavailable" format="reference" />
     </declare-styleable>
 
 </resources>

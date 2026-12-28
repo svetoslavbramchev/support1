@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:sessionLib="http://schemas.android.com/tools">
+    xmlns:enoraKit="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="chestConfig"
-            type="com.support.play.module.presentation.chest.model.SessionLibChestConfig" />
+            type="com.support.play.module.presentation.vault.model.EnoraKitVaultConfig" />
 
         <variable
             name="nightSession"
-            type="com.support.play.module.presentation.nightsession.model.SessionLibNightSessionConfig" />
+            type="com.support.play.module.presentation.nightrealm.model.EnoraKitNightRealmConfig" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:animateLayoutChanges="true"
-        sessionLib:background="?attr/sessionLibBackground"
-        sessionLib:theme="@style/Session.Lib.Theme">
+        enoraKit:background="?attr/enoraKitBackground"
+        enoraKit:theme="@style/Enora.Kit.Theme">
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/layoutContainer"
@@ -89,8 +89,8 @@
                         android:visibility="visible"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:srcCompat="?attr/sessionLibIconClose"
-                        sessionLib:visibility="visible" />
+                        app:srcCompat="?attr/enoraKitIconClose"
+                        enoraKit:visibility="visible" />
 
                     <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/dividerTop1"
@@ -105,7 +105,7 @@
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestName"
-                        style="@style/SessionLibFontSecondaryBold.Sub.Title"
+                        style="@style/EnoraKitFontSecondaryBold.Sub.Title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_15sdp"
@@ -113,12 +113,12 @@
                         app:layout_constraintEnd_toStartOf="@+id/txtRemainingTime"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/dividerTop1"
-                        sessionLib:setValue="@{chestConfig.chestRewardData.getCurrentChestName(``)}"
-                        sessionLib:text="Rare Chest" />
+                        enoraKit:setValue="@{chestConfig.chestRewardData.getCurrentChestName(``)}"
+                        enoraKit:text="Rare Chest" />
 
-                    <com.support.play.module.foundation.views.SubTitleMaterialButton
+                    <com.support.play.module.foundation.widgets.EnoraKitCaptionButton
                         android:id="@+id/txtRemainingTime"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:background="@android:color/transparent"
@@ -138,11 +138,11 @@
                         app:layout_constraintTop_toTopOf="@+id/txtChestName"
                         app:smb_subtitleAllCaps="false"
                         app:smb_subtitleFont="@font/session_lib_primary_font_medium"
-                        app:smb_subtitleTextColor="@color/sessionLibColorTertiary"
+                        app:smb_subtitleTextColor="@color/enoraKitColorTertiary"
                         app:smb_subtitleTextSize="@dimen/_6ssp"
-                        sessionLib:setSubTitle="@{chestConfig.textLabel5}"
-                        sessionLib:setValue="@{chestConfig.chestRewardData.remainingTime}"
-                        sessionLib:text="3h 54m" />
+                        enoraKit:setSubTitle="@{chestConfig.textLabel5}"
+                        enoraKit:setValue="@{chestConfig.chestRewardData.remainingTime}"
+                        enoraKit:text="3h 54m" />
 
                     <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/dividerTop2"
@@ -157,23 +157,23 @@
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/lblTotalSpendTime"
-                        style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryMedium.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/_15sdp"
                         android:layout_marginTop="@dimen/_6sdp"
                         android:gravity="center"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_8ssp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/dividerTop2"
-                        sessionLib:setValue="@{chestConfig.headerLabel}"
-                        sessionLib:text="Total Time" />
+                        enoraKit:setValue="@{chestConfig.headerLabel}"
+                        enoraKit:text="Total Time" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtTotalSpendTime"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -182,22 +182,22 @@
                         app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
                         app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
                         app:layout_constraintTop_toBottomOf="@+id/lblTotalSpendTime"
-                        sessionLib:setValue="@{chestConfig.chestRewardData.showTimeAndEarning()}"
-                        sessionLib:text="3h 54m" />
+                        enoraKit:setValue="@{chestConfig.chestRewardData.showTimeAndEarning()}"
+                        enoraKit:text="3h 54m" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtTotalSpendTimeInfo"
-                        style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryMedium.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_9ssp"
                         app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
                         app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
                         app:layout_constraintTop_toBottomOf="@+id/txtTotalSpendTime"
-                        sessionLib:setValue="@{chestConfig.earningInstruction}"
-                        sessionLib:text="Keep playing to unlock!" />
+                        enoraKit:setValue="@{chestConfig.earningInstruction}"
+                        enoraKit:text="Keep playing to unlock!" />
 
                     <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/ivChestImage"
@@ -208,13 +208,13 @@
                         app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
                         app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
                         app:layout_constraintTop_toBottomOf="@+id/txtTotalSpendTimeInfo"
-                        sessionLib:imageResource="@{chestConfig.chestRewardData.getCurrentChestImage()}"
-                        sessionLib:setBouncingEffect="@{true}"
-                        sessionLib:srcCompat="@drawable/session_lib_ic_chest_rare" />
+                        enoraKit:imageResource="@{chestConfig.chestRewardData.getCurrentChestImage()}"
+                        enoraKit:setBouncingEffect="@{true}"
+                        enoraKit:srcCompat="@drawable/session_lib_ic_chest_rare" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtReward"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -223,11 +223,11 @@
                         app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
                         app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
                         app:layout_constraintTop_toBottomOf="@+id/ivChestImage"
-                        sessionLib:setValue="@{chestConfig.chestRewardData.estimatedReward}"
-                        sessionLib:text="$0.01 – $0.05" />
+                        enoraKit:setValue="@{chestConfig.chestRewardData.estimatedReward}"
+                        enoraKit:text="$0.01 – $0.05" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_2sdp"
@@ -238,10 +238,10 @@
                         app:layout_constraintBottom_toTopOf="@+id/levelProgressBar"
                         app:layout_constraintStart_toStartOf="@+id/levelProgressBar"
                         app:textAllCaps="true"
-                        sessionLib:text="0h" />
+                        enoraKit:text="0h" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_2sdp"
@@ -251,8 +251,8 @@
                         app:layout_constraintBottom_toTopOf="@+id/levelProgressBar"
                         app:layout_constraintEnd_toEndOf="@+id/levelProgressBar"
                         app:textAllCaps="true"
-                        sessionLib:setValue="@{chestConfig.chestRewardData.getSessionHour()+`h`}"
-                        sessionLib:text="3h" />
+                        enoraKit:setValue="@{chestConfig.chestRewardData.getSessionHour()+`h`}"
+                        enoraKit:text="3h" />
 
                     <ProgressBar
                         android:id="@+id/levelProgressBar"
@@ -269,11 +269,11 @@
                         app:layout_constraintEnd_toEndOf="@+id/lblTotalSpendTime"
                         app:layout_constraintStart_toStartOf="@+id/lblTotalSpendTime"
                         app:layout_constraintTop_toBottomOf="@+id/txtReward"
-                        sessionLib:max="100"
-                        sessionLib:progress="50" />
+                        enoraKit:max="100"
+                        enoraKit:progress="50" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimaryMedium.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryMedium.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/_20sdp"
@@ -383,9 +383,9 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <com.support.play.module.foundation.views.SubTitleMaterialButton
+                    <com.support.play.module.foundation.widgets.EnoraKitCaptionButton
                         android:id="@+id/lblChestType"
-                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="0dp"
                         android:background="@android:color/transparent"
@@ -413,9 +413,9 @@
                         app:smb_subtitleAllCaps="false"
                         app:smb_subtitleFont="@font/session_lib_primary_font_medium"
                         app:smb_subtitleTextSize="@dimen/_5ssp"
-                        sessionLib:setSubTitle="@{chestConfig.textLabel10}"
-                        sessionLib:setValue="@{chestConfig.textLabel9}"
-                        sessionLib:text="Chest" />
+                        enoraKit:setSubTitle="@{chestConfig.textLabel10}"
+                        enoraKit:setValue="@{chestConfig.textLabel9}"
+                        enoraKit:text="Chest" />
 
                     <!--Common chest UI elements-->
 
@@ -430,12 +430,12 @@
                         app:layout_constraintEnd_toStartOf="@+id/txtChestType1"
                         app:layout_constraintStart_toEndOf="@+id/guidelineInnerStart"
                         app:layout_constraintTop_toBottomOf="@+id/guidelineInnerTop"
-                        sessionLib:imageResource="@{chestConfig.getChestType1().getChestImage()}"
-                        sessionLib:src="@drawable/session_lib_ic_chest_common" />
+                        enoraKit:imageResource="@{chestConfig.getChestType1().getChestImage()}"
+                        enoraKit:src="@drawable/session_lib_ic_chest_common" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestType1"
-                        style="@style/SessionLibFontSecondaryBold.Field.Label"
+                        style="@style/EnoraKitFontSecondaryBold.Field.Label"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/_10sdp"
@@ -446,26 +446,26 @@
                         app:layout_constraintTop_toBottomOf="@+id/guidelineInnerTop"
                         app:layout_constraintVertical_bias="0.35"
                         app:layout_constraintWidth_percent="0.20"
-                        sessionLib:setValue="@{chestConfig.getChestType1().name}"
-                        sessionLib:text="Common Chest" />
+                        enoraKit:setValue="@{chestConfig.getChestType1().name}"
+                        enoraKit:text="Common Chest" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="end"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_5ssp"
                         app:layout_constraintEnd_toEndOf="@+id/txtChestType1"
                         app:layout_constraintStart_toStartOf="@+id/txtChestType1"
                         app:layout_constraintTop_toBottomOf="@+id/txtChestType1"
-                        sessionLib:setValue="@{chestConfig.getChestType1().chancePercentage}"
-                        sessionLib:text="80% Chance to get" />
+                        enoraKit:setValue="@{chestConfig.getChestType1().chancePercentage}"
+                        enoraKit:text="80% Chance to get" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestTypeReward1"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_15sdp"
@@ -476,12 +476,12 @@
                         android:textSize="@dimen/_8ssp"
                         app:layout_constraintBottom_toTopOf="@+id/guidelineInnerCenterVertical"
                         app:layout_constraintStart_toEndOf="@+id/guidelineInnerStart"
-                        sessionLib:setValue="@{chestConfig.getChestType1().estimatedReward}"
-                        sessionLib:text="$0.01 - $0.05" />
+                        enoraKit:setValue="@{chestConfig.getChestType1().estimatedReward}"
+                        enoraKit:text="$0.01 - $0.05" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestSessionTime1"
-                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_5sdp"
@@ -489,7 +489,7 @@
                         android:drawablePadding="@dimen/_3sdp"
                         android:gravity="start"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_7ssp"
                         app:drawableEndCompat="@drawable/session_lib_ic_session_clock"
                         app:layout_constrainedWidth="true"
@@ -498,23 +498,23 @@
                         app:layout_constraintHorizontal_bias="0.0"
                         app:layout_constraintStart_toEndOf="@+id/txtChestTypeReward1"
                         app:layout_constraintTop_toTopOf="@+id/txtChestTypeReward1"
-                        sessionLib:setValue="@{chestConfig.getChestType1().getSessionHourWithLabel(context)}"
-                        sessionLib:text="1 hours" />
+                        enoraKit:setValue="@{chestConfig.getChestType1().getSessionHourWithLabel(context)}"
+                        enoraKit:text="1 hours" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/_20sdp"
                         android:gravity="start"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_5ssp"
                         app:layout_constraintEnd_toStartOf="@+id/guidelineInnerCenterHorizontal"
                         app:layout_constraintStart_toStartOf="@+id/txtChestSessionTime1"
                         app:layout_constraintTop_toBottomOf="@+id/txtChestSessionTime1"
-                        sessionLib:setValue="@{chestConfig.getChestType1().requiredHourLabel}"
-                        sessionLib:text="Session Time" />
+                        enoraKit:setValue="@{chestConfig.getChestType1().requiredHourLabel}"
+                        enoraKit:text="Session Time" />
 
                     <!--Rare chest UI elements-->
 
@@ -529,12 +529,12 @@
                         app:layout_constraintEnd_toStartOf="@+id/guidelineInnerEnd"
                         app:layout_constraintStart_toEndOf="@+id/txtChestType2"
                         app:layout_constraintTop_toBottomOf="@+id/guidelineInnerTop"
-                        sessionLib:imageResource="@{chestConfig.getChestType2().getChestImage()}"
-                        sessionLib:src="@drawable/session_lib_ic_chest_rare" />
+                        enoraKit:imageResource="@{chestConfig.getChestType2().getChestImage()}"
+                        enoraKit:src="@drawable/session_lib_ic_chest_rare" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestType2"
-                        style="@style/SessionLibFontSecondaryBold.Field.Label"
+                        style="@style/EnoraKitFontSecondaryBold.Field.Label"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_10sdp"
@@ -545,26 +545,26 @@
                         app:layout_constraintTop_toBottomOf="@+id/guidelineInnerTop"
                         app:layout_constraintVertical_bias="0.35"
                         app:layout_constraintWidth_percent="0.20"
-                        sessionLib:setValue="@{chestConfig.getChestType2().name}"
-                        sessionLib:text="Rare\nChest" />
+                        enoraKit:setValue="@{chestConfig.getChestType2().name}"
+                        enoraKit:text="Rare\nChest" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="start"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_5ssp"
                         app:layout_constraintEnd_toEndOf="@+id/txtChestType2"
                         app:layout_constraintStart_toStartOf="@+id/txtChestType2"
                         app:layout_constraintTop_toBottomOf="@+id/txtChestType2"
-                        sessionLib:setValue="@{chestConfig.getChestType2().chancePercentage}"
-                        sessionLib:text="80% Chance to get" />
+                        enoraKit:setValue="@{chestConfig.getChestType2().chancePercentage}"
+                        enoraKit:text="80% Chance to get" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestTypeReward2"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_15sdp"
@@ -575,12 +575,12 @@
                         android:textSize="@dimen/_8ssp"
                         app:layout_constraintBottom_toTopOf="@+id/guidelineInnerCenterVertical"
                         app:layout_constraintEnd_toStartOf="@+id/guidelineInnerEnd"
-                        sessionLib:setValue="@{chestConfig.getChestType2().estimatedReward}"
-                        sessionLib:text="$0.01 - $0.05" />
+                        enoraKit:setValue="@{chestConfig.getChestType2().estimatedReward}"
+                        enoraKit:text="$0.01 - $0.05" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestSessionTime2"
-                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_15sdp"
@@ -588,7 +588,7 @@
                         android:drawablePadding="@dimen/_3sdp"
                         android:gravity="end"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_7ssp"
                         app:drawableStartCompat="@drawable/session_lib_ic_session_clock"
                         app:layout_constrainedWidth="true"
@@ -597,23 +597,23 @@
                         app:layout_constraintHorizontal_bias="1.0"
                         app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
                         app:layout_constraintTop_toTopOf="@+id/txtChestTypeReward2"
-                        sessionLib:setValue="@{chestConfig.getChestType2().getSessionHourWithLabel(context)}"
-                        sessionLib:text="3 hours" />
+                        enoraKit:setValue="@{chestConfig.getChestType2().getSessionHourWithLabel(context)}"
+                        enoraKit:text="3 hours" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_20sdp"
                         android:gravity="end"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_5ssp"
                         app:layout_constraintEnd_toEndOf="@+id/txtChestSessionTime2"
                         app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
                         app:layout_constraintTop_toBottomOf="@+id/txtChestSessionTime2"
-                        sessionLib:setValue="@{chestConfig.getChestType2().requiredHourLabel}"
-                        sessionLib:text="Session Time" />
+                        enoraKit:setValue="@{chestConfig.getChestType2().requiredHourLabel}"
+                        enoraKit:text="Session Time" />
 
                     <!--Premium chest UI elements-->
                     <androidx.appcompat.widget.AppCompatImageView
@@ -626,12 +626,12 @@
                         app:layout_constraintEnd_toStartOf="@+id/txtChestType3"
                         app:layout_constraintStart_toEndOf="@+id/guidelineInnerStart"
                         app:layout_constraintTop_toBottomOf="@+id/guidelineInnerCenterVertical"
-                        sessionLib:imageResource="@{chestConfig.getChestType3().getChestImage()}"
-                        sessionLib:src="@drawable/session_lib_ic_chest_premium" />
+                        enoraKit:imageResource="@{chestConfig.getChestType3().getChestImage()}"
+                        enoraKit:src="@drawable/session_lib_ic_chest_premium" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestType3"
-                        style="@style/SessionLibFontSecondaryBold.Field.Label"
+                        style="@style/EnoraKitFontSecondaryBold.Field.Label"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/_10sdp"
@@ -642,26 +642,26 @@
                         app:layout_constraintTop_toBottomOf="@+id/guidelineInnerCenterVertical"
                         app:layout_constraintVertical_bias="0.65"
                         app:layout_constraintWidth_percent="0.20"
-                        sessionLib:setValue="@{chestConfig.getChestType3().name}"
-                        sessionLib:text="Premimum Chest" />
+                        enoraKit:setValue="@{chestConfig.getChestType3().name}"
+                        enoraKit:text="Premimum Chest" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="end"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_5ssp"
                         app:layout_constraintEnd_toEndOf="@+id/txtChestType3"
                         app:layout_constraintStart_toStartOf="@+id/txtChestType3"
                         app:layout_constraintTop_toBottomOf="@+id/txtChestType3"
-                        sessionLib:setValue="@{chestConfig.getChestType3().chancePercentage}"
-                        sessionLib:text="80% Chance to get" />
+                        enoraKit:setValue="@{chestConfig.getChestType3().chancePercentage}"
+                        enoraKit:text="80% Chance to get" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestTypeReward3"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_8sdp"
@@ -672,19 +672,19 @@
                         android:textSize="@dimen/_8ssp"
                         app:layout_constraintBottom_toTopOf="@+id/guidelineInnerBottom"
                         app:layout_constraintStart_toEndOf="@+id/guidelineInnerStart"
-                        sessionLib:setValue="@{chestConfig.getChestType3().estimatedReward}"
-                        sessionLib:text="$0.01 - $0.05" />
+                        enoraKit:setValue="@{chestConfig.getChestType3().estimatedReward}"
+                        enoraKit:text="$0.01 - $0.05" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestSessionTime3"
-                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/_5sdp"
                         android:drawablePadding="@dimen/_3sdp"
                         android:gravity="start"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_7ssp"
                         app:drawableEndCompat="@drawable/session_lib_ic_session_clock"
                         app:layout_constrainedWidth="true"
@@ -693,23 +693,23 @@
                         app:layout_constraintHorizontal_bias="0.0"
                         app:layout_constraintStart_toEndOf="@+id/txtChestTypeReward3"
                         app:layout_constraintTop_toTopOf="@+id/txtChestTypeReward3"
-                        sessionLib:setValue="@{chestConfig.getChestType3().getSessionHourWithLabel(context)}"
-                        sessionLib:text="5 hours" />
+                        enoraKit:setValue="@{chestConfig.getChestType3().getSessionHourWithLabel(context)}"
+                        enoraKit:text="5 hours" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/_5sdp"
                         android:gravity="start"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_5ssp"
                         app:layout_constraintEnd_toStartOf="@+id/guidelineInnerCenterHorizontal"
                         app:layout_constraintStart_toStartOf="@+id/txtChestSessionTime3"
                         app:layout_constraintTop_toBottomOf="@+id/txtChestSessionTime3"
-                        sessionLib:setValue="@{chestConfig.getChestType3().requiredHourLabel}"
-                        sessionLib:text="Session Time" />
+                        enoraKit:setValue="@{chestConfig.getChestType3().requiredHourLabel}"
+                        enoraKit:text="Session Time" />
 
                     <!--Legendary chest UI elements-->
 
@@ -722,12 +722,12 @@
                         app:layout_constraintEnd_toStartOf="@+id/guidelineInnerEnd"
                         app:layout_constraintStart_toEndOf="@+id/txtChestType4"
                         app:layout_constraintTop_toBottomOf="@+id/guidelineInnerCenterVertical"
-                        sessionLib:imageResource="@{chestConfig.getChestType4().getChestImage()}"
-                        sessionLib:src="@drawable/session_lib_ic_chest_legendary" />
+                        enoraKit:imageResource="@{chestConfig.getChestType4().getChestImage()}"
+                        enoraKit:src="@drawable/session_lib_ic_chest_legendary" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestType4"
-                        style="@style/SessionLibFontSecondaryBold.Field.Label"
+                        style="@style/EnoraKitFontSecondaryBold.Field.Label"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_10sdp"
@@ -738,26 +738,26 @@
                         app:layout_constraintTop_toBottomOf="@+id/guidelineInnerCenterVertical"
                         app:layout_constraintVertical_bias="0.65"
                         app:layout_constraintWidth_percent="0.20"
-                        sessionLib:setValue="@{chestConfig.getChestType4().name}"
-                        sessionLib:text="Legendary Chest" />
+                        enoraKit:setValue="@{chestConfig.getChestType4().name}"
+                        enoraKit:text="Legendary Chest" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:gravity="start"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_5ssp"
                         app:layout_constraintEnd_toEndOf="@+id/txtChestType4"
                         app:layout_constraintStart_toStartOf="@+id/txtChestType4"
                         app:layout_constraintTop_toBottomOf="@+id/txtChestType4"
-                        sessionLib:setValue="@{chestConfig.getChestType4().chancePercentage}"
-                        sessionLib:text="80% Chance to get" />
+                        enoraKit:setValue="@{chestConfig.getChestType4().chancePercentage}"
+                        enoraKit:text="80% Chance to get" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestTypeReward4"
-                        style="@style/SessionLibFontSecondaryBold.Number"
+                        style="@style/EnoraKitFontSecondaryBold.Number"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/_8sdp"
@@ -768,19 +768,19 @@
                         android:textSize="@dimen/_8ssp"
                         app:layout_constraintBottom_toTopOf="@+id/guidelineInnerBottom"
                         app:layout_constraintEnd_toStartOf="@+id/guidelineInnerEnd"
-                        sessionLib:setValue="@{chestConfig.getChestType4().estimatedReward}"
-                        sessionLib:text="$0.01 - $0.05" />
+                        enoraKit:setValue="@{chestConfig.getChestType4().estimatedReward}"
+                        enoraKit:text="$0.01 - $0.05" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/txtChestSessionTime4"
-                        style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/_5sdp"
                         android:drawablePadding="@dimen/_3sdp"
                         android:gravity="end"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_7ssp"
                         app:drawableStartCompat="@drawable/session_lib_ic_session_clock"
                         app:layout_constrainedWidth="true"
@@ -789,29 +789,29 @@
                         app:layout_constraintHorizontal_bias="1.0"
                         app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
                         app:layout_constraintTop_toTopOf="@+id/txtChestTypeReward4"
-                        sessionLib:setValue="@{chestConfig.getChestType4().getSessionHourWithLabel(context)}"
-                        sessionLib:text="7 hours" />
+                        enoraKit:setValue="@{chestConfig.getChestType4().getSessionHourWithLabel(context)}"
+                        enoraKit:text="7 hours" />
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+                        style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_5sdp"
                         android:gravity="end"
                         android:textAllCaps="true"
-                        android:textColor="@color/sessionLibColorTertiary"
+                        android:textColor="@color/enoraKitColorTertiary"
                         android:textSize="@dimen/_5ssp"
                         app:layout_constraintEnd_toEndOf="@+id/txtChestSessionTime4"
                         app:layout_constraintStart_toEndOf="@+id/guidelineInnerCenterHorizontal"
                         app:layout_constraintTop_toBottomOf="@+id/txtChestSessionTime4"
-                        sessionLib:setValue="@{chestConfig.getChestType4().requiredHourLabel}"
-                        sessionLib:text="Session Time" />
+                        enoraKit:setValue="@{chestConfig.getChestType4().requiredHourLabel}"
+                        enoraKit:text="Session Time" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.support.play.module.foundation.views.SubTitleMaterialButton
+                <com.support.play.module.foundation.widgets.EnoraKitCaptionButton
                     android:id="@+id/buttonStartSession"
-                    style="@style/Session.Lib.Button.Primary"
+                    style="@style/Enora.Kit.Button.Primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_minus14sdp"
@@ -832,9 +832,9 @@
                     app:smb_subtitleFont="@font/session_lib_primary_font_bold"
                     app:smb_subtitleTextSize="@dimen/_6ssp" />
 
-                <com.support.play.module.foundation.views.SubTitleMaterialButton
+                <com.support.play.module.foundation.widgets.EnoraKitCaptionButton
                     android:id="@+id/buttonNightSession"
-                    style="@style/Session.Lib.Button.Primary"
+                    style="@style/Enora.Kit.Button.Primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:paddingStart="@dimen/_12sdp"
@@ -849,7 +849,7 @@
                     app:smb_subtitleAllCaps="true"
                     app:smb_subtitleFont="@font/session_lib_primary_font_bold"
                     app:smb_subtitleTextSize="@dimen/_6ssp"
-                    sessionLib:text="Night Session" />
+                    enoraKit:text="Night Session" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>

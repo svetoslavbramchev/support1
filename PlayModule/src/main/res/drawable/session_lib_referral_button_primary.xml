@@ -7,8 +7,8 @@
                 <shape android:shape="rectangle">
                     <gradient
                         android:angle="90"
-                        android:endColor="?attr/sessionLibColorGradientStrokeStart"
-                        android:startColor="?attr/sessionLibColorGradientStrokeEnd" />
+                        android:endColor="?attr/enoraKitColorGradientStrokeStart"
+                        android:startColor="?attr/enoraKitColorGradientStrokeEnd" />
                     <corners
                         android:bottomLeftRadius="0dp"
                         android:bottomRightRadius="@dimen/_10sdp"
@@ -24,8 +24,8 @@
                 <shape android:shape="rectangle">
                     <gradient
                         android:angle="90"
-                        android:endColor="?attr/sessionLibColorGradientStart"
-                        android:startColor="?attr/sessionLibColorGradientEnd" />
+                        android:endColor="?attr/enoraKitColorGradientStart"
+                        android:startColor="?attr/enoraKitColorGradientEnd" />
                     <corners
                         android:bottomLeftRadius="0dp"
                         android:bottomRightRadius="@dimen/_10sdp"

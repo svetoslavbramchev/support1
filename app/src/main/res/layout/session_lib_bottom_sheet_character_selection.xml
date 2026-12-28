@@ -55,11 +55,11 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/guidelineTop"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="?attr/sessionLibIconClose" />
+            app:srcCompat="?attr/enoraKitIconClose" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtTitle"
-            style="@style/SessionLibFontSecondaryBold.Title"
+            style="@style/EnoraKitFontSecondaryBold.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -110,7 +110,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonStart"
-            style="@style/Session.Lib.Button.Primary"
+            style="@style/Enora.Kit.Button.Primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_20sdp"
@@ -123,7 +123,7 @@
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progressView"
-            style="@style/SessionLibProgressBar"
+            style="@style/EnoraKitProgressBar"
             android:layout_marginTop="@dimen/_8sdp"
             android:visibility="invisible"
             app:layout_constrainedWidth="true"

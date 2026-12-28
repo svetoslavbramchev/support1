@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:sessionLib="http://schemas.android.com/tools">
+    xmlns:enoraKit="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="data"
-            type="com.support.play.module.presentation.newappslist.model.SessionLibNewApp" />
+            type="com.support.play.module.presentation.discoverapps.model.EnoraKitDiscoverApp" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="@dimen/_90sdp"
         android:layout_height="wrap_content"
-        android:background="?attr/sessionLibNewAppsListBackground"
+        android:background="?attr/enoraKitNewAppsListBackground"
         android:paddingHorizontal="@dimen/_6sdp"
         android:paddingTop="@dimen/_4sdp"
         android:paddingBottom="@dimen/_10sdp">
@@ -29,13 +29,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:shapeAppearance="@style/ShapeAppearance.Shape.Corner.Apps"
-            sessionLib:imageUrl="@{data.logo}"
-            sessionLib:placeHolder="@{@drawable/ic_android_logo}"
-            sessionLib:src="@drawable/ic_android_logo" />
+            enoraKit:imageUrl="@{data.logo}"
+            enoraKit:placeHolder="@{@drawable/ic_android_logo}"
+            enoraKit:src="@drawable/ic_android_logo" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtAppName"
-            style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_5sdp"
@@ -46,21 +46,21 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ivAppImage"
-            sessionLib:setValue="@{data.realName}"
-            sessionLib:text="App Name Here" />
+            enoraKit:setValue="@{data.realName}"
+            enoraKit:text="App Name Here" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:layout_width="wrap_content"
             android:layout_height="2dp"
             android:alpha="0.5"
             android:src="@drawable/session_lib_horizontal_dot_separator"
-            android:tint="@color/sessionLibColorWhite"
+            android:tint="@color/enoraKitColorWhite"
             app:layout_constraintBottom_toTopOf="@+id/ratingBar"
             app:layout_constraintEnd_toEndOf="@+id/txtAppName"
             app:layout_constraintStart_toStartOf="@+id/txtAppName"
             app:layout_constraintTop_toBottomOf="@+id/txtAppName" />
 
-        <com.support.play.module.foundation.views.SvgRatingBar
+        <com.support.play.module.foundation.widgets.EnoraKitVectorRatingView
             android:id="@+id/ratingBar"
             style="@style/Widget.AppCompat.RatingBar.Small"
             android:layout_width="wrap_content"
@@ -78,14 +78,14 @@
             app:layout_constraintStart_toStartOf="@+id/txtAppName"
             app:layout_constraintTop_toBottomOf="@+id/txtAppName"
             app:layout_constraintVertical_bias="1"
-            sessionLib:rating="3" />
+            enoraKit:rating="3" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:layout_width="wrap_content"
             android:layout_height="2dp"
             android:alpha="0.5"
             android:src="@drawable/session_lib_horizontal_dot_separator"
-            android:tint="@color/sessionLibColorWhite"
+            android:tint="@color/enoraKitColorWhite"
             app:layout_constraintBottom_toTopOf="@+id/txtPrice"
             app:layout_constraintEnd_toEndOf="@+id/txtAppName"
             app:layout_constraintStart_toStartOf="@+id/txtAppName"
@@ -93,7 +93,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtPrice"
-            style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_12sdp"
@@ -102,14 +102,14 @@
             android:paddingHorizontal="@dimen/_6sdp"
             android:paddingVertical="@dimen/_2sdp"
             android:textAllCaps="true"
-            android:textColor="@color/sessionLibColorGreen"
+            android:textColor="@color/enoraKitColorGreen"
             android:textSize="@dimen/_7ssp"
             app:layout_constrainedWidth="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@+id/txtAppName"
             app:layout_constraintStart_toStartOf="@+id/txtAppName"
             app:layout_constraintTop_toBottomOf="@+id/ratingBar"
-            sessionLib:setValue="@{data.price}"
-            sessionLib:text="Ad" />
+            enoraKit:setValue="@{data.price}"
+            enoraKit:text="Ad" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

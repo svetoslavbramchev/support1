@@ -4,7 +4,7 @@
     android:viewportWidth="28"
     android:viewportHeight="28">
     <path
-        android:fillColor="@color/sessionLibColorTertiary"
+        android:fillColor="@color/enoraKitColorTertiary"
         android:pathData="M13.791,13.791m-13.791,0a13.791,13.791 0,1 1,27.583 0a13.791,13.791 0,1 1,-27.583 0" />
     <path
         android:fillColor="#ffffff"

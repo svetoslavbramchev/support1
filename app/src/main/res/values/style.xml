@@ -16,11 +16,11 @@
         <item name="android:navigationBarColor">@color/colorNavigationBar</item>
     </style>
 
-    <style name="Session.Lib.Theme" parent="SessionLibTheme">
-        <item name="sessionLibBackground">@drawable/session_lib_window_background</item>
-        <item name="sessionLibSmallViewBackground">@drawable/session_lib_small_view_background
+    <style name="Enora.Kit.Theme" parent="EnoraKitTheme">
+        <item name="enoraKitBackground">@drawable/session_lib_window_background</item>
+        <item name="enoraKitSmallViewBackground">@drawable/session_lib_small_view_background
         </item>
-        <item name="sessionLibIconClose">@drawable/session_lib_close</item>
-        <item name="sessionLibIconLogo">@drawable/session_lib_app_logo</item>
+        <item name="enoraKitIconClose">@drawable/session_lib_close</item>
+        <item name="enoraKitIconLogo">@drawable/session_lib_app_logo</item>
     </style>
 </resources>

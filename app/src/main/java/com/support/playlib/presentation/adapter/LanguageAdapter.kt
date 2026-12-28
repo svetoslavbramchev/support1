@@ -4,16 +4,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.support.playlib.observers.IItemViewListener
+import com.support.playlib.observers.ItemActionListener
 import com.support.playlib.databinding.RowLanguageBinding
 import com.support.playlib.netcore.model.Language
-import com.support.playlib.presentation.fragment.BottomSheetLanguage
+import com.support.playlib.presentation.fragment.BottomPanelLanguage
 import com.support.playlib.toolkit.hapticFeedbackEnabled
 import com.support.playlib.toolkit.invisible
 import com.support.playlib.toolkit.show
 
 class LanguageAdapter(
-    private var mArrayList: ArrayList<Language>, private val mListener: BottomSheetLanguage,
+    private var mArrayList: ArrayList<Language>, private val mListener: BottomPanelLanguage,
 ) : RecyclerView.Adapter<LanguageAdapter.ViewHolder>() {
     var mSelected: Language? = null
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -61,7 +61,7 @@ class LanguageAdapter(
             view.post {
                 setSelectedItem(mArrayList[position].name)
                 mListener.onItemClick(
-                    view, position, IItemViewListener.CLICK, mArrayList[position]
+                    view, position, ItemActionListener.CLICK, mArrayList[position]
                 )
             }
         }

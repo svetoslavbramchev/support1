@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:sessionLib="http://schemas.android.com/tools">
+    xmlns:enoraKit="http://schemas.android.com/tools">
 
     <data>
 
         <variable
             name="data"
-            type="com.support.play.module.presentation.giveaway.model.SessionLibGiveAway" />
+            type="com.support.play.module.presentation.rewardcenter.model.EnoraKitRewardCenter" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -16,7 +16,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtWinningAmount"
-            style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_5sdp"
@@ -26,27 +26,27 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            sessionLib:setValue="@{data.prize}"
-            sessionLib:text="$20" />
+            enoraKit:setValue="@{data.prize}"
+            enoraKit:text="$20" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtWinningDate"
-            style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+            style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:singleLine="true"
-            android:textColor="@color/sessionLibColorTertiary"
+            android:textColor="@color/enoraKitColorTertiary"
             android:textSize="@dimen/_7ssp"
             app:layout_constraintEnd_toEndOf="@+id/txtWinningAmount"
             app:layout_constraintStart_toStartOf="@+id/txtWinningAmount"
             app:layout_constraintTop_toBottomOf="@+id/txtWinningAmount"
-            sessionLib:setValue="@{data.getWinningDate()}"
-            sessionLib:text="04/25/24" />
+            enoraKit:setValue="@{data.getWinningDate()}"
+            enoraKit:text="04/25/24" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtWinnerName"
-            style="@style/SessionLibFontPrimarySemiBold.TextColor.Primary"
+            style="@style/EnoraKitFontPrimarySemiBold.TextColor.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:ellipsize="marquee"
@@ -58,14 +58,14 @@
             app:layout_constraintEnd_toEndOf="@+id/txtWinningAmount"
             app:layout_constraintStart_toStartOf="@+id/txtWinningAmount"
             app:layout_constraintTop_toBottomOf="@+id/txtWinningDate"
-            sessionLib:setValue="@{data.winnerName}"
-            sessionLib:text="John Smith" />
+            enoraKit:setValue="@{data.winnerName}"
+            enoraKit:text="John Smith" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/viewSeparator"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:tint="@color/sessionLibColorTertiary"
+            android:tint="@color/enoraKitColorTertiary"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"

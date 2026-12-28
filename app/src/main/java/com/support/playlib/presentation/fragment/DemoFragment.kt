@@ -5,16 +5,16 @@ import android.view.View
 import androidx.lifecycle.lifecycleScope
 import com.support.playlib.BuildConfig
 import com.support.playlib.R
-import com.support.playlib.foundation.BaseFragment
+import com.support.playlib.foundation.CoreFragment
 import com.support.playlib.databinding.FragmentDemoBinding
-import com.support.playlib.persistentcache.LocalDataHelper
-import com.support.playlib.persistentcache.LocaleHelper
-import com.support.playlib.toolkit.ViewUtil.copyToClipboard
+import com.support.playlib.persistentcache.LocalDataStore
+import com.support.playlib.persistentcache.LanguageManager
+import com.support.playlib.toolkit.ViewHelper.copyToClipboard
 import com.support.playlib.toolkit.handleVisualOverlaps
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class DemoFragment : BaseFragment<FragmentDemoBinding>(FragmentDemoBinding::inflate),
+class DemoFragment : CoreFragment<FragmentDemoBinding>(FragmentDemoBinding::inflate),
     View.OnClickListener {
 
 
@@ -30,7 +30,7 @@ class DemoFragment : BaseFragment<FragmentDemoBinding>(FragmentDemoBinding::infl
         mBinding?.btnCopyUserId?.setOnClickListener {
             copyToClipboard(
                 requireContext(),
-                LocalDataHelper.getUserDetail()?.id ?: "No Id available",
+                LocalDataStore.getUserDetail()?.id ?: "No Id available",
                 "User ID has been copied"
             )
         }
@@ -39,10 +39,10 @@ class DemoFragment : BaseFragment<FragmentDemoBinding>(FragmentDemoBinding::infl
     override fun onClick(view: View?) {
         when (view) {
             mBinding?.layoutToolbar?.btnSettings -> {
-                showLanguageDialog(LocaleHelper.getLanguage()) {
+                showLanguageDialog(LanguageManager.getLanguage()) {
                     lifecycleScope.launch {
                         delay(500)
-                        LocaleHelper.setLanguage(it)
+                        LanguageManager.setLanguage(it)
                     }
                 }
             }

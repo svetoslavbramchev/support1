@@ -5,7 +5,7 @@
 
     <data>
 
-        <import type="com.support.playlib.persistentcache.LocalDataHelper" />
+        <import type="com.support.playlib.persistentcache.LocalDataStore" />
 
     </data>
 
@@ -22,13 +22,13 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtUserName"
-            style="@style/SessionLibFontSecondaryBold.Title"
+            style="@style/EnoraKitFontSecondaryBold.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_25sdp"
             android:gravity="center"
             android:lineSpacingMultiplier="1.07"
-            android:setValue="@{@string/user_name+` : `+LocalDataHelper.INSTANCE.userDetail.name}"
+            android:setValue="@{@string/user_name+` : `+LocalDataStore.INSTANCE.userDetail.name}"
             android:textSize="@dimen/_20ssp"
             android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/txtUserId"
@@ -40,14 +40,14 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtUserId"
-            style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_25sdp"
             android:layout_marginTop="@dimen/_10sdp"
             android:gravity="center"
             android:lineSpacingMultiplier="1.15"
-            android:setValue="@{@string/user_id+` : `+LocalDataHelper.INSTANCE.userDetail.id}"
+            android:setValue="@{@string/user_id+` : `+LocalDataStore.INSTANCE.userDetail.id}"
             android:textSize="@dimen/_12ssp"
             app:layout_constraintBottom_toTopOf="@+id/btnCopyUserId"
             app:layout_constraintEnd_toEndOf="parent"
@@ -57,7 +57,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/btnCopyUserId"
-            style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_15sdp"
@@ -92,14 +92,14 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtUserAmount"
-            style="@style/SessionLibFontSecondaryBold.Number"
+            style="@style/EnoraKitFontSecondaryBold.Number"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_30sdp"
             android:layout_marginTop="@dimen/_30sdp"
             android:gravity="center"
             android:minWidth="@dimen/_120sdp"
-            android:setNumericAdverb="@{LocalDataHelper.INSTANCE.userDetail.coinBalance}"
+            android:setNumericAdverb="@{LocalDataStore.INSTANCE.userDetail.coinBalance}"
             android:textSize="@dimen/_30ssp"
             android:textStyle="bold"
             app:layout_constrainedWidth="true"
@@ -111,11 +111,11 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtUserBalance"
-            style="@style/SessionLibFontPrimaryBold.TextColor.Primary"
+            style="@style/EnoraKitFontPrimaryBold.TextColor.Primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:setValue="@{`Balance : `+LocalDataHelper.INSTANCE.userDetail.getBalanceWithCurrency()}"
+            android:setValue="@{`Balance : `+LocalDataStore.INSTANCE.userDetail.getBalanceWithCurrency()}"
             android:textColor="@color/colorTertiary"
             android:textSize="@dimen/_12ssp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -126,7 +126,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtAppName"
-            style="@style/SessionLibFontSecondaryBold.Title"
+            style="@style/EnoraKitFontSecondaryBold.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/_25sdp"
