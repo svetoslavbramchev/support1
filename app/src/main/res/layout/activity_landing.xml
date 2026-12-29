@@ -40,7 +40,7 @@
             android:layout_marginHorizontal="@dimen/_25sdp"
             android:layout_marginBottom="@dimen/_5sdp"
             android:gravity="center"
-            android:text="@string/session_lib_base_app"
+            android:text="@string/enora_kit_base_app"
             android:textSize="@dimen/_20ssp"
             app:layout_constraintBottom_toTopOf="@+id/versionName"
             app:layout_constraintEnd_toEndOf="parent"

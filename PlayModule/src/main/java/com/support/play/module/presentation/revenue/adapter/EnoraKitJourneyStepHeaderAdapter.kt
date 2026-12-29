@@ -23,12 +23,12 @@ internal class EnoraKitJourneyStepHeaderAdapter(private var milestoneViewType: J
         return if (milestoneViewType == JourneyViewType.NIGHT_SESSION) {
             ViewHolder(
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.session_lib_row_milestone_night_session, parent, false)
+                    .inflate(R.layout.enora_kit_row_milestone_night_session, parent, false)
             )
         } else {
             ViewHolder(
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.session_lib_row_milestone, parent, false)
+                    .inflate(R.layout.enora_kit_row_milestone, parent, false)
             )
         }
     }
@@ -64,14 +64,14 @@ internal class EnoraKitJourneyStepHeaderAdapter(private var milestoneViewType: J
 
             mMilestoneProgress?.hide()
             mTxtMilestoneStepReward?.invisible()
-            mTxtMilestoneStepName?.text = context.getString(R.string.session_lib_go_milestone)
+            mTxtMilestoneStepName?.text = context.getString(R.string.enora_kit_go_milestone)
 
             if (milestoneViewType == JourneyViewType.NIGHT_SESSION) {
-                mMilestoneStepIndicator.setImageResource(R.drawable.session_lib_milestone_night_session_step_start)
-                mMilestoneStepIndicatorBackground.setImageResource(R.drawable.session_lib_milestone_night_session_step_unfilled)
+                mMilestoneStepIndicator.setImageResource(R.drawable.enora_kit_milestone_night_session_step_start)
+                mMilestoneStepIndicatorBackground.setImageResource(R.drawable.enora_kit_milestone_night_session_step_unfilled)
             } else {
-                mMilestoneStepIndicator.setImageResource(R.drawable.session_lib_milestone_step_start)
-                mMilestoneStepIndicatorBackground.setImageResource(R.drawable.session_lib_milestone_step_unfilled)
+                mMilestoneStepIndicator.setImageResource(R.drawable.enora_kit_milestone_step_start)
+                mMilestoneStepIndicatorBackground.setImageResource(R.drawable.enora_kit_milestone_step_unfilled)
             }
         }
     }

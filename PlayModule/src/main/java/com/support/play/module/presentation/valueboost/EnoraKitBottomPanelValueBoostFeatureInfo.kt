@@ -74,7 +74,7 @@ internal class EnoraKitBottomPanelValueBoostFeatureInfo :
     }
 
     override fun getLayoutResId(): Int {
-        return R.layout.session_lib_bottom_sheet_double_revenue_info
+        return R.layout.enora_kit_bottom_sheet_double_revenue_info
     }
 
     companion object {
@@ -106,7 +106,7 @@ internal class EnoraKitBottomPanelValueBoostFeatureInfo :
     private fun performAction(activity: FragmentActivity) {
         mFeature?.let { feature ->
             if (feature.isAppAlreadyInstalled(activity)) {
-                toast(activity.getString(R.string.session_lib_this_app_is_already_downloaded_by_you))
+                toast(activity.getString(R.string.enora_kit_this_app_is_already_downloaded_by_you))
                 return@let
             } else {
                 justTry {

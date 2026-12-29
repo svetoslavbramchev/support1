@@ -17,10 +17,10 @@
     </style>
 
     <style name="Enora.Kit.Theme" parent="EnoraKitTheme">
-        <item name="enoraKitBackground">@drawable/session_lib_window_background</item>
-        <item name="enoraKitSmallViewBackground">@drawable/session_lib_small_view_background
+        <item name="enoraKitBackground">@drawable/enora_kit_window_background</item>
+        <item name="enoraKitSmallViewBackground">@drawable/enora_kit_small_view_background
         </item>
-        <item name="enoraKitIconClose">@drawable/session_lib_close</item>
-        <item name="enoraKitIconLogo">@drawable/session_lib_app_logo</item>
+        <item name="enoraKitIconClose">@drawable/enora_kit_close</item>
+        <item name="enoraKitIconLogo">@drawable/enora_kit_app_logo</item>
     </style>
 </resources>

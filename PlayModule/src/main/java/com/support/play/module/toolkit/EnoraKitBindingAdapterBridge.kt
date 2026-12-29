@@ -66,13 +66,13 @@ object EnoraKitBindingAdapterBridge {
         val txtStatus = view.findViewById<AppCompatTextView>(R.id.txtStatus)
         when (user.rewardCreditStats) {
             EnoraKitInviteUser.CreditStatus.CREDITED -> {
-                ivStatus.setImageResource(R.drawable.session_lib_user_verified)
-                txtStatus.text = context.getString(R.string.session_lib_verified)
+                ivStatus.setImageResource(R.drawable.enora_kit_user_verified)
+                txtStatus.text = context.getString(R.string.enora_kit_verified)
             }
 
             else -> {
-                ivStatus.setImageResource(R.drawable.session_lib_user_pending)
-                txtStatus.text = context.getString(R.string.session_lib_unverified)
+                ivStatus.setImageResource(R.drawable.enora_kit_user_pending)
+                txtStatus.text = context.getString(R.string.enora_kit_unverified)
             }
         }
     }
@@ -138,7 +138,7 @@ object EnoraKitBindingAdapterBridge {
     internal fun setBouncingEffect(view: View, startEffect: Boolean) {
         if (startEffect) view.startAnimation(
             AnimationUtils.loadAnimation(
-                view.context, R.anim.session_lib_bouncing_effect
+                view.context, R.anim.enora_kit_bouncing_effect
             )
         )
     }

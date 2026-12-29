@@ -1,5 +1,5 @@
 <resources>
-    <string name="session_lib_app_name">Сесия Либ</string>
+    <string name="enora_kit_app_name">Сесия Либ</string>
     <string name="level">Ниво</string>
     <string name="ok">Ок</string>
     <string name="ending_session">Завършване на сесията?</string>
@@ -8,13 +8,13 @@
     <string name="session_ended_title">Развиване на растеж, неоспорима сила!</string>
     <string name="you_are_so_close">Толкова сте близо!</string>
     <string name="continue_">Продължи</string>
-    <string name="session_lib_exit">Изход</string>
+    <string name="enora_kit_exit">Изход</string>
     <string name="reward">Награда</string>
     <string name="congrats">Честито!</string>
     <string name="close">Затвори</string>
     <string name="language">Език</string>
     <string name="choose_preferred_languages">Изберете предпочитания от вас език</string>
-    <string name="session_lib_base_app">Основно приложение Session Lib</string>
+    <string name="enora_kit_base_app">Основно приложение Enora Kit</string>
     <string name="lib_version">Версия на библиотеката:</string>
     <string name="currently_ads_are_not_available">В момента няма налични реклами</string>
     <string name="user_name">Потребителско име</string>

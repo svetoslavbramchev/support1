@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.paging.LoadState
 import androidx.paging.LoadStateAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.support.play.module.databinding.SessionLibRowPagingStateBinding
+import com.support.play.module.databinding.EnoraKitRowPagingStateBinding
 import com.support.play.module.foundation.plugins.hide
 import com.support.play.module.foundation.plugins.show
 
@@ -37,14 +37,14 @@ class EnoraKitInviteLoadStateAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, loadState: LoadState): LoadStateViewHolder {
 
         return LoadStateViewHolder(
-            SessionLibRowPagingStateBinding.inflate(
+            EnoraKitRowPagingStateBinding.inflate(
                 LayoutInflater.from(parent.context), parent, false
             )
         )
 
     }
 
-    inner class LoadStateViewHolder(val mBinding: SessionLibRowPagingStateBinding) :
+    inner class LoadStateViewHolder(val mBinding: EnoraKitRowPagingStateBinding) :
         RecyclerView.ViewHolder(mBinding.root), View.OnClickListener {
         override fun onClick(view: View) {
 

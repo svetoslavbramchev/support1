@@ -62,7 +62,7 @@ internal class EnoraKitPersonaInfoFragment : EnoraKitCoreFragment() {
     }
 
     override fun getLayoutResId(): Int {
-        return R.layout.session_lib_fragment_character_details
+        return R.layout.enora_kit_fragment_character_details
     }
 
     companion object {

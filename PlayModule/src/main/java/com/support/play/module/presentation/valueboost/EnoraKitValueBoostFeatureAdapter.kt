@@ -26,7 +26,7 @@ internal class EnoraKitValueBoostFeatureAdapter(
             1 -> {
                 ViewHolderLarge(
                     LayoutInflater.from(parent.context).inflate(
-                        R.layout.session_lib_row_double_revenue_feature_large, parent, false
+                        R.layout.enora_kit_row_double_revenue_feature_large, parent, false
                     )
                 )
             }
@@ -34,7 +34,7 @@ internal class EnoraKitValueBoostFeatureAdapter(
             else -> {
                 ViewHolderNormal(
                     LayoutInflater.from(parent.context)
-                        .inflate(R.layout.session_lib_row_double_revenue_feature, parent, false)
+                        .inflate(R.layout.enora_kit_row_double_revenue_feature, parent, false)
                 )
             }
         }

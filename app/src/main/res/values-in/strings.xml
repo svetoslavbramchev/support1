@@ -1,5 +1,5 @@
 <resources>
-    <string name="session_lib_app_name">Session Lib</string>
+    <string name="enora_kit_app_name">Enora Kit</string>
     <string name="level">Tingkat</string>
     <string name="ok">Ok</string>
     <string name="ending_session">Mengakhiri sesi?</string>
@@ -8,13 +8,13 @@
     <string name="session_ended_title">Pertumbuhan yang dibebaskan, kekuatan yang tak terbendung!</string>
     <string name="you_are_so_close">Anda sudah sangat dekat!</string>
     <string name="continue_">Lanjutkan</string>
-    <string name="session_lib_exit">Keluar</string>
+    <string name="enora_kit_exit">Keluar</string>
     <string name="reward">Hadiah</string>
     <string name="congrats">Selamat!</string>
     <string name="close">Tutup</string>
     <string name="language">Bahasa</string>
     <string name="choose_preferred_languages">Pilih Bahasa yang Anda Inginkan</string>
-    <string name="session_lib_base_app">Aplikasi Dasar Session Lib</string>
+    <string name="enora_kit_base_app">Aplikasi Dasar Enora Kit</string>
     <string name="lib_version">Versi perpustakaan:</string>
     <string name="currently_ads_are_not_available">Saat ini iklan tidak tersedia</string>
     <string name="user_name">Nama pengguna</string>

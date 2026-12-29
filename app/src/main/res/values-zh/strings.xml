@@ -1,5 +1,5 @@
 <resources>
-    <string name="session_lib_app_name">会话库</string>
+    <string name="enora_kit_app_name">会话库</string>
     <string name="level">级别</string>
     <string name="ok">确定</string>
     <string name="ending_session">结束会话？</string>
@@ -8,13 +8,13 @@
     <string name="session_ended_title">释放的成长，无敌的力量！</string>
     <string name="you_are_so_close">你已经如此接近了！</string>
     <string name="continue_">继续</string>
-    <string name="session_lib_exit">退出</string>
+    <string name="enora_kit_exit">退出</string>
     <string name="reward">奖励</string>
     <string name="congrats">恭喜！</string>
     <string name="close">关闭</string>
     <string name="language">语言</string>
     <string name="choose_preferred_languages">选择您的首选语言</string>
-    <string name="session_lib_base_app">会话库基础应用</string>
+    <string name="enora_kit_base_app">会话库基础应用</string>
     <string name="lib_version">库版本：</string>
     <string name="currently_ads_are_not_available">当前没有可用广告</string>
     <string name="user_name">用户名</string>

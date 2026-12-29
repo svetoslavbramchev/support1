@@ -184,7 +184,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
 
     private fun manageSessionText() {
         if (EnoraKitEngine.baseAppShouldShowAdLabel) {
-            mButtonStartSession?.subtitleText = getString(R.string.session_lib_ad_plays_on_start)
+            mButtonStartSession?.subtitleText = getString(R.string.enora_kit_ad_plays_on_start)
         } else {
             mButtonStartSession?.subtitleText = ""
         }
@@ -195,7 +195,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
             activity?.let { activity ->
                 val inflater = LayoutInflater.from(activity)
                 val dynamicView =
-                    inflater.inflate(R.layout.session_lib_loading_view, parentLayout, false)
+                    inflater.inflate(R.layout.enora_kit_loading_view, parentLayout, false)
                 dynamicView.hide()
                 parentLayout?.addView(dynamicView)
                 EnoraKitEngine.getEnoraKitBaseInstance()?.baseAppLoadingView =
@@ -443,7 +443,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
                 EnoraKitEngine.getLocalCacheHelper()?.hasActiveSession = false
                 toast(
                     config.sessionNotAvailableMessage
-                        ?: getString(R.string.session_lib_night_session_is_currently_unavailable)
+                        ?: getString(R.string.enora_kit_night_session_is_currently_unavailable)
                 )
             } else {
                 checkIfSessionIsActive()
@@ -452,7 +452,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
     }
 
     override fun getLayoutResId(): Int {
-        return R.layout.session_lib_fragment_home
+        return R.layout.enora_kit_fragment_home
     }
 
     companion object {
@@ -474,7 +474,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
             mButtonStartSession -> {
                 if (hasActiveMinimizeViewInTamagotchiFlow()) {
                     if (EnoraKitEngine.getLocalCacheHelper()?.hasActiveNightSession == true) {
-                        toast(getString(R.string.session_lib_active_session_message))
+                        toast(getString(R.string.enora_kit_active_session_message))
                     } else {
                         parenLifecycleOwner?.lifecycleScope?.launch {
                             enoraKitUiStateObserver.emit(EnoraKitUiState.OnClickedOnHomeButton)
@@ -507,7 +507,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
                             enoraKitUiStateObserver.emit(EnoraKitUiState.OnClickedOnHomeButton)
                         }
                     } else {
-                        toast(getString(R.string.session_lib_active_session_message))
+                        toast(getString(R.string.enora_kit_active_session_message))
                     }
                 } else {
                     parenLifecycleOwner?.lifecycleScope?.launch {
@@ -657,7 +657,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
                                                     }
                                                 } else {
                                                     if (hasFeatureAvailable.not()) {
-                                                        toast(getString(R.string.session_lib_night_session_is_currently_unavailable))
+                                                        toast(getString(R.string.enora_kit_night_session_is_currently_unavailable))
                                                         setNightSessionData()
                                                     }
                                                     resumeLottieAnimation()
@@ -881,7 +881,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
                     mTxtChestNotAvailable?.text = chestConfig.featureUnavailableSubTitle
                     mIvChestIcon?.setImageResource(
                         context?.getResourceFromAttribute(R.attr.enoraKitChestUnavailable)
-                            ?: R.drawable.session_lib_ic_chest_common_open
+                            ?: R.drawable.enora_kit_ic_chest_common_open
                     )
                     mTxtChestNotAvailable?.show()
                     mIvChestNextSteps?.invisible()

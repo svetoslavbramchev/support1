@@ -55,7 +55,7 @@ data class EnoraKitVaultItem(
     fun getSessionHourWithLabel(context: Context): String {
         val hours = getSessionHour()
         val label =
-            if (hours > 1) context.getString(R.string.session_lib_hours) else context.getString(R.string.session_lib_hour)
+            if (hours > 1) context.getString(R.string.enora_kit_hours) else context.getString(R.string.enora_kit_hour)
         return "$hours $label"
     }
 
@@ -89,10 +89,10 @@ data class EnoraKitVaultItem(
 
     fun getChestImageBasedOnType(imageType: String): Int {
         return when (ChestImageType.from(imageType)) {
-            ChestImageType.COMMON -> R.drawable.session_lib_ic_chest_common
-            ChestImageType.RARE -> R.drawable.session_lib_ic_chest_rare
-            ChestImageType.PREMIUM -> R.drawable.session_lib_ic_chest_premium
-            ChestImageType.LEGENDARY -> R.drawable.session_lib_ic_chest_legendary
+            ChestImageType.COMMON -> R.drawable.enora_kit_ic_chest_common
+            ChestImageType.RARE -> R.drawable.enora_kit_ic_chest_rare
+            ChestImageType.PREMIUM -> R.drawable.enora_kit_ic_chest_premium
+            ChestImageType.LEGENDARY -> R.drawable.enora_kit_ic_chest_legendary
         }
     }
 

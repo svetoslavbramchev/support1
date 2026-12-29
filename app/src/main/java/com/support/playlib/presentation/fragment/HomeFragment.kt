@@ -37,10 +37,10 @@ import kotlinx.coroutines.launch
 class HomeFragment : CoreFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate),
     View.OnClickListener, EnoraKitActionAdListener {
     private val TAG = "EnoraKitManager"
-    private var sessionLibHomeFragment: Fragment? = null
+    private var libHomeFragment: Fragment? = null
 
-    // private var mSessionBinding: SessionLibOverlayViewBinding? = null
-  /*  private var mHomeBinding: SessionLibFragmentHomeBinding? = null*/
+    // private var mSessionBinding: EnoraKitOverlayViewBinding? = null
+  /*  private var mHomeBinding: EnoraKitFragmentHomeBinding? = null*/
     private val userViewModel: AccountViewModel by viewModels()
     override fun initUI() {
         mBinding?.root?.handleVisualOverlaps(marginInsteadOfPadding = false, Gravity.NO_GRAVITY)
@@ -58,7 +58,7 @@ class HomeFragment : CoreFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         mBinding?.layoutToolbar?.showDownloadFeature = isDownloadFeatureAvailable
         mBinding?.layoutToolbar?.showFacebookLoginFeature = isFacebookLoginFeatureAvailable
         mBinding?.layoutToolbar?.showYoutubeRewardFeature = isYoutubeRewardFeatureAvailable
-        sessionLibHomeFragment
+        libHomeFragment
             ?.also {
                 loadFragment(it)
             }
@@ -76,7 +76,7 @@ class HomeFragment : CoreFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                     is EnoraKitUiState.OnHomePageLoaded -> {
                         Log.e(TAG, "OnHomePageLoaded")
                         it.fragment?.let { fragment ->
-                            sessionLibHomeFragment = fragment
+                            libHomeFragment = fragment
                             loadFragment(fragment)
                         }
                     }
@@ -85,7 +85,7 @@ class HomeFragment : CoreFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                         Log.e(TAG, "OnHomePageView")
                         it.rootView?.safeBind { view ->
                             Log.e(TAG, "OnHomePageView : Created")
-                         /*   mHomeBinding = SessionLibFragmentHomeBinding.bind(view)
+                         /*   mHomeBinding = EnoraKitFragmentHomeBinding.bind(view)
                             mHomeBinding?.executePendingBindings()*/
                         }
                     }
@@ -107,7 +107,7 @@ class HomeFragment : CoreFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                     is EnoraKitUiState.OnSessionStarted -> {
                         Log.e(TAG, "OnSessionStarted")
                         it.sessionPageView?.safeBind { view ->
-                            /*mSessionBinding = SessionLibOverlayViewBinding.bind(view)
+                            /*mSessionBinding = EnoraKitOverlayViewBinding.bind(view)
                             mSessionBinding?.executePendingBindings()*/
                         }
                     }
@@ -215,7 +215,7 @@ class HomeFragment : CoreFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                     }
 
                     is EnoraKitUiState.OnEnoraKitFailure -> {
-                        Log.e(TAG, "OnSessionLibFailure")
+                        Log.e(TAG, "OnEnoraKitFailure")
                     }
 
                     is EnoraKitUiState.OnTriggerOtherChildAppFlow -> {

@@ -328,7 +328,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
             } catch (e: Exception) {
                 printLog(
                     LOG_TAG,
-                    "Failed to start SessionLibOverlayService in foreground: " + e.message
+                    "Failed to start EnoraKitOverlayService in foreground: " + e.message
                 )
             }
         }
@@ -379,8 +379,8 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                 it.floatingState = EnoraKitLayerUiState.EMPTY
                             }
 
-                            /* SessionLibFloatingViewState.MINIMIZE_APP -> {
-                                 it.floatingViewState = SessionLibFloatingViewState.EMPTY
+                            /* EnoraKitFloatingViewState.MINIMIZE_APP -> {
+                                 it.floatingViewState = EnoraKitFloatingViewState.EMPTY
                                  toggleBannerVisibility(false)
                                  GlobalScope.launch(Dispatchers.Main) {
                                      cancelAppRestartWorker()
@@ -390,7 +390,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                          minimizeApp(activity)
                                      }
                                  }
-                                 it.floatingViewState = SessionLibFloatingViewState.EMPTY
+                                 it.floatingViewState = EnoraKitFloatingViewState.EMPTY
                              }
      */
                             EnoraKitLayerUiState.CYCLE_ADS_STARTED -> {
@@ -560,9 +560,9 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                 }
                             }, onDailyLimitReached = { ack ->
                                 /*activity.showAlertDialog(
-                                    titleRes = R.string.session_lib_daily_limit_reached,
-                                    messageRes = R.string.session_lib_daily_limit_reached_message,
-                                    positiveRes = R.string.session_lib_ok,
+                                    titleRes = R.string.enora_kit_daily_limit_reached,
+                                    messageRes = R.string.enora_kit_daily_limit_reached_message,
+                                    positiveRes = R.string.enora_kit_ok,
                                     cancelable = false,
                                     positiveClick = {
                                         ack.invoke()
@@ -573,7 +573,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                 activity.showAlertDialog(
                                     title = dialogMessage.dialogTitle,
                                     message = dialogMessage.dialogDesc,
-                                    positiveRes = R.string.session_lib_ok,
+                                    positiveRes = R.string.enora_kit_ok,
                                     cancelable = false,
                                     positiveClick = {
                                         ack.invoke()

@@ -4,7 +4,7 @@ import android.view.View
 import androidx.lifecycle.lifecycleScope
 import com.support.play.module.R
 import com.support.play.module.buildora.EnoraKitEngine
-import com.support.play.module.databinding.SessionLibBottomSheetChestDetailsBinding
+import com.support.play.module.databinding.EnoraKitBottomSheetChestDetailsBinding
 import com.support.play.module.foundation.core.viewbase.EnoraKitProCoreBottomPanelFragment
 import com.support.play.module.foundation.plugins.hide
 import com.support.play.module.foundation.plugins.setSafeOnClickListener
@@ -17,8 +17,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 internal class EnoraKitBottomPanelVaultInfo :
-    EnoraKitProCoreBottomPanelFragment<SessionLibBottomSheetChestDetailsBinding>(
-        SessionLibBottomSheetChestDetailsBinding::inflate, true, true
+    EnoraKitProCoreBottomPanelFragment<EnoraKitBottomSheetChestDetailsBinding>(
+        EnoraKitBottomSheetChestDetailsBinding::inflate, true, true
     ), (View) -> Unit {
 
     private var chestConfig: EnoraKitVaultConfig? = null
@@ -58,7 +58,7 @@ internal class EnoraKitBottomPanelVaultInfo :
     private fun setButtonText() {
         if (EnoraKitEngine.baseAppShouldShowAdLabel) {
             mBinding.buttonStartSession.subtitleText =
-                getString(R.string.session_lib_ad_plays_on_start)
+                getString(R.string.enora_kit_ad_plays_on_start)
         } else {
             mBinding.buttonStartSession.subtitleText = ""
         }

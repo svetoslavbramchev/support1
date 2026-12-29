@@ -71,17 +71,17 @@ data class EnoraKitRevenueData internal constructor(
 
     fun getLevelUpLabelMin(context: Context): String {
         val minutes = "0"
-        return "$minutes ${context.getString(R.string.session_lib_min)}"
+        return "$minutes ${context.getString(R.string.enora_kit_min)}"
     }
 
     fun getLevelUpLabelMiddle(context: Context): String {
         val minutes = ceil((maxFocusedTimeInSec / 60.0) / 2).toInt()
-        return "$minutes ${context.getString(R.string.session_lib_min)}"
+        return "$minutes ${context.getString(R.string.enora_kit_min)}"
     }
 
     fun getLevelUpLabelMax(context: Context): String {
         val minutes = maxFocusedTimeInSec / 60
-        return "$minutes ${context.getString(R.string.session_lib_min)}"
+        return "$minutes ${context.getString(R.string.enora_kit_min)}"
     }
 
     fun getCurrentLevelProgress(): Int {

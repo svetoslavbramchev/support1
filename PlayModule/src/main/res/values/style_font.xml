@@ -3,38 +3,38 @@
 
     <!--Montserrat font style -->
     <style name="EnoraKitFontSecondaryBold">
-        <item name="android:fontFamily">@font/session_lib_secondary_font</item>
+        <item name="android:fontFamily">@font/enora_kit_secondary_font</item>
         <item name="android:lineSpacingMultiplier">0.825</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="FontBebasNeue">
-        <item name="android:fontFamily">@font/session_lib_bebas_neue_regular</item>
+        <item name="android:fontFamily">@font/enora_kit_bebas_neue_regular</item>
         <item name="android:lineSpacingMultiplier">0.75</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:textAllCaps">true</item>
     </style>
 
     <style name="EnoraKitFontPrimaryBold">
-        <item name="android:fontFamily">@font/session_lib_primary_font_bold</item>
+        <item name="android:fontFamily">@font/enora_kit_primary_font_bold</item>
         <item name="android:lineSpacingMultiplier">0.825</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="EnoraKitFontPrimarySemiBold">
-        <item name="android:fontFamily">@font/session_lib_primary_font_semi_bold</item>
+        <item name="android:fontFamily">@font/enora_kit_primary_font_semi_bold</item>
         <item name="android:lineSpacingMultiplier">0.825</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="EnoraKitFontPrimaryMedium">
-        <item name="android:fontFamily">@font/session_lib_primary_font_medium</item>
+        <item name="android:fontFamily">@font/enora_kit_primary_font_medium</item>
         <item name="android:lineSpacingMultiplier">0.825</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="EnoraKitFontPrimaryRegular">
-        <item name="android:fontFamily">@font/session_lib_primary_font_regular</item>
+        <item name="android:fontFamily">@font/enora_kit_primary_font_regular</item>
         <item name="android:lineSpacingMultiplier">0.825</item>
         <item name="android:includeFontPadding">false</item>
     </style>
@@ -62,7 +62,7 @@
     </style>
 
     <style name="EnoraKitFontSecondaryBold.Number">
-        <item name="android:fontFamily">@font/session_lib_secondary_font</item>
+        <item name="android:fontFamily">@font/enora_kit_secondary_font</item>
         <item name="android:textColor">@color/enoraKitTextColorPrimary</item>
         <item name="android:textColorHint">@color/enoraKitTextColorHint</item>
         <item name="android:shadowColor">@color/enoraKitTextColorShadow</item>

@@ -59,7 +59,7 @@
             android:layout_height="1dp"
             app:layout_constraintBottom_toTopOf="@+id/layout_ad_container" />
 
-        <include layout="@layout/session_lib_layout_ads_container" />
+        <include layout="@layout/enora_kit_layout_ads_container" />
 
         <include
             android:id="@+id/layout_loading_view"

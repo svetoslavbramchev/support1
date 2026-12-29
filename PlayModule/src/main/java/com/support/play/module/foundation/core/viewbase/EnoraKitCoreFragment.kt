@@ -158,10 +158,10 @@ internal abstract class EnoraKitCoreFragment : Fragment() {
     private fun showNotificationPermissionNotGrantedDialog(onPermissionGranted: (Boolean) -> Unit) =
         activity?.let { activity ->
             if (activity.isValidActivityState()) activity.showAlertDialog(
-                titleRes = R.string.session_lib_required_permission,
-                messageRes = R.string.session_lib_notification_permission_message,
-                positiveRes = R.string.session_lib_ok,
-                negativeRes = R.string.session_lib_cancel,
+                titleRes = R.string.enora_kit_required_permission,
+                messageRes = R.string.enora_kit_notification_permission_message,
+                positiveRes = R.string.enora_kit_ok,
+                negativeRes = R.string.enora_kit_cancel,
                 positiveClick = {
                     val intent = Intent(
                         Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
@@ -188,9 +188,9 @@ internal abstract class EnoraKitCoreFragment : Fragment() {
         activity?.let { activity ->
             if (activity.isValidActivityState()) {
                 activity.showAlertDialog(
-                    titleRes = R.string.session_lib_security_error,
+                    titleRes = R.string.enora_kit_security_error,
                     message = message,
-                    positiveRes = R.string.session_lib_exit,
+                    positiveRes = R.string.enora_kit_exit,
                     cancelable = false,
                     showClose = false,
                     positiveClick = {

@@ -15,9 +15,9 @@ internal class EnoraKitLayerCoordinator : EnoraKitPrimeLayerCoordinator() {
 
     override fun getLayoutResId(hasFullScreenView: Boolean): Int {
         return if (hasFullScreenView) {
-            R.layout.session_lib_overlay_view
+            R.layout.enora_kit_overlay_view
         } else {
-            R.layout.session_lib_overlay_small_view
+            R.layout.enora_kit_overlay_small_view
         }
     }
 

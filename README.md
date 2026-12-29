@@ -1,4 +1,4 @@
-<h1 align="center">Session Library</h1>
+<h1 align="center">Enora Kit Library</h1>
 <p align="center">Version: <b>v1.0.0</b></p>
 
 ## Installation Guide
@@ -31,17 +31,17 @@ dependencies {
 <br><br>
 **Step 4 : Lib initialization**<br>
 
-Create a manager class as a **SessionLibInitializer** and call the method **SessionLibInitializer.initialize()** in `onCreate()` method of your application class. This ensures that the library is bound to your application, initialized only once, and remains active throughout the lifecycle of your app, as it internally uses the application's lifecycle rather than the activity's.
+Create a manager class as a **EnoraKitInitializer** and call the method **EnoraKitInitializer.initialize()** in `onCreate()` method of your application class. This ensures that the library is bound to your application, initialized only once, and remains active throughout the lifecycle of your app, as it internally uses the application's lifecycle rather than the activity's.
 
 ```
-object SessionLibInitializer {
+object EnoraKitInitializer {
 
     private var wasInitialized: Boolean = false
 
     fun initialize(onSetupCompleted: (() -> Unit)? = null, onSetupFailure: (() -> Unit)? = null) {
         val langCode = LocaleHelper.getLanguage().locale
         val langName = LocaleHelper.getLanguage().name
-        EnoraKitEngine.initializeSessionLib(
+        EnoraKitEngine.initializeEnoraKit(
             lifecycleOwner = ProcessLifecycleOwner.get(),
             application = Controller.instance,
             applicationId = BuildConfig.APPLICATION_ID,
@@ -75,7 +75,7 @@ object SessionLibInitializer {
         Log.e("AppConfig", "Changed")
         val langCode = LocaleHelper.getLanguage().locale
         val langName = LocaleHelper.getLanguage().name
-        EnoraKitEngine.updateSessionLibLocal(
+        EnoraKitEngine.updateEnoraKitLocal(
             languageCode = langCode,
             languageName = langName,
             null
@@ -113,7 +113,7 @@ Describe the purpose of all the properties used during the initialization of the
 <br><br>
 **Step 5 : Load home page** <br>
 
-The following method can be used to request a fragment of the home page. So it will be return fragment in `OnHomePageLoaded` event of `EnoraKitEngine.getSessionLibUiState()` shared flow.
+The following method can be used to request a fragment of the home page. So it will be return fragment in `OnHomePageLoaded` event of `EnoraKitEngine.getEnoraKitUiState()` shared flow.
 
 ```
 private fun requestToLoadHomeFragment() {
@@ -133,9 +133,9 @@ private fun requestToLoadHomeFragment() {
 Please include this method in the `LocalDataStore` class.
 
 ```
-fun getSessionUserInfo(): SessionLibUserInfo? {
+fun getSessionUserInfo(): EnoraKitAccountDetails? {
         getUserDetail()?.let { user ->
-            return SessionLibUserInfo(
+            return EnoraKitAccountDetails(
                 userId = user.id,
                 userName = user.name,
                 email = user.email,
@@ -152,24 +152,24 @@ fun getSessionUserInfo(): SessionLibUserInfo? {
 Here is an example of how to request loading the HomeFragment.
 
 ```
-/** Create a new instance of SessionLibHomeFragment. **/ 
-private var sessionLibHomeFragment: Fragment? = null    
+/** Create a new instance of EnoraKitPortalFragment. **/ 
+private var enoraKitPortalFragment: Fragment? = null    
 
-/** Send a request to load SessionLibHomeFragment only if sessionLibHomeFragment is null; otherwise, load the fragment directly. **/
-sessionLibHomeFragment
+/** Send a request to load EnoraKitPortalFragment only if enoraKitPortalFragment is null; otherwise, load the fragment directly. **/
+enoraKitPortalFragment
             ?.also { loadFragment(it) }
             ?: run {
                 observeSessionEvents()
                 requestToLoadHomeFragment()
             }
 
-/** Assign the loaded library fragment to sessionLibHomeFragment for reuse later. **/
+/** Assign the loaded library fragment to enoraKitPortalFragment for reuse later. **/
 lifecycleScope.launch {
-            EnoraKitEngine.getSessionLibUiState().collectLatest {
+            EnoraKitEngine.getEnoraKitUiState().collectLatest {
                 when (it) {
-                    is SessionLibUiState.OnHomePageLoaded -> {
+                    is EnoraKitUiState.OnHomePageLoaded -> {
                         it.fragment?.let { fragment ->
-                            sessionLibHomeFragment = fragment
+                            enoraKitPortalFragment = fragment
                             loadFragment(fragment)
                         }
                     }              
@@ -181,30 +181,30 @@ lifecycleScope.launch {
 ## Session Module
 
 **Session module callback observer**<br>
-To load the Session Library home screen in your fragment or activity, you must first observe the session state callback provided by the library. This observation should be initialized in the `onCreate()` method of your activity or fragment not in `onCreateView()` or `onResume()` as it only needs to be set once. You may also implement additional validation based on your specific use case to load session state callback.
+To load the Library home screen in your fragment or activity, you must first observe the session state callback provided by the library. This observation should be initialized in the `onCreate()` method of your activity or fragment not in `onCreateView()` or `onResume()` as it only needs to be set once. You may also implement additional validation based on your specific use case to load session state callback.
 ```
 lifecycleScope.launch {
-            EnoraKitEngine.getSessionLibUiState().collectLatest {
+            EnoraKitEngine.getEnoraKitUiState().collectLatest {
                 when (it) {
-                    is SessionLibUiState.OnHomePageLoaded -> {}
-                    is SessionLibUiState.OnHomePageView -> {}
-                    is SessionLibUiState.OnLibInitialized -> {}              
-                    is SessionLibUiState.OnClickedOnHomeButton -> {}
-                    is SessionLibUiState.OnEarnedAdditionalReward -> {}
-                    is SessionLibUiState.OnEnabledDebugOption -> {}
-                    is SessionLibUiState.OnEnabledDownloadFeature -> {}
-                    is SessionLibUiState.OnLoadNextAssets -> {}
-                    is SessionLibUiState.OnPendingRewardFaceTecVerification -> {}
-                    is SessionLibUiState.OnSessionEarningData -> {}
-                    is SessionLibUiState.OnSessionEnded -> {}
-                    is SessionLibUiState.OnSessionGameStart -> {}
-                    is SessionLibUiState.OnSessionStarted -> {}
-                    is SessionLibUiState.OnTriggerCharacterSelection -> {}
-                    is SessionLibUiState.OnTriggerOtherChildAppFlow -> {}
-                    is SessionLibUiState.OnTriggerReferralFlow -> {}
-                    is SessionLibUiState.OnCharacterSelectionDetailsPageView -> {}
-                    is SessionLibUiState.OnUpdateUserEarningInfo -> {}
-                    is SessionLibUiState.OnCloseAppForcefully -> {}
+                    is EnoraKitUiState.OnHomePageLoaded -> {}
+                    is EnoraKitUiState.OnHomePageView -> {}
+                    is EnoraKitUiState.OnLibInitialized -> {}              
+                    is EnoraKitUiState.OnClickedOnHomeButton -> {}
+                    is EnoraKitUiState.OnEarnedAdditionalReward -> {}
+                    is EnoraKitUiState.OnEnabledDebugOption -> {}
+                    is EnoraKitUiState.OnEnabledDownloadFeature -> {}
+                    is EnoraKitUiState.OnLoadNextAssets -> {}
+                    is EnoraKitUiState.OnPendingRewardFaceTecVerification -> {}
+                    is EnoraKitUiState.OnSessionEarningData -> {}
+                    is EnoraKitUiState.OnSessionEnded -> {}
+                    is EnoraKitUiState.OnSessionGameStart -> {}
+                    is EnoraKitUiState.OnSessionStarted -> {}
+                    is EnoraKitUiState.OnTriggerCharacterSelection -> {}
+                    is EnoraKitUiState.OnTriggerOtherChildAppFlow -> {}
+                    is EnoraKitUiState.OnTriggerReferralFlow -> {}
+                    is EnoraKitUiState.OnCharacterSelectionDetailsPageView -> {}
+                    is EnoraKitUiState.OnUpdateUserEarningInfo -> {}
+                    is EnoraKitUiState.OnCloseAppForcefully -> {}
                     else -> {}
                 }
             }
@@ -225,13 +225,13 @@ lifecycleScope.launch {
 - **OnEnabledDebugOption:** This event enables the display of the debug option icon in the base app. When the icon is clicked, you should call `EnoraKitEngine.openDebuggerOption()` to launch the debugging features of the monetization library.
 - **OnEnabledDownloadFeature:** This event enables the display of the download feature icon in the base app. When the icon is clicked, you should call `EnoraKitEngine.openDownloadFeature()` to launch the download features of the monetization library.
 - **OnTriggerReferralFlow:** You need to navigate to the offer page when this event is received from the 2x features, if they are enabled.
-- **OnCharacterSelectionHomePageView:** You have received the root view of the session Library’s character home page and allowing you to manage additional functionality within your base app.
-- **OnCharacterSelectionDetailsPageView:** You have received the root view of the session Library’s character selection details page and allowing you to manage additional functionality within your base app.
+- **OnCharacterSelectionHomePageView:** You have received the root view of the Library’s character home page and allowing you to manage additional functionality within your base app.
+- **OnCharacterSelectionDetailsPageView:** You have received the root view of the Library’s character selection details page and allowing you to manage additional functionality within your base app.
 - **OnPendingRewardFaceTecVerification:** Use this event to verify the pending reward flow with FaceTec. After verification, report the result to the session library by invoking `EnoraKitEngine.updateFaceTecStatus(true/false)`.
 - **OnUpdateUserEarningInfo:** You need to call the `getUser()` API within this event to retrieve the updated user earnings data.
 - **OnCloseAppForcefully:** In case of any security concerns, the application can be forcibly closed to ensure user safety and data protection.
 
-**Send the Intent data to the Session Library**<br>
+**Send the Intent data to the Library**<br>
 You need to pass intent data to the session library to handle features such as Double Revenue, Special Offers, and others. Ensure that you call the method `EnoraKitEngine.onNewIntent(intent)` within the `onNewIntent()` override method, do not simply replace the existing code.
 ```
 override fun onNewIntent(intent: Intent) {
@@ -244,9 +244,9 @@ override fun onNewIntent(intent: Intent) {
 In this module, you need to implement the game-playing functionality with handling user interactions and displaying data in child app. However, all API calls should be managed within the session library. So, here are the steps to follow.
 
 **Step 1 : Game builder initialization**<br>
-You need to create an instance of the Session Library’s game module as shown below:
+You need to create an instance of the Library’s game module as shown below:
 ```
- val gameBuilder = SessionLibGameBuilder(mLifecycleOwner = this, nextSyncTime = 15).build()
+ val gameBuilder = EnoraKitPlayFactory(mLifecycleOwner = this, nextSyncTime = 15).build()
 ```
 - **mLifecycleOwner:** Pass lifecycle owner of your fragment.
 - **nextSyncTime:** You can modify the duration between consecutive API calls (default value: 15 seconds).
@@ -262,14 +262,14 @@ You can initiate and terminate the API calls for the game module using the two m
 This observation should be initialized in the `onCreate()` method of your activity or fragment not in `onCreateView()` or `onResume()` as it only needs to be set once.
 ```
 lifecycleScope.launch {
-            gameBuilder?.getSessionLibGameUiState()?.collectLatest {
+            gameBuilder?.getEnoraKitPlayUiState()?.collectLatest {
                 when (it) {
-                    is SessionLibGameUiState.OnGameStarted -> {}            
-                    is SessionLibGameUiState.OnGameEnded -> {}
-                    is SessionLibGameUiState.OnGameError -> {}
-                    is SessionLibGameUiState.OnGameUpdatedData -> {}
-                    is SessionLibGameUiState.OnHideLoadingView -> {}
-                    is SessionLibGameUiState.OnShowLoadingView -> {}
+                    is EnoraKitPlayUiState.OnGameStarted -> {}            
+                    is EnoraKitPlayUiState.OnGameEnded -> {}
+                    is EnoraKitPlayUiState.OnGameError -> {}
+                    is EnoraKitPlayUiState.OnGameUpdatedData -> {}
+                    is EnoraKitPlayUiState.OnHideLoadingView -> {}
+                    is EnoraKitPlayUiState.OnShowLoadingView -> {}
                 }
             }
         }
@@ -288,38 +288,38 @@ Below, I've detailed how to configure assets, and how to override layouts and st
 You can configure assets according to your app’s design using the style shown below.
 ```
 <style name="Session.Lib.Theme" parent="">
-    <item name="sessionLibBackground">@drawable/session_lib_window_background</item>
-    <item name="sessionLibIconLogo">@drawable/session_lib_app_logo</item>
-    <item name="sessionLibIconEndSession">@drawable/session_lib_icon_end_session</item>
-    <item name="sessionLibIconReward">@drawable/session_lib_icon_reward</item>
-    <item name="sessionLibIconMilestoneReward">@drawable/session_lib_icon_reward</item>
-    <item name="sessionLibIconRevenueEarnMore">@drawable/session_lib_double_revenue_earn_more</item>
-    <item name="sessionLibIconRevenueDownloadFeature">@drawable/session_lib_double_revenue_download_feature</item>
-    <item name="sessionLibIconRevenueReferralProgram">@drawable/session_lib_double_revenue_referral_program</item>
+    <item name="enoraKitBackground">@drawable/enora_kit_window_background</item>
+    <item name="enoraKitIconLogo">@drawable/enora_kit_app_logo</item>
+    <item name="enoraKitIconEndSession">@drawable/enora_kit_icon_end_session</item>
+    <item name="enoraKitIconReward">@drawable/enora_kit_icon_reward</item>
+    <item name="enoraKitIconMilestoneReward">@drawable/enora_kit_icon_reward</item>
+    <item name="enoraKitIconRevenueEarnMore">@drawable/enora_kit_double_revenue_earn_more</item>
+    <item name="enoraKitIconRevenueDownloadFeature">@drawable/enora_kit_double_revenue_download_feature</item>
+    <item name="enoraKitIconRevenueReferralProgram">@drawable/enora_kit_double_revenue_referral_program</item>
 </style>
 ```
 **Override string**<br>
 You can customize or override string resources based on the context of your application.
 ```
-<string name="session_lib_earning_overlay_message">You are progressing wonderfully! and this reward marks another exciting moment in your journey!</string>
-<string name="session_lib_end_session_page_title">Ending Session?</string>
-<string name="session_lib_end_session_page_subtitle">You are so close!</string>
-<string name="session_lib_end_session_page_message">Session complete! Looking forward to our next adventure. Until then, stay sharp, and see you in the realms soon!</string>
-<string name="session_lib_session_lib_end_session_page_button_text">Continue</string>
-<string name="session_lib_reward_page_title">Congrats</string>
-<string name="session_lib_reward_page_subtitle">Unleashed growth, unstoppable strength!</string>
-<string name="session_lib_reward_page_message">Thanks for spending time with us! Your journey doesn\'t end here—come back soon for more awesome discoveries and fun. We can\'t wait to see you again!</string>
-<string name="session_lib_reward_page_button_text">Reward</string>
+<string name="enora_kit_earning_overlay_message">You are progressing wonderfully! and this reward marks another exciting moment in your journey!</string>
+<string name="enora_kit_end_session_page_title">Ending Session?</string>
+<string name="enora_kit_end_session_page_subtitle">You are so close!</string>
+<string name="enora_kit_end_session_page_message">Session complete! Looking forward to our next adventure. Until then, stay sharp, and see you in the realms soon!</string>
+<string name="enora_kit_end_session_page_button_text">Continue</string>
+<string name="enora_kit_reward_page_title">Congrats</string>
+<string name="enora_kit_reward_page_subtitle">Unleashed growth, unstoppable strength!</string>
+<string name="enora_kit_reward_page_message">Thanks for spending time with us! Your journey doesn\'t end here—come back soon for more awesome discoveries and fun. We can\'t wait to see you again!</string>
+<string name="enora_kit_reward_page_button_text">Reward</string>
 ```
 **Override colors**<br>
 You can override colors resources based on the app design.
 ```
-<color name="sessionLibColorTertiary">#FEB71A</color>
-<color name="sessionLibColorTertiaryVariant">#ff480f</color>
+<color name="enoraKitColorTertiary">#FEB71A</color>
+<color name="enoraKitColorTertiaryVariant">#ff480f</color>
 ```
 
 **Essential considerations for overriding layouts**<br>
-You can override the layout of the Session Library to match your app’s design, but certain areas require special attention, as outlined below:
+You can override the layout of the Library to match your app’s design, but certain areas require special attention, as outlined below:
 - **Do not change the IDs of any widgets**, as this may lead to issues such as type casting errors or broken functionality.
 - **If a widget is not required**, you may remove or hide that part of the layout instead of modifying its structure.
 - **You are free to reposition widgets** to better match your app's design, as long as their IDs and required structure are preserved.

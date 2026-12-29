@@ -11,8 +11,8 @@ internal class EnoraKitPortalAgent(context: Context, workerParams: WorkerParamet
     override fun doWork(): Result {
         printLog("OverlayWorker", "Running fallback logic in WorkManager")
         try {
-            /*val serviceIntent = Intent(applicationContext, SessionLibOverlayService::class.java)
-            serviceIntent.action = SessionLibAdvanceBaseFloatingViewService.ACTION_SHOW_OVERLAY_VIEW
+            /*val serviceIntent = Intent(applicationContext, EnoraKitOverlayService::class.java)
+            serviceIntent.action = EnoraKitAdvanceBaseFloatingViewService.ACTION_SHOW_OVERLAY_VIEW
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 applicationContext.startForegroundService(serviceIntent)

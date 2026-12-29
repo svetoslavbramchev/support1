@@ -679,7 +679,7 @@ internal class EnoraKitRevenueViewFactory(
         mTxtPercentageLeftToCompleteGrowth?.text =
             data.currentEarningsData.getLeftGrowthPercentage()
         mTxtEarningPercentageInstruction?.text = mContext.getString(
-            R.string.session_lib_gain_coin_message,
+            R.string.enora_kit_gain_coin_message,
             data.currentEarningsData.earningPercentForACoin.toString()
         )
 
@@ -714,7 +714,7 @@ internal class EnoraKitRevenueViewFactory(
                     EnoraKitViewBridge.convertToHHMMSS(data.totalSpentSessionTime * 1000)
             } else {
                 mTxtNightSessionTime?.text =
-                    mContext.getString(R.string.session_lib_session).plus(" : ")
+                    mContext.getString(R.string.enora_kit_session).plus(" : ")
                         .plus(EnoraKitViewBridge.convertToHHMMSS(data.totalSpentSessionTime * 1000))
             }
         }
@@ -736,14 +736,14 @@ internal class EnoraKitRevenueViewFactory(
         mSessionData?.let { data ->
             mDoubleRevenueInfoContainer?.show()
             mTxtDoubleRevenueFeatureTitle?.text =
-                mContext.getString(R.string.session_lib_level).plus(" : ")
+                mContext.getString(R.string.enora_kit_level).plus(" : ")
                     .plus(data.currentLevel)
 
             mTxtDoubleRevenueFeatureSubTitle?.text =
-                mContext.getString(R.string.session_lib_level_up_instruction)
+                mContext.getString(R.string.enora_kit_level_up_instruction)
             mTxtDoubleRevenueFeatureDescription?.hide()
             mButtonDoubleRevenue?.text =
-                mContext.getString(R.string.session_lib_level_up_button)
+                mContext.getString(R.string.enora_kit_level_up_button)
             mDoubleRevenueFeatureIcon?.setImageResource(mContext.getResourceFromAttribute(R.attr.enoraKitIconLevelUp))
             mTxtLevelProgressLabelStart?.text = data.getLevelUpLabelMin(mContext)
             mTxtLevelProgressLabelCenter?.text = data.getLevelUpLabelMiddle(mContext)
@@ -761,11 +761,11 @@ internal class EnoraKitRevenueViewFactory(
             if (EnoraKitEngine.isLevelUpMode() || EnoraKitEngine.isTamagochiMode() || EnoraKitEngine.isNormalWithNightMode()) {
                 mNightSessionGroupInfoContainer?.show()
                 mTxtNightSessionLevelUpTitle?.text =
-                    mContext.getString(R.string.session_lib_level).plus(" : ")
+                    mContext.getString(R.string.enora_kit_level).plus(" : ")
                         .plus(data.currentLevel)
 
                 mTxtNightSessionLevelUpDescription?.text =
-                    mContext.getString(R.string.session_lib_level_up_instruction)
+                    mContext.getString(R.string.enora_kit_level_up_instruction)
                 mIvNightSessionLevelUpIcon?.setImageResource(mContext.getResourceFromAttribute(R.attr.enoraKitIconNightSessionLevelUp))
                 mTxtNightSessionLevelProgressLabelStart?.text = data.getLevelUpLabelMin(mContext)
                 mTxtNightSessionLevelProgressLabelCenter?.text =
@@ -894,9 +894,9 @@ internal class EnoraKitRevenueViewFactory(
                             hideProgressBar()
                             if (haveFullScreenMode) {
                                 showAlertDialog(
-                                    title = mContext.getString(R.string.session_lib_error),
+                                    title = mContext.getString(R.string.enora_kit_error),
                                     message = state.errorMessage,
-                                    positiveButtonText = mContext.getString(R.string.session_lib_ok),
+                                    positiveButtonText = mContext.getString(R.string.enora_kit_ok),
                                     onPositiveCallback = {
                                         sendSessionEndEvent()
                                     })
@@ -938,7 +938,7 @@ internal class EnoraKitRevenueViewFactory(
                         }
 
                         EnoraKitProCoreViewModel.LoadingState.ERROR -> {
-                            if (state.errorMessage == mContext.getString(R.string.session_lib_error_network)) {
+                            if (state.errorMessage == mContext.getString(R.string.enora_kit_error_network)) {
                                 if (hasForceRestart) {
                                     hasNetworkIssue = false
                                     triggerForceRestart()
@@ -949,9 +949,9 @@ internal class EnoraKitRevenueViewFactory(
                                 ) {
                                     hasNetworkIssue = true
                                     showAlertDialog(
-                                        title = mContext.getString(R.string.session_lib_error),
+                                        title = mContext.getString(R.string.enora_kit_error),
                                         message = state.errorMessage,
-                                        positiveButtonText = mContext.getString(R.string.session_lib_ok),
+                                        positiveButtonText = mContext.getString(R.string.enora_kit_ok),
                                         onPositiveCallback = {})
                                 }
                             }
@@ -1065,9 +1065,9 @@ internal class EnoraKitRevenueViewFactory(
                     hideLoadingView()
                     hideProgressBar()
                     showAlertDialog(
-                        title = mContext.getString(R.string.session_lib_error),
+                        title = mContext.getString(R.string.enora_kit_error),
                         message = state.errorMessage,
-                        positiveButtonText = mContext.getString(R.string.session_lib_ok)
+                        positiveButtonText = mContext.getString(R.string.enora_kit_ok)
                     )
                 }
             }
@@ -1168,9 +1168,9 @@ internal class EnoraKitRevenueViewFactory(
                 )
             }
             showAlertDialog(
-                title = mContext.getString(R.string.session_lib_security_error),
+                title = mContext.getString(R.string.enora_kit_security_error),
                 message = errorMessage,
-                positiveButtonText = mContext.getString(R.string.session_lib_exit),
+                positiveButtonText = mContext.getString(R.string.enora_kit_exit),
                 onPositiveCallback = {
                     hasSecurityException = false
                     mLifecycleOwner.lifecycleScope.launch {
@@ -1257,7 +1257,7 @@ internal class EnoraKitRevenueViewFactory(
         mButtonNightSessionClose?.isEnabled = false
     }
 
-    private fun showLoadingView(message: String? = mContext.getString(R.string.session_lib_loading)) {
+    private fun showLoadingView(message: String? = mContext.getString(R.string.enora_kit_loading)) {
         mLoadingRootView?.let { dialog ->
             dialog.show()
             mLottieLoadingView?.let {
@@ -1437,11 +1437,11 @@ internal class EnoraKitRevenueViewFactory(
         ) return
         showAlertDialog(
             icon = mContext.getResourceFromAttribute(R.attr.enoraKitIconLevelUp),
-            title = mContext.getString(R.string.session_lib_level_up_title),
-            subTitle = mContext.getString(R.string.session_lib_level_up_sub_title),
-            positiveButtonText = mContext.getString(R.string.session_lib_ok),
-            earningData = "<b>${mContext.getString(R.string.session_lib_next_level)} :</b> ${mSessionData?.currentLevel}",
-            message = mContext.getString(R.string.session_lib_level_up_message),
+            title = mContext.getString(R.string.enora_kit_level_up_title),
+            subTitle = mContext.getString(R.string.enora_kit_level_up_sub_title),
+            positiveButtonText = mContext.getString(R.string.enora_kit_ok),
+            earningData = "<b>${mContext.getString(R.string.enora_kit_next_level)} :</b> ${mSessionData?.currentLevel}",
+            message = mContext.getString(R.string.enora_kit_level_up_message),
             onPositiveCallback = {
                 mLifecycleOwner.lifecycleScope.launch {
                     enoraKitUiStateObserver.emit(EnoraKitUiState.OnLevelUpTriggered(mSessionData))
@@ -1459,7 +1459,7 @@ internal class EnoraKitRevenueViewFactory(
         hasMilestoneClaimForReward = true
 
         var milestoneInfo = mContext.getString(
-            R.string.session_lib_milestone_claimed_message,
+            R.string.enora_kit_milestone_claimed_message,
             stepReward
         )
         val currency =
@@ -1469,9 +1469,9 @@ internal class EnoraKitRevenueViewFactory(
         }
         showAlertDialog(
             icon = mContext.getResourceFromAttribute(R.attr.enoraKitIconMilestoneReward),
-            title = mContext.getString(R.string.session_lib_milestone_claimed_title),
-            subTitle = mContext.getString(R.string.session_lib_milestone_claimed_subtitle),
-            positiveButtonText = mContext.getString(R.string.session_lib_milestone_claimed_button_text),
+            title = mContext.getString(R.string.enora_kit_milestone_claimed_title),
+            subTitle = mContext.getString(R.string.enora_kit_milestone_claimed_subtitle),
+            positiveButtonText = mContext.getString(R.string.enora_kit_milestone_claimed_button_text),
             earningData = "<b>$currency</b>".plus(stepReward),
             message = milestoneInfo,
             onPositiveCallback = {
@@ -1485,9 +1485,9 @@ internal class EnoraKitRevenueViewFactory(
 
         hasDailyLimitReached = true
         showAlertDialog(
-            title = mContext.getString(R.string.session_lib_daily_limit_reached),
-            message = mContext.getString(R.string.session_lib_daily_limit_reached_message),
-            positiveButtonText = mContext.getString(R.string.session_lib_continue),
+            title = mContext.getString(R.string.enora_kit_daily_limit_reached),
+            message = mContext.getString(R.string.enora_kit_daily_limit_reached_message),
+            positiveButtonText = mContext.getString(R.string.enora_kit_continue),
             isShowClose = true,
             onPositiveCallback = {
                 hasDailyLimitReached = false
@@ -1531,22 +1531,22 @@ internal class EnoraKitRevenueViewFactory(
             val config = EnoraKitEngine.getNightSessionConfig()
             earningData = mSessionData?.currentEarningsData?.getNightSessionEarning()
             message = config?.sessionRewardMessage
-                ?: mContext.getString(R.string.session_lib_reward_page_message)
+                ?: mContext.getString(R.string.enora_kit_reward_page_message)
             additionalEarningData =
                 mSessionData?.currentEarningsData?.getBalanceWithCurrencyFormatted() + " <b>+</b> " + config?.earnedPercentage + "%"
         } else {
-            message = mContext.getString(R.string.session_lib_reward_page_message)
+            message = mContext.getString(R.string.enora_kit_reward_page_message)
             earningData = mSessionData?.currentEarningsData?.getBalanceWithCurrencyFormatted()
             additionalEarningData = null
         }
         showAlertDialog(
             icon = mContext.getResourceFromAttribute(R.attr.enoraKitIconReward),
-            title = mContext.getString(R.string.session_lib_reward_page_title),
-            subTitle = mContext.getString(R.string.session_lib_reward_page_subtitle),
+            title = mContext.getString(R.string.enora_kit_reward_page_title),
+            subTitle = mContext.getString(R.string.enora_kit_reward_page_subtitle),
             message = message,
             earningData = earningData,
             additionalEarningData = additionalEarningData,
-            positiveButtonText = mContext.getString(R.string.session_lib_reward_page_button_text),
+            positiveButtonText = mContext.getString(R.string.enora_kit_reward_page_button_text),
             isCloseDialog = false,
             onPositiveCallback = {
                 sendSessionEndEvent()
@@ -1621,7 +1621,7 @@ internal class EnoraKitRevenueViewFactory(
 
                 txtSessionRewardSpentTime?.text =
                     mContext.getString(
-                        R.string.session_lib_session_reward_hint,
+                        R.string.enora_kit_session_reward_hint,
                         EnoraKitViewBridge.convertToHHMMSSLabel(earningData.focusedTimeInSec * 1000)
                     ).setColoredTextFromHtml(
                         color = mContext.getColorFromAttr(R.attr.enoraKitHighlightSecondaryColor),
@@ -1629,7 +1629,7 @@ internal class EnoraKitRevenueViewFactory(
                     )
                 txtChestRewardSpentTime?.text =
                     mContext.getString(
-                        if (earningData.chestConfig?.isChestClaimedToday == true) R.string.session_lib_chest_rewarded_hint else R.string.session_lib_chest_reward_hint,
+                        if (earningData.chestConfig?.isChestClaimedToday == true) R.string.enora_kit_chest_rewarded_hint else R.string.enora_kit_chest_reward_hint,
                         earningData.chestConfig?.getRemainingTime()
                     ).setColoredTextFromHtml(
                         color = mContext.getColorFromAttr(R.attr.enoraKitHighlightSecondaryColor),
@@ -1639,7 +1639,7 @@ internal class EnoraKitRevenueViewFactory(
                 ivChestReward?.isSelected = earningData.chestConfig?.isChestClaimedToday ?: false
                 ivChestReward?.setImageResource(
                     earningData.chestConfig?.getCurrentChestImage()
-                        ?: R.drawable.session_lib_ic_chest_common
+                        ?: R.drawable.enora_kit_ic_chest_common
                 )
             }
         }
@@ -1649,9 +1649,9 @@ internal class EnoraKitRevenueViewFactory(
         mGroupSessionDetails?.hide()
         mTxtErrorMessage?.show()
         mTxtDialogInstruction?.show()
-        mTxtEarningTitle?.text = mContext.getString(R.string.session_lib_end_session_page_title)
+        mTxtEarningTitle?.text = mContext.getString(R.string.enora_kit_end_session_page_title)
         mTxtErrorMessage?.text =
-            mContext.getString(R.string.session_lib_end_session_on_kill_app)
+            mContext.getString(R.string.enora_kit_end_session_on_kill_app)
 
         startTimerToAutoDismiss()
     }
@@ -1678,14 +1678,14 @@ internal class EnoraKitRevenueViewFactory(
 
         val message =
             if (EnoraKitEngine.getLocalCacheHelper()?.hasActiveNightSession == true) EnoraKitEngine.getNightSessionConfig()?.sessionEndMessage
-            else mContext.getString(R.string.session_lib_end_session_page_message)
+            else mContext.getString(R.string.enora_kit_end_session_page_message)
 
         showAlertDialog(
             icon = mContext.getResourceFromAttribute(R.attr.enoraKitIconEndSession),
-            title = mContext.getString(R.string.session_lib_end_session_page_title),
-            subTitle = mContext.getString(R.string.session_lib_end_session_page_subtitle),
+            title = mContext.getString(R.string.enora_kit_end_session_page_title),
+            subTitle = mContext.getString(R.string.enora_kit_end_session_page_subtitle),
             message = message,
-            positiveButtonText = mContext.getString(R.string.session_lib_session_lib_end_session_page_button_text),
+            positiveButtonText = mContext.getString(R.string.enora_kit_end_session_page_button_text),
             isShowClose = true,
             isCloseDialog = false,
             onPositiveCallback = {
@@ -1710,7 +1710,7 @@ internal class EnoraKitRevenueViewFactory(
                     while (sessionEndDialogCounter != 0) {
                         sessionEndDialogCounter -= 1
                         mTxtDialogInstruction?.text = mContext.getString(
-                            R.string.session_lib_active_session_after_seconds_message,
+                            R.string.enora_kit_active_session_after_seconds_message,
                             sessionEndDialogCounter.toString()
                         )
                         delay(1000)
@@ -1842,20 +1842,20 @@ internal class EnoraKitRevenueViewFactory(
 
                             mTxtMilestoneRewardSubTitle?.let { txtMilestoneRewardSubTitle ->
                                 txtMilestoneRewardSubTitle.text = mContext.getString(
-                                    R.string.session_lib_milestone_reset_message,
+                                    R.string.enora_kit_milestone_reset_message,
                                     totalHours,
                                     totalResetInterval
                                 )
                             }
                             mTxtNightSessionMilestoneRewardSubTitle?.let { txtMilestoneRewardSubTitle ->
                                 txtMilestoneRewardSubTitle.text = mContext.getString(
-                                    R.string.session_lib_milestone_reset_message,
+                                    R.string.enora_kit_milestone_reset_message,
                                     totalHours,
                                     totalResetInterval
                                 )
                             }
                             var milestoneInfo = mContext.getString(
-                                R.string.session_lib_earn_an_extra_0_50_every_hour,
+                                R.string.enora_kit_earn_an_extra_0_50_every_hour,
                                 it.first().rewardForMilestoneInUSD
                             )
                             val currency =
@@ -1884,7 +1884,7 @@ internal class EnoraKitRevenueViewFactory(
                             txtBonusRewardSpentTime?.let { textView ->
                                 if (textView.text.isNullOrEmpty()) {
                                     textView.text = mContext.getString(
-                                        R.string.session_lib_bonus_reward_hint,
+                                        R.string.enora_kit_bonus_reward_hint,
                                         "$currency${it.first().rewardForMilestoneInUSD}"
                                     ).setColoredTextFromHtml(
                                         color = mContext.getColorFromAttr(R.attr.enoraKitHighlightSecondaryColor),

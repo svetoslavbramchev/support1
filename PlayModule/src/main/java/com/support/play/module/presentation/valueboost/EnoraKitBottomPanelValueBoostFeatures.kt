@@ -30,7 +30,7 @@ internal class EnoraKitBottomPanelValueBoostFeatures :
     private var mButtonClose: AppCompatImageView? = null
 
     override fun getLayoutResId(): Int {
-        return R.layout.session_lib_bottom_sheet_double_revenue_features
+        return R.layout.enora_kit_bottom_sheet_double_revenue_features
     }
 
     override fun initViews(view: View?) {
@@ -107,7 +107,7 @@ internal class EnoraKitBottomPanelValueBoostFeatures :
         doubleRewardTask?.let { feature ->
             mSelectedFeature = doubleRewardTask
             if (feature.isAppAlreadyInstalled(activity)) {
-                toast(activity.getString(R.string.session_lib_this_app_is_already_downloaded_by_you))
+                toast(activity.getString(R.string.enora_kit_this_app_is_already_downloaded_by_you))
                 return@let
             } else if (feature.doubleRevenueFeatureType == DoubleRewardTaskType.SINGLE_APP_DOWNLOAD && feature.isAppAlreadyInstalled(
                     activity

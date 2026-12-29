@@ -67,7 +67,7 @@ internal class EnoraKitBottomPanelPersonaPicker :
     }
 
     override fun getLayoutResId(): Int {
-        return R.layout.session_lib_bottom_sheet_character_selection
+        return R.layout.enora_kit_bottom_sheet_character_selection
     }
 
     private fun setPetsAdapter(characters: MutableList<EnoraKitPersona>) {
@@ -153,7 +153,7 @@ internal class EnoraKitBottomPanelPersonaPicker :
                     isUserConfirmed = true
                     dismiss()
                 } else {
-                    toast(getString(R.string.session_lib_character_selection_message))
+                    toast(getString(R.string.enora_kit_character_selection_message))
                 }
             }
 

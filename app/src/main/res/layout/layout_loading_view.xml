@@ -28,7 +28,7 @@
             app:lottie_autoPlay="false"
             app:lottie_imageAssetsFolder="enoraKithomepage/"
             app:lottie_loop="true"
-            app:lottie_rawRes="@raw/session_lib_lottie_home_page"
+            app:lottie_rawRes="@raw/enora_kit_lottie_home_page"
             app:lottie_repeatMode="reverse" />
 
         <androidx.appcompat.widget.AppCompatTextView
@@ -39,7 +39,7 @@
             android:layout_marginHorizontal="@dimen/_30sdp"
             android:layout_marginTop="@dimen/_minus10sdp"
             android:gravity="center"
-            android:text="@string/session_lib_loading"
+            android:text="@string/enora_kit_loading"
             android:textAllCaps="true"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

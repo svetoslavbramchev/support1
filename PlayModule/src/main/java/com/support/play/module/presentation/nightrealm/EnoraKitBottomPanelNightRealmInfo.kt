@@ -33,7 +33,7 @@ internal class EnoraKitBottomPanelNightRealmInfo :
     private var mIvDoubleEarning: AppCompatImageView? = null
 
     override fun getLayoutResId(): Int {
-        return R.layout.session_lib_bottom_sheet_night_session_info
+        return R.layout.enora_kit_bottom_sheet_night_session_info
     }
 
     override fun initViews(view: View?) {
@@ -106,7 +106,7 @@ internal class EnoraKitBottomPanelNightRealmInfo :
                     dismiss()
                 } else {
                     hasNightSessionStarted = false
-                    toast(mNightSessionInfo?.sessionNotAvailableMessage?:getString(R.string.session_lib_night_session_is_currently_unavailable))
+                    toast(mNightSessionInfo?.sessionNotAvailableMessage?:getString(R.string.enora_kit_night_session_is_currently_unavailable))
                 }
             }
 

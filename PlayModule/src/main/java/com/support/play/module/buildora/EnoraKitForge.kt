@@ -458,7 +458,7 @@ internal class EnoraKitForge(
 
                             StepProcessingError.AD_NOT_AVAILABLE, StepProcessingError.AD_PRIORITY_NOT_MATCHED -> {
                                 contextReference.get()
-                                    ?.showToast(getString(R.string.session_lib_currently_ads_are_not_available))
+                                    ?.showToast(getString(R.string.enora_kit_currently_ads_are_not_available))
                             }
 
                             StepProcessingError.API_ERROR -> {
@@ -467,7 +467,7 @@ internal class EnoraKitForge(
 
                             StepProcessingError.AD_LIMIT_REACHED -> {
                                 contextReference.get()
-                                    ?.showToast(getString(R.string.session_lib_daily_limit_reached_message))
+                                    ?.showToast(getString(R.string.enora_kit_daily_limit_reached_message))
                             }
 
                             else -> {
@@ -483,10 +483,10 @@ internal class EnoraKitForge(
                     Monetization.activity?.let { context ->
                         MainScope().launch {
                             context.showAlertDialog(
-                                title = context.getString(R.string.session_lib_congrats),
-                                message = context.getString(R.string.session_lib_your_have_completed_all_the_required_steps_of_this_feature),
+                                title = context.getString(R.string.enora_kit_congrats),
+                                message = context.getString(R.string.enora_kit_your_have_completed_all_the_required_steps_of_this_feature),
                                 imageRes = context.getResourceFromAttribute(R.attr.enoraKitIconReward),
-                                positiveRes = R.string.session_lib_ok,
+                                positiveRes = R.string.enora_kit_ok,
                                 onCancel = {},
                                 onDismiss = {},
                             )
@@ -532,9 +532,9 @@ internal class EnoraKitForge(
                             })
                     )
                 mBottomSheetDoubleRevenueFeatureInfo?.get()?.show(fragmentManager)
-            } ?: onActionTriggerFailure?.invoke(getString(R.string.session_lib_config_unavailable))
+            } ?: onActionTriggerFailure?.invoke(getString(R.string.enora_kit_config_unavailable))
         } else {
-            onActionTriggerFailure?.invoke(getString(R.string.session_lib_config_unavailable))
+            onActionTriggerFailure?.invoke(getString(R.string.enora_kit_config_unavailable))
         }
     }
 
@@ -566,7 +566,7 @@ internal class EnoraKitForge(
             )
             mBottomSheetDoubleRevenueFeatures?.get()?.show(fragmentManager)
         } else {
-            onActionTriggerFailure?.invoke(getString(R.string.session_lib_config_unavailable))
+            onActionTriggerFailure?.invoke(getString(R.string.enora_kit_config_unavailable))
         }
     }
 
@@ -596,9 +596,9 @@ internal class EnoraKitForge(
                             onStartSession.invoke(true)
                         } else {
                             act.showAlertDialog(
-                                titleRes = R.string.session_lib_error,
+                                titleRes = R.string.enora_kit_error,
                                 message = errorMessage,
-                                positiveRes = R.string.session_lib_ok,
+                                positiveRes = R.string.enora_kit_ok,
                                 cancelable = false,
                                 positiveClick = {
                                     onStartSession.invoke(false)

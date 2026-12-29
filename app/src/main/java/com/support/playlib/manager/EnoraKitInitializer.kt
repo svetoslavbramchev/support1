@@ -15,7 +15,7 @@ import com.support.playlib.netcore.model.Language
 object EnoraKitInitializer {
 
     private var wasInitialized: Boolean = false
-    private var sessionLibHomeFragment: Fragment? = null
+    private var libHomeFragment: Fragment? = null
     fun init(
         dontShowConsent: Boolean = false,
         onSetupCompleted: (() -> Unit)? = null,
@@ -29,7 +29,7 @@ object EnoraKitInitializer {
             applicationId = BuildConfig.APPLICATION_ID,
             versionName = BuildConfig.VERSION_NAME,
             versionCode = BuildConfig.VERSION_CODE.toString(),
-            appName = Executor.instance.getString(R.string.session_lib_app_name),
+            appName = Executor.instance.getString(R.string.enora_kit_app_name),
             appPrefix = BuildConfig.APP_PREFIX,
             languageCode = langCode,
             languageName = langName,
@@ -63,11 +63,11 @@ object EnoraKitInitializer {
     }
 
     fun setFragment(fragment: Fragment) {
-        sessionLibHomeFragment = fragment
+        libHomeFragment = fragment
     }
 
     fun getFragment(): Fragment? {
-        return sessionLibHomeFragment
+        return libHomeFragment
     }
 
     fun onConfigurationChange(newConfig: Language) {

@@ -19,23 +19,23 @@ internal object EnoraKitResultResolver {
         return EnoraKitEngine.getEnoraKitBaseInstance()?.foregroundActivity?.get()
             ?.let { context ->
                 when (error) {
-                    is SocketTimeoutException -> context.getString(R.string.session_lib_error_socket_timeout)
+                    is SocketTimeoutException -> context.getString(R.string.enora_kit_error_socket_timeout)
                     is HttpException -> {
                         when (error.code()) {
-                            HttpsURLConnection.HTTP_UNAUTHORIZED -> context.getString(R.string.session_lib_error_unauthorised_user)
-                            HttpsURLConnection.HTTP_FORBIDDEN -> context.getString(R.string.session_lib_error_forbidden)
-                            HttpsURLConnection.HTTP_INTERNAL_ERROR -> context.getString(R.string.session_lib_error_internal_error)
-                            HttpsURLConnection.HTTP_BAD_REQUEST -> context.getString(R.string.session_lib_error_bad_request)
-                            HttpsURLConnection.HTTP_UNAVAILABLE -> context.getString(R.string.session_lib_error_unavailable)
-                            ERROR_CODE_DEV_MODE -> context.getString(R.string.session_lib_error_debug_mode_enabled_message)
-                            ERROR_CODE_CRITICAL_SECURITY_VIOLATION -> context.getString(R.string.session_lib_error_app_rooted_message)
+                            HttpsURLConnection.HTTP_UNAUTHORIZED -> context.getString(R.string.enora_kit_error_unauthorised_user)
+                            HttpsURLConnection.HTTP_FORBIDDEN -> context.getString(R.string.enora_kit_error_forbidden)
+                            HttpsURLConnection.HTTP_INTERNAL_ERROR -> context.getString(R.string.enora_kit_error_internal_error)
+                            HttpsURLConnection.HTTP_BAD_REQUEST -> context.getString(R.string.enora_kit_error_bad_request)
+                            HttpsURLConnection.HTTP_UNAVAILABLE -> context.getString(R.string.enora_kit_error_unavailable)
+                            ERROR_CODE_DEV_MODE -> context.getString(R.string.enora_kit_error_debug_mode_enabled_message)
+                            ERROR_CODE_CRITICAL_SECURITY_VIOLATION -> context.getString(R.string.enora_kit_error_app_rooted_message)
                             else -> error.getLocalizedMessage()
                         }
                     }
 
-                    is JsonSyntaxException, is MalformedJsonException -> context.getString(R.string.session_lib_error_unavailable)
-                    is SSLHandshakeException -> context.getString(R.string.session_lib_error_ssl)
-                    is NetworkErrorException, is IOException -> context.getString(R.string.session_lib_error_network)
+                    is JsonSyntaxException, is MalformedJsonException -> context.getString(R.string.enora_kit_error_unavailable)
+                    is SSLHandshakeException -> context.getString(R.string.enora_kit_error_ssl)
+                    is NetworkErrorException, is IOException -> context.getString(R.string.enora_kit_error_network)
                     else -> error.message.toString()
                 }
             } ?: error.message.toString()
@@ -45,14 +45,14 @@ internal object EnoraKitResultResolver {
         return EnoraKitEngine.getEnoraKitBaseInstance()?.foregroundActivity?.get()
             ?.let { context ->
                 when (code) {
-                    HttpsURLConnection.HTTP_UNAUTHORIZED -> context.getString(R.string.session_lib_error_unauthorised_user)
-                    HttpsURLConnection.HTTP_FORBIDDEN -> context.getString(R.string.session_lib_error_forbidden)
-                    HttpsURLConnection.HTTP_INTERNAL_ERROR -> context.getString(R.string.session_lib_error_internal_error)
-                    HttpsURLConnection.HTTP_BAD_REQUEST -> context.getString(R.string.session_lib_error_bad_request)
-                    HttpsURLConnection.HTTP_UNAVAILABLE -> context.getString(R.string.session_lib_error_unavailable)
-                    ERROR_CODE_DEV_MODE -> context.getString(R.string.session_lib_error_debug_mode_enabled_message)
-                    ERROR_CODE_CRITICAL_SECURITY_VIOLATION -> context.getString(R.string.session_lib_error_app_rooted_message)
-                    else -> context.getString(R.string.session_lib_error_something_went_wrong)
+                    HttpsURLConnection.HTTP_UNAUTHORIZED -> context.getString(R.string.enora_kit_error_unauthorised_user)
+                    HttpsURLConnection.HTTP_FORBIDDEN -> context.getString(R.string.enora_kit_error_forbidden)
+                    HttpsURLConnection.HTTP_INTERNAL_ERROR -> context.getString(R.string.enora_kit_error_internal_error)
+                    HttpsURLConnection.HTTP_BAD_REQUEST -> context.getString(R.string.enora_kit_error_bad_request)
+                    HttpsURLConnection.HTTP_UNAVAILABLE -> context.getString(R.string.enora_kit_error_unavailable)
+                    ERROR_CODE_DEV_MODE -> context.getString(R.string.enora_kit_error_debug_mode_enabled_message)
+                    ERROR_CODE_CRITICAL_SECURITY_VIOLATION -> context.getString(R.string.enora_kit_error_app_rooted_message)
+                    else -> context.getString(R.string.enora_kit_error_something_went_wrong)
                 }
             } ?: "Something went wrong, please check after sometime."
     }

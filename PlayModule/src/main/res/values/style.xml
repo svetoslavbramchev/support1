@@ -2,8 +2,8 @@
 <resources>
 
     <style name="Enora.Kit.Dialog.Animation" parent="">
-        <item name="android:windowEnterAnimation">@anim/session_lib_dialog_enter</item>
-        <item name="android:windowExitAnimation">@anim/session_lib_dialog_exit</item>
+        <item name="android:windowEnterAnimation">@anim/enora_kit_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/enora_kit_dialog_exit</item>
     </style>
 
     <style name="Enora.Kit.Button.Primary" parent="Widget.MaterialComponents.Button">
@@ -17,9 +17,9 @@
         <item name="android:paddingStart">@dimen/_20sdp</item>
         <item name="android:paddingEnd">@dimen/_20sdp</item>
         <item name="android:textColor">@color/enoraKitColorWhite</item>
-        <item name="android:fontFamily">@font/session_lib_secondary_font</item>
+        <item name="android:fontFamily">@font/enora_kit_secondary_font</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:background">@drawable/session_lib_button_primary</item>
+        <item name="android:background">@drawable/enora_kit_button_primary</item>
         <item name="android:shadowColor">@color/enoraKitTextColorShadow</item>
         <item name="android:shadowRadius">4</item>
         <item name="android:shadowDx">2</item>
@@ -32,12 +32,12 @@
     <style name="Enora.Kit.Button.Primary.Small" parent="Enora.Kit.Button.Primary">
         <item name="android:minHeight">@dimen/_32sdp</item>
         <item name="android:textSize">@dimen/_14ssp</item>
-        <item name="android:background">@drawable/session_lib_button_primary_small</item>
+        <item name="android:background">@drawable/enora_kit_button_primary_small</item>
     </style>
 
     <style name="Enora.Kit.Button.Glass" parent="Enora.Kit.Button.Primary">
-        <item name="android:background">@drawable/session_lib_button_glass_effect</item>
-        <item name="android:fontFamily">@font/session_lib_bebas_neue_regular</item>
+        <item name="android:background">@drawable/enora_kit_button_glass_effect</item>
+        <item name="android:fontFamily">@font/enora_kit_bebas_neue_regular</item>
         <item name="android:shadowColor">@android:color/transparent</item>
         <item name="android:paddingTop">@dimen/_5sdp</item>
         <item name="android:paddingBottom">@dimen/_5sdp</item>
@@ -54,7 +54,7 @@
         <item name="indicatorDirectionLinear">startToEnd</item>
         <item name="android:indeterminate">true</item>
         <item name="android:backgroundTint">@color/enoraKitTextColorShadow</item>
-        <item name="android:background">@drawable/session_lib_rounded_corner_white</item>
+        <item name="android:background">@drawable/enora_kit_rounded_corner_white</item>
         <item name="android:padding">1dp</item>
     </style>
 
@@ -74,28 +74,28 @@
     </style>
 
     <style name="EnoraKitTheme" parent="Theme.Enora.Kit">
-        <item name="enoraKitBackground">@drawable/session_lib_window_background</item>
-        <item name="enoraKitSmallViewBackground">@drawable/session_lib_small_view_background</item>
-        <item name="enoraKitIconClose">@drawable/session_lib_close</item>
-        <item name="enoraKitIconLogo">@drawable/session_lib_app_logo</item>
-        <item name="enoraKitIconEndSession">@drawable/session_lib_icon_end_session</item>
-        <item name="enoraKitIconReward">@drawable/session_lib_icon_reward</item>
+        <item name="enoraKitBackground">@drawable/enora_kit_window_background</item>
+        <item name="enoraKitSmallViewBackground">@drawable/enora_kit_small_view_background</item>
+        <item name="enoraKitIconClose">@drawable/enora_kit_close</item>
+        <item name="enoraKitIconLogo">@drawable/enora_kit_app_logo</item>
+        <item name="enoraKitIconEndSession">@drawable/enora_kit_icon_end_session</item>
+        <item name="enoraKitIconReward">@drawable/enora_kit_icon_reward</item>
         <item name="enoraKitIconMilestoneReward">?attr/enoraKitIconReward</item>
-        <item name="enoraKitIconLevelUp">@drawable/session_lib_level_up</item>
+        <item name="enoraKitIconLevelUp">@drawable/enora_kit_level_up</item>
         <item name="enoraKitIconNightSessionLevelUp">?attr/enoraKitIconLevelUp</item>
-        <item name="enoraKitIconRevenueEarnMore">@drawable/session_lib_double_revenue_earn_more</item>
-        <item name="enoraKitIconRevenueDownloadFeature">@drawable/session_lib_double_revenue_download_feature</item>
-        <item name="enoraKitIconRevenueReferralProgram">@drawable/session_lib_double_revenue_referral_program</item>
+        <item name="enoraKitIconRevenueEarnMore">@drawable/enora_kit_double_revenue_earn_more</item>
+        <item name="enoraKitIconRevenueDownloadFeature">@drawable/enora_kit_double_revenue_download_feature</item>
+        <item name="enoraKitIconRevenueReferralProgram">@drawable/enora_kit_double_revenue_referral_program</item>
 
-        <item name="enoraKitSeparator">@drawable/session_lib_separator_dot</item>
+        <item name="enoraKitSeparator">@drawable/enora_kit_separator_dot</item>
         <item name="enoraKitHighlightPrimaryColor">@color/enoraKitTextColorPrimary</item>
         <item name="enoraKitHighlightSecondaryColor">@color/enoraKitTextColorPrimaryInverse</item>
-        <item name="enoraKitNightSessionBackground">@drawable/session_lib_night_session_background</item>
-        <item name="enoraKitNightSessionListBackground">@drawable/session_lib_night_session_list_background</item>
-        <item name="enoraKitNightSessionIconChargeUp">@drawable/session_lib_night_session_charge_up</item>
-        <item name="enoraKitNightSessionIconDoubleEarning">@drawable/session_lib_night_session_double_earning</item>
-        <item name="enoraKitHighlightBoldFontFamily">@font/session_lib_primary_font_bold</item>
-        <item name="enoraKitNewAppsListBackground">@drawable/session_lib_new_app_background</item>
+        <item name="enoraKitNightSessionBackground">@drawable/enora_kit_night_session_background</item>
+        <item name="enoraKitNightSessionListBackground">@drawable/enora_kit_night_session_list_background</item>
+        <item name="enoraKitNightSessionIconChargeUp">@drawable/enora_kit_night_session_charge_up</item>
+        <item name="enoraKitNightSessionIconDoubleEarning">@drawable/enora_kit_night_session_double_earning</item>
+        <item name="enoraKitHighlightBoldFontFamily">@font/enora_kit_primary_font_bold</item>
+        <item name="enoraKitNewAppsListBackground">@drawable/enora_kit_new_app_background</item>
 
         <item name="enoraKitColorGradientStart">#FEB91A</item>
         <item name="enoraKitColorGradientEnd">#FD2F0D</item>
@@ -104,7 +104,7 @@
 
         <item name="enoraKitColorShimmer">#000000</item>
         <item name="enoraKitColorShimmerBase">#26FFFFFF</item>
-        <item name="enoraKitChestUnavailable">@drawable/session_lib_chest_unavailable</item>
+        <item name="enoraKitChestUnavailable">@drawable/enora_kit_chest_unavailable</item>
     </style>
 
     <style name="Enora.Kit.Theme" parent="EnoraKitTheme"/>

@@ -9,7 +9,7 @@ import androidx.paging.PagingData
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import com.support.play.module.R
-import com.support.play.module.databinding.SessionLibBottomSheetGiveAwayBinding
+import com.support.play.module.databinding.EnoraKitBottomSheetGiveAwayBinding
 import com.support.play.module.foundation.core.EnoraKitProCoreViewModel
 import com.support.play.module.foundation.core.viewbase.EnoraKitProCoreBottomPanelFragment
 import com.support.play.module.foundation.plugins.invisible
@@ -35,8 +35,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 internal class EnoraKitBottomPanelRewardCenter :
-    EnoraKitProCoreBottomPanelFragment<SessionLibBottomSheetGiveAwayBinding>(
-        SessionLibBottomSheetGiveAwayBinding::inflate, true, true
+    EnoraKitProCoreBottomPanelFragment<EnoraKitBottomSheetGiveAwayBinding>(
+        EnoraKitBottomSheetGiveAwayBinding::inflate, true, true
     ), (View) -> Unit {
     private var defaultSnapPosition = 1
     private var winnerListSize = 0
@@ -134,7 +134,7 @@ internal class EnoraKitBottomPanelRewardCenter :
                     copyToClipboard(
                         requireContext(),
                         it,
-                        getString(R.string.session_lib_code_copied)
+                        getString(R.string.enora_kit_code_copied)
                     )
                 }
             }
@@ -145,7 +145,7 @@ internal class EnoraKitBottomPanelRewardCenter :
                         config.shareLinkMessage?.let { shareLinkMessage ->
                             shareLink(
                                 requireActivity(),
-                                getString(R.string.session_lib_referral_code).uppercase() + " : " + referralCode,
+                                getString(R.string.enora_kit_referral_code).uppercase() + " : " + referralCode,
                                 config.getFormattedAppName(),
                                 shareLinkMessage
                             )
@@ -231,7 +231,7 @@ internal class EnoraKitBottomPanelRewardCenter :
             mBinding.txtErrorMessage.show()
             mBinding.txtErrorMessage.text =
                 config?.giveAwayAdditionalData?.noFriendsAvailableMessage
-                    ?: getString(R.string.session_lib_not_friends_available_message)
+                    ?: getString(R.string.enora_kit_not_friends_available_message)
         } else {
             mBinding.txtErrorMessage.invisible()
         }

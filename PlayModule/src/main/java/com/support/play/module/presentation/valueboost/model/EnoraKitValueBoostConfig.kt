@@ -32,12 +32,12 @@ data class DoubleRewardTask(
 ) {
     fun getDoubleRevenueButtonText(context: Context): String {
         return if (isAppAlreadyInstalled(context)) {
-            context.getString(R.string.session_lib_unlock_extra_income)
+            context.getString(R.string.enora_kit_unlock_extra_income)
         } else if (doubleRevenueFeatureType == DoubleRewardTaskType.MULTI_APP_DOWNLOAD) {
             if (EnoraKitEngine.hasDownLoadFeatureEnabled) {
                 doubleRevenueButtonText ?: ""
             } else {
-                context.getString(R.string.session_lib_feature_unavailable)
+                context.getString(R.string.enora_kit_feature_unavailable)
             }
         } else {
             doubleRevenueButtonText ?: ""
@@ -46,7 +46,7 @@ data class DoubleRewardTask(
 
     fun getDoubleRevenueTitle(context: Context): String {
         return if (isAppAlreadyInstalled(context)) {
-            context.getString(R.string.session_lib_earning_boosted)
+            context.getString(R.string.enora_kit_earning_boosted)
         } else {
             doubleRevenueTitle ?: ""
         }

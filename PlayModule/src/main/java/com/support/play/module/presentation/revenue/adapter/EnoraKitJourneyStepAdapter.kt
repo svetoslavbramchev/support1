@@ -24,12 +24,12 @@ internal class EnoraKitJourneyStepAdapter(
         return if (milestoneViewType == JourneyViewType.NIGHT_SESSION) {
             ViewHolder(
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.session_lib_row_milestone_night_session, parent, false)
+                    .inflate(R.layout.enora_kit_row_milestone_night_session, parent, false)
             )
         } else {
             ViewHolder(
                 LayoutInflater.from(parent.context)
-                    .inflate(R.layout.session_lib_row_milestone, parent, false)
+                    .inflate(R.layout.enora_kit_row_milestone, parent, false)
             )
         }
     }
@@ -75,9 +75,9 @@ internal class EnoraKitJourneyStepAdapter(
             mTxtMilestoneStepName?.text = item.getStepName()
             if (position == mDataList.size.minus(1)) {
                 if (milestoneViewType == JourneyViewType.NIGHT_SESSION) {
-                    mMilestoneStepIndicatorBackground?.setImageResource(R.drawable.session_lib_milestone_night_session_step_unfilled)
+                    mMilestoneStepIndicatorBackground?.setImageResource(R.drawable.enora_kit_milestone_night_session_step_unfilled)
                 } else {
-                    mMilestoneStepIndicatorBackground?.setImageResource(R.drawable.session_lib_milestone_step_unfilled)
+                    mMilestoneStepIndicatorBackground?.setImageResource(R.drawable.enora_kit_milestone_step_unfilled)
                 }
             }
             val currency = if (EnoraKitEngine.isAppInXPMode()) EnoraKitEngine.getXpCurrencyValue() else "$"
@@ -108,15 +108,15 @@ internal class EnoraKitJourneyStepAdapter(
             if (value != null) {
                 if (value.isMilestoneCompleted || currentTimeSpent > value.durationToCompleteMilestone) {
                     if (milestoneViewType == JourneyViewType.NIGHT_SESSION) {
-                        image.setImageResource(R.drawable.session_lib_milestone_night_session_step_completed)
+                        image.setImageResource(R.drawable.enora_kit_milestone_night_session_step_completed)
                     } else {
-                        image.setImageResource(R.drawable.session_lib_milestone_step_completed)
+                        image.setImageResource(R.drawable.enora_kit_milestone_step_completed)
                     }
                 } else {
                     if (milestoneViewType == JourneyViewType.NIGHT_SESSION) {
-                        image.setImageResource(R.drawable.session_lib_milestone_night_session_step_default)
+                        image.setImageResource(R.drawable.enora_kit_milestone_night_session_step_default)
                     } else {
-                        image.setImageResource(R.drawable.session_lib_milestone_step_default)
+                        image.setImageResource(R.drawable.enora_kit_milestone_step_default)
                     }
                 }
             }

@@ -4,7 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isInvisible
 import androidx.recyclerview.widget.RecyclerView
-import com.support.play.module.databinding.SessionLibRowGiveAwayWinnerBinding
+import com.support.play.module.databinding.EnoraKitRowGiveAwayWinnerBinding
 import com.support.play.module.presentation.rewardcenter.model.EnoraKitRewardCenter
 
 internal class EnoraKitRewardCenterWinnerAdapter(
@@ -12,7 +12,7 @@ internal class EnoraKitRewardCenterWinnerAdapter(
 ) : RecyclerView.Adapter<EnoraKitRewardCenterWinnerAdapter.ViewHolder>() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
-            SessionLibRowGiveAwayWinnerBinding.inflate(
+            EnoraKitRowGiveAwayWinnerBinding.inflate(
                 LayoutInflater.from(parent.context), parent, false
             )
         )
@@ -26,7 +26,7 @@ internal class EnoraKitRewardCenterWinnerAdapter(
         return mDataList.size
     }
 
-    inner class ViewHolder(val mBinding: SessionLibRowGiveAwayWinnerBinding) :
+    inner class ViewHolder(val mBinding: EnoraKitRowGiveAwayWinnerBinding) :
         RecyclerView.ViewHolder(mBinding.root) {
 
         fun bind(data: EnoraKitRewardCenter, position: Int) {

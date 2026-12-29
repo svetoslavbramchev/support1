@@ -8,14 +8,14 @@ import com.support.play.module.buildora.EnoraKitEngine
 import com.support.play.module.presentation.revenue.builder.EnoraKitRealmViewFactory
 import com.support.play.module.presentation.revenue.state.EnoraKitUiState
 import com.support.playlib.foundation.CoreFragment
-import com.support.playlib.databinding.SessionLibOverlayViewBinding
+import com.support.playlib.databinding.EnoraKitOverlayViewBinding
 import com.support.playlib.toolkit.toast
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class RealmFragment :
-    CoreFragment<SessionLibOverlayViewBinding>(SessionLibOverlayViewBinding::inflate) {
+    CoreFragment<EnoraKitOverlayViewBinding>(EnoraKitOverlayViewBinding::inflate) {
     private val TAG = "EnoraKitGame"
     private var mSessionBuilder: EnoraKitRealmViewFactory? = null
 

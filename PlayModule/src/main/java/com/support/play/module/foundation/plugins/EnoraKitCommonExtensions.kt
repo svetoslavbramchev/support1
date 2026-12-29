@@ -369,7 +369,7 @@ inline fun TextView.makeLinks(color: Int, vararg links: Pair<String, View.OnClic
                 //textPaint.isUnderlineText = true
                 //textPaint.isUnderlineText = true
                 textPaint.typeface =
-                    ResourcesCompat.getFont(context, R.font.session_lib_primary_font_bold)
+                    ResourcesCompat.getFont(context, R.font.enora_kit_primary_font_bold)
             }
 
             override fun onClick(view: View) {
@@ -404,7 +404,7 @@ inline fun TextView.makePrimaryColorAndBold(vararg links: String, foregroundColo
             startIndexOfLink + link.length,
             Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-        val typeface = ResourcesCompat.getFont(context, R.font.session_lib_primary_font_bold)
+        val typeface = ResourcesCompat.getFont(context, R.font.enora_kit_primary_font_bold)
         spannableString.setSpan(
             typeface,
             startIndexOfLink,
@@ -435,7 +435,7 @@ inline fun TextView.makeColorAndBold(vararg links: String, color: Int) {
             startIndexOfLink + link.length,
             Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-        val typeface = ResourcesCompat.getFont(context, R.font.session_lib_primary_font_bold)
+        val typeface = ResourcesCompat.getFont(context, R.font.enora_kit_primary_font_bold)
         spannableString.setSpan(
             typeface,
             startIndexOfLink,
@@ -462,7 +462,7 @@ inline fun TextView.makeColorAndBold(links: ArrayList<String>, color: Int) {
             startIndexOfLink + it.length,
             Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-        val typeface = ResourcesCompat.getFont(context, R.font.session_lib_primary_font_bold)
+        val typeface = ResourcesCompat.getFont(context, R.font.enora_kit_primary_font_bold)
         spannableString.setSpan(
             typeface,
             startIndexOfLink,
@@ -765,14 +765,14 @@ fun Activity.hasOverlayPermission(
                 if (hasPermissionDialogShown) return
 
                 val message =
-                    if (EnoraKitEngine.baseAppShouldCheckOverlayPermissionNonEarningMode && EnoraKitEngine.baseAppUserInfo?.isOnProduction == false) R.string.session_lib_overlay_permission_message_non_earning_mode
-                    else R.string.session_lib_overlay_permission_message
+                    if (EnoraKitEngine.baseAppShouldCheckOverlayPermissionNonEarningMode && EnoraKitEngine.baseAppUserInfo?.isOnProduction == false) R.string.enora_kit_overlay_permission_message_non_earning_mode
+                    else R.string.enora_kit_overlay_permission_message
                 hasPermissionDialogShown = true
                 showAlertDialog(
-                    titleRes = R.string.session_lib_required_permission,
+                    titleRes = R.string.enora_kit_required_permission,
                     messageRes = message,
-                    positiveRes = R.string.session_lib_grant,
-                    negativeRes = R.string.session_lib_cancel,
+                    positiveRes = R.string.enora_kit_grant,
+                    negativeRes = R.string.enora_kit_cancel,
                     showClose = false,
                     cancelable = false,
                     positiveClick = {
@@ -847,7 +847,7 @@ fun Context.showAlertDialog(
     title: String? = null,
     subtitle: String? = null,
     message: String? = null,
-    @StringRes positiveRes: Int = R.string.session_lib_ok,
+    @StringRes positiveRes: Int = R.string.enora_kit_ok,
     positiveClick: ((itf: DialogInterface) -> Unit)? = null,
     @StringRes negativeRes: Int = UNDEFINED_RES,
     negativeClick: ((itf: DialogInterface) -> Unit)? = null,
@@ -891,7 +891,7 @@ fun Context.createAlertDialog(
     title: String? = null,
     subtitle: String? = null,
     message: String? = null,
-    @StringRes positiveRes: Int = R.string.session_lib_ok,
+    @StringRes positiveRes: Int = R.string.enora_kit_ok,
     positiveClick: ((itf: DialogInterface) -> Unit)? = null,
     @StringRes negativeRes: Int = UNDEFINED_RES,
     negativeClick: ((itf: DialogInterface) -> Unit)? = null,
@@ -902,7 +902,7 @@ fun Context.createAlertDialog(
     onDismiss: (() -> Unit)? = null,
 ): AlertDialog {
     val inflater = LayoutInflater.from(this)
-    val alertDialogView: View? = inflater.inflate(R.layout.session_lib_alert_dialog, null)
+    val alertDialogView: View? = inflater.inflate(R.layout.enora_kit_alert_dialog, null)
     val dialog = MaterialAlertDialogBuilder(this).setView(alertDialogView).setCancelable(cancelable)
         .setOnCancelListener {
             it.dismiss()
@@ -1257,9 +1257,9 @@ fun Context.checkNetworkConnectivity(onNetworkAvailable: (Boolean) -> Unit) {
         return onNetworkAvailable.invoke(true)
     } else {
         showAlertDialog(
-            titleRes = R.string.session_lib_error,
-            messageRes = R.string.session_lib_error_network,
-            positiveRes = R.string.session_lib_ok
+            titleRes = R.string.enora_kit_error,
+            messageRes = R.string.enora_kit_error_network,
+            positiveRes = R.string.enora_kit_ok
         )
         return onNetworkAvailable.invoke(false)
     }

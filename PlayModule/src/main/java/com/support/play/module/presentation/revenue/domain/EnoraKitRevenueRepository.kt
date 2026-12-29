@@ -86,8 +86,8 @@ internal object EnoraKitRevenueRepository : EnoraKitCoreWebResponse(), Coroutine
 
     /*suspend fun getUserStatistics(
         param: MutableMap<String, Any>,
-    ): Flow<SessionLibObjectBaseModel<UserStatistics>?> {
-        return flow<SessionLibObjectBaseModel<UserStatistics>?> {
+    ): Flow<EnoraKitObjectBaseModel<UserStatistics>?> {
+        return flow<EnoraKitObjectBaseModel<UserStatistics>?> {
             kotlin.runCatching {
                 emit(safeApiCall { sessionApiClient.getUserStatistics(param) })
             }

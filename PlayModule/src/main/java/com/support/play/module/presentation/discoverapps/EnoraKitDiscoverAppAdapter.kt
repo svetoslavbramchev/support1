@@ -3,7 +3,7 @@ package com.support.play.module.presentation.discoverapps
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.support.play.module.databinding.SessionLibRowNewAppBinding
+import com.support.play.module.databinding.EnoraKitRowNewAppBinding
 import com.support.play.module.foundation.plugins.setSafeOnClickListener
 import com.support.play.module.presentation.discoverapps.model.EnoraKitDiscoverApp
 
@@ -14,7 +14,7 @@ internal class EnoraKitDiscoverAppAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
 
         return ViewHolder(
-            SessionLibRowNewAppBinding.inflate(
+            EnoraKitRowNewAppBinding.inflate(
                 LayoutInflater.from(parent.context), parent, false
             )
         )
@@ -28,7 +28,7 @@ internal class EnoraKitDiscoverAppAdapter(
         return mDataList.size
     }
 
-    inner class ViewHolder(val mBinding: SessionLibRowNewAppBinding) :
+    inner class ViewHolder(val mBinding: EnoraKitRowNewAppBinding) :
         RecyclerView.ViewHolder(mBinding.root) {
 
         fun bind(data: EnoraKitDiscoverApp) {

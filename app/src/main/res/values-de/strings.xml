@@ -1,5 +1,5 @@
 <resources>
-    <string name="session_lib_app_name">Session Lib</string>
+    <string name="enora_kit_app_name">Enora Kit</string>
     <string name="level">Level</string>
     <string name="ok">Ok</string>
     <string name="ending_session">Sitzung beenden?</string>
@@ -8,13 +8,13 @@
     <string name="session_ended_title">Freigesetztes Wachstum, unaufhaltsame Stärke!</string>
     <string name="you_are_so_close">Du bist so nah!</string>
     <string name="continue_">Fortfahren</string>
-    <string name="session_lib_exit">Beenden</string>
+    <string name="enora_kit_exit">Beenden</string>
     <string name="reward">Belohnung</string>
     <string name="congrats">Glückwunsch!</string>
     <string name="close">Schließen</string>
     <string name="language">Sprache</string>
     <string name="choose_preferred_languages">Wählen Sie Ihre bevorzugte Sprache</string>
-    <string name="session_lib_base_app">Session Lib Basis App</string>
+    <string name="enora_kit_base_app">Enora Kit Basis App</string>
     <string name="lib_version">Bibliotheksversion:</string>
     <string name="currently_ads_are_not_available">Derzeit keine Anzeigen verfügbar</string>
     <string name="user_name">Benutzername</string>

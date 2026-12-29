@@ -4,7 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.support.play.module.databinding.SessionLibRowGiveAwayFriendBinding
+import com.support.play.module.databinding.EnoraKitRowGiveAwayFriendBinding
 import com.support.play.module.presentation.rewardcenter.model.EnoraKitInviteUser
 
 internal class EnoraKitRewardCenterFriendAdapter(
@@ -13,7 +13,7 @@ internal class EnoraKitRewardCenterFriendAdapter(
 ) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(
-            SessionLibRowGiveAwayFriendBinding.inflate(
+            EnoraKitRowGiveAwayFriendBinding.inflate(
                 LayoutInflater.from(parent.context), parent, false
             )
         )
@@ -24,6 +24,6 @@ internal class EnoraKitRewardCenterFriendAdapter(
         holder.mBinding.data = data
     }
 
-    inner class ViewHolder(val mBinding: SessionLibRowGiveAwayFriendBinding) :
+    inner class ViewHolder(val mBinding: EnoraKitRowGiveAwayFriendBinding) :
         RecyclerView.ViewHolder(mBinding.root)
 }

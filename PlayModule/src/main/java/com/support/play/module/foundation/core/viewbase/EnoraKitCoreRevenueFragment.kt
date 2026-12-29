@@ -221,9 +221,9 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                     baseAppNameSpace = activity.javaClass.`package`?.name ?: "",
                     enableProductionMode = true,
                     needPrefMigration = false,
-                    nativeXmlOne = R.layout.session_lib_ads_monetization_template,
-                    nativeXmlThree = if (EnoraKitEngine.shouldShowTestNativeAds) R.layout.session_lib_ads_monetization_template else null,
-                    nativeXmlFour = if (EnoraKitEngine.shouldShowTestNativeAds) R.layout.session_lib_ads_monetization_template else null,
+                    nativeXmlOne = R.layout.enora_kit_ads_monetization_template,
+                    nativeXmlThree = if (EnoraKitEngine.shouldShowTestNativeAds) R.layout.enora_kit_ads_monetization_template else null,
+                    nativeXmlFour = if (EnoraKitEngine.shouldShowTestNativeAds) R.layout.enora_kit_ads_monetization_template else null,
                     onProviderInitFlow = { providerInitState ->
                         if (providerInitState.hasAllProvidersInitialized()
                             || providerInitState.atLeastTwoProvidersAreReady()
@@ -299,10 +299,10 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                                 || securityThreadType == SecurityThreadType.SCRIPT_INJECTION_TOOL_DETECTION
                             ) {
                                 activity.showAlertDialog(
-                                    titleRes = R.string.session_lib_security_error,
-                                    messageRes = R.string.session_lib_error_app_rooted_message,
+                                    titleRes = R.string.enora_kit_security_error,
+                                    messageRes = R.string.enora_kit_error_app_rooted_message,
                                     cancelable = false,
-                                    positiveRes = R.string.session_lib_ok,
+                                    positiveRes = R.string.enora_kit_ok,
                                     positiveClick = {
                                         if (shouldForceRestart) {
                                             if (EnoraKitEngine.getLocalCacheHelper()?.hasActiveSession == true) {
@@ -317,10 +317,10 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                                     })
                             } else if (securityThreadType == SecurityThreadType.DEV_MODE_DETECTION) {
                                 activity.showAlertDialog(
-                                    titleRes = R.string.session_lib_security_error,
-                                    messageRes = R.string.session_lib_error_debug_mode_exception,
+                                    titleRes = R.string.enora_kit_security_error,
+                                    messageRes = R.string.enora_kit_error_debug_mode_exception,
                                     cancelable = false,
-                                    positiveRes = R.string.session_lib_ok,
+                                    positiveRes = R.string.enora_kit_ok,
                                     positiveClick = {
 
                                     })
@@ -382,7 +382,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                 }
             } else {
                 if (adRequestType != EnoraKitActionAdType.TRIGGER_START_SESSION) {
-                    toast(getString(R.string.session_lib_currently_ads_are_not_available))
+                    toast(getString(R.string.enora_kit_currently_ads_are_not_available))
                 }
                 onInterstitialAdsFail(adRequestType)
             }
@@ -400,12 +400,12 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                 if (canRetryForAds()) {
                     executeDelay(800) { showRewardAds() }
                 } else {
-                    toast(getString(R.string.session_lib_currently_ads_are_not_available))
+                    toast(getString(R.string.enora_kit_currently_ads_are_not_available))
                     adRequestType = EnoraKitActionAdType.TRIGGER_GENERAL
                     onRewardAdsFailed(adRequestType)
                 }
             } else {
-                toast(getString(R.string.session_lib_currently_ads_are_not_available))
+                toast(getString(R.string.enora_kit_currently_ads_are_not_available))
                 onRewardAdsFailed(adRequestType)
             }
         }
@@ -595,9 +595,9 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                     EnoraKitEngine.baseAppUserInfo?.dailyEarningLimitReached == true -> {
                         if (mDailyLimitDialog?.isShowing == true || isFloatingViewRunning) return@withContext
                         mDailyLimitDialog = activity?.showAlertDialog(
-                            titleRes = R.string.session_lib_daily_limit_reached,
-                            messageRes = R.string.session_lib_daily_limit_reached_message,
-                            positiveRes = R.string.session_lib_ok,
+                            titleRes = R.string.enora_kit_daily_limit_reached,
+                            messageRes = R.string.enora_kit_daily_limit_reached_message,
+                            positiveRes = R.string.enora_kit_ok,
                             cancelable = false,
                             showClose = true,
                             positiveClick = {
