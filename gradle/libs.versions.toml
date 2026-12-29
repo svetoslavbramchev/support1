@@ -32,7 +32,7 @@ facebookAudienceNetwork = "6.20.0" #[Loading Ads]
 facebookInferAnnotation = "0.18.0"
 
 #revenueVersion = "v1.1.6-old"
-supportVersion = "v0.0.1-alpha01"
+supportVersion = "v0.0.1-alpha03"
 anythinkVersion = "6.4.57"
 adPlayerLite = "2.8.0-beta01"
 

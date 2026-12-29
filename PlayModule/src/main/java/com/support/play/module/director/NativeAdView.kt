@@ -4,6 +4,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.widget.FrameLayout
 import com.revenuekit.coredata.sponsor.AdContent
+import com.revenuekit.coredata.sponsor.FacebookCPMMode
 import org.jetbrains.annotations.NotNull
 import com.revenuekit.coredata.sponsor.FacebookNativeLargeAdsProvider
 import com.revenuekit.coredata.sponsor.EventLogListener

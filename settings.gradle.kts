@@ -18,6 +18,11 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+//        // Local coreBridge AAR (testing only). Remove once it is released on JitPack.
+//        exclusiveContent {
+//            forRepository { maven { url = rootDir.resolve("local-maven").toURI() } }
+//            filter { includeModule("com.github.Givvy-new", "helper-lib") }
+//        }
         google()
         mavenCentral()
         maven(url = "https://jitpack.io") {
