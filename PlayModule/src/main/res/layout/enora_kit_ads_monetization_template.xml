@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <com.monetizationlib.data.ads.TemplateView
+    <com.anythink.expressad.out.TemplateBannerView
         android:id="@+id/templateView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

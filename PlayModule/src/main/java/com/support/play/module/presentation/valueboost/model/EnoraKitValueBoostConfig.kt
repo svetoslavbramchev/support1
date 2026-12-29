@@ -7,7 +7,7 @@ import com.support.play.module.buildora.EnoraKitEngine
 import com.support.play.module.foundation.plugins.getResourceFromAttribute
 import com.support.play.module.toolkit.EnoraKitPackageInspector
 import com.google.gson.annotations.SerializedName
-import com.monetizationlib.data.base.databinding.BindingAdapters.setImageUrl
+import com.revenuekit.coredata.foundation.uibinding.ViewBinders.setImageUrl
 
 internal data class EnoraKitValueBoostConfig(
     @SerializedName("doubleRewardTaskList") var taskList: ArrayList<DoubleRewardTask> = arrayListOf(),

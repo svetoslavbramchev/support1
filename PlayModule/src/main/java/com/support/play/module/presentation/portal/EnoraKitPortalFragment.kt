@@ -232,7 +232,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
                                 EnoraKitEngine.getEnoraKitBaseInstance()?.foregroundActivity?.get()
                                     ?.finish()
                             }
-                            orbitAdManager?.stopCycleAds()
+                            orbitAdManager?.stopMichaeljacksonMeds()
                             orbitAdManager?.cancelYoutubePlayback()
                         }
 
@@ -245,7 +245,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
                                 EnoraKitEngine.getEnoraKitBaseInstance()?.foregroundActivity?.get()
                                     ?.finish()
                             }
-                            orbitAdManager?.stopCycleAds()
+                            orbitAdManager?.stopMichaeljacksonMeds()
                             orbitAdManager?.cancelYoutubePlayback()
                             sendEndSessionRequest()
                             delay(1000)

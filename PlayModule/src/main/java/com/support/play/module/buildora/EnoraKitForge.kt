@@ -18,6 +18,9 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.work.PeriodicWorkRequest
 import com.airbnb.lottie.LottieAnimationView
+import com.revenuekit.coredata.TeoNedEngine
+import com.revenuekit.coredata.coordinator.AppMigrationManager
+import com.revenuekit.coredata.foundation.scrimsion.essentials.StepProcessException
 import com.support.play.module.R
 import com.support.play.module.buildora.EnoraKitEngine.clearLibUiStateState
 import com.support.play.module.buildora.EnoraKitEngine.floatingViewStateObserver
@@ -55,13 +58,6 @@ import com.support.play.module.toolkit.EnoraKitLifecycleCoordinator
 import com.support.play.module.toolkit.EnoraKitPackageInspector
 import com.support.play.module.toolkit.EnoraKitViewBridge
 import com.support.play.module.toolkit.EnoraKitViewBridge.printLog
-import com.monetizationlib.data.Monetization
-import com.monetizationlib.data.ads.LibFaceTecStates
-import com.monetizationlib.data.ads.TimeUtil
-import com.monetizationlib.data.base.model.networkLayer.networking.NetworkManager
-import com.monetizationlib.data.base.view.utility.StepProcessingError
-import com.monetizationlib.data.closeutils.ScreenDetectionManager
-import com.monetizationlib.data.manager.AppTransferFeatureManager
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.MainScope
@@ -252,11 +248,11 @@ internal class EnoraKitForge(
                 printLog("ActivityState", "Resume ${activity::class.java.name}")
                 foregroundActivity?.set(activity)
                 currentForegroundView = WeakReference(activity.window.decorView)
-                if (Monetization.checkIfCurrentForegroundActivityIsApp()) {
+                if (TeoNedEngine.checkIfCurrentForegroundActivityIsApp()) {
                     printLog("ScreenDetection", "onActivityResumed:1")
-                    if (TimeUtil.getTimeElapsed(Monetization.hasRecentlyActionedCornerTimeStamp) < 3000) {
+                    if (CountDownUtil.getTimeElapsed(TeoNedEngine.hasRecentlyActionedCornerTimeStamp) < 3000) {
                         printLog("ScreenDetection", "onActivityResumed:2")
-                        ScreenDetectionManager.callAPIForAdClose(activity)
+                        ScrimsionDetectionManager.callAPIForAdClose(activity)
                     }
                 }
             }
@@ -271,15 +267,15 @@ internal class EnoraKitForge(
                 // App entered background
                 printLog("ScreenDetection", "onStop - app entered background")
 
-//                if (Monetization.hasRecentlyActionedCorner) {
-//                    Monetization.setAdActioned(context = applicationContext,Monetization.lastAdShown)
-//                    Monetization.hasRecentlyActionedCorner = false
-//                    ScreenDetectionManager.stopDetection()
+//                if (TeoNedEngine.hasRecentlyActionedCorner) {
+//                    TeoNedEngine.setAdActioned(context = applicationContext,TeoNedEngine.lastAdShown)
+//                    TeoNedEngine.hasRecentlyActionedCorner = false
+//                    ScrimsionDetectionManager.stopDetection()
 //                    printLog("ScreenDetection", "onStop - false click by corner")
 //
 //                    foregroundActivity?.get()?.localClassName?.let {
 //                        AttributesNetworkFacade.onNonClose(
-//                            FailClose(Monetization.userId, it),
+//                            FailClose(TeoNedEngine.userId, it),
 //                            success = { },
 //                            failure = { }
 //                        )
@@ -321,15 +317,15 @@ internal class EnoraKitForge(
 
     internal var isLanguageChanged = false
     fun updateAppConfig(loadingView: ViewGroup?, hasForceResetLoadingView: Boolean) {
-        if ((Monetization.lang != EnoraKitEngine.baseAppLanguageCode)) {
-            Monetization.lang = EnoraKitEngine.baseAppLanguageCode
-            Monetization.activity?.let { activity ->
-                NetworkManager.initialize(
+        if ((TeoNedEngine.lang != EnoraKitEngine.baseAppLanguageCode)) {
+            TeoNedEngine.lang = EnoraKitEngine.baseAppLanguageCode
+            TeoNedEngine.activity?.let { activity ->
+                NetworkController.initialize(
                     context = activity,
-                    lang = Monetization.lang,
-                    versionName = Monetization.versionName,
-                    packageName = Monetization.packageName,
-                    isProductionEnabled = Monetization.isProductionModeEnabled
+                    lang = TeoNedEngine.lang,
+                    versionName = TeoNedEngine.versionName,
+                    packageName = TeoNedEngine.packageName,
+                    isProductionEnabled = TeoNedEngine.isProductionModeEnabled
                 )
             }
         }
@@ -361,7 +357,7 @@ internal class EnoraKitForge(
         }
     }
 
-    fun initMonetization() {
+    fun initBotinzePill() {
         lifecycleScope.launch {
             enoraKitUiStateObserver.emit(EnoraKitUiState.InitRevenueLib)
         }
@@ -386,9 +382,9 @@ internal class EnoraKitForge(
     fun updateFaceTecStatus(isSuccess: Boolean) {
         lifecycleScope.launch {
             if (isSuccess) {
-                Monetization.updateFaceTecStatus(LibFaceTecStates.SUCCESS)
+                TeoNedEngine.updateFaceTecStatus(FaceTecStatusType.SUCCESS)
             } else {
-                Monetization.updateFaceTecStatus(LibFaceTecStates.FAILED)
+                TeoNedEngine.updateFaceTecStatus(FaceTecStatusType.FAILED)
             }
         }
     }
@@ -401,7 +397,7 @@ internal class EnoraKitForge(
         foregroundActivity?.get()?.let { activity ->
             getEnoraKitBaseInstance()?.baseAppLoadingView?.let { loadingView ->
                 loadingView.show()
-                Monetization.openFacebookLoginRewardBottomSheet(
+                TeoNedEngine.openFacebookLoginRewardBottomSheet(
                     activity = activity as AppCompatActivity,
                     shouldShowSuccessDialog = true,
                     onFlowCompleted = {
@@ -420,7 +416,7 @@ internal class EnoraKitForge(
         foregroundActivity?.get()?.let { activity ->
             getEnoraKitBaseInstance()?.baseAppLoadingView?.let { loadingView ->
                 loadingView.show()
-                Monetization.openYoutubeRewardsFlow(
+                TeoNedEngine.openYoutubeRewardsFlow(
                     activity = activity as AppCompatActivity,
                     onFlowCompleted = {
                         loadingView.hide()
@@ -434,38 +430,38 @@ internal class EnoraKitForge(
     }
 
     fun openDebuggerOption() {
-        Monetization.openAdLoaderDebugger()
+        TeoNedEngine.openAdLoaderDebugger()
     }
 
     fun openDownloadFeatureFlow() {
-        if (Monetization.activity?.isValidActivityState() == false) return
+        if (TeoNedEngine.activity?.isValidActivityState() == false) return
 
         getEnoraKitBaseInstance()?.baseAppLoadingView?.let { loadingView ->
             loadingView.show()
-            Monetization.openDownloadFeature(
+            TeoNedEngine.openDownloadFeature(
                 loadingView = loadingView,
                 wasTriggeredBeforeSession = false,
-                onStepProcessingError = object : (StepProcessingError) -> Unit {
-                    override fun invoke(errorState: StepProcessingError) {
+                onStepProcessingError = object : (StepProcessException) -> Unit {
+                    override fun invoke(errorState: StepProcessException) {
                         when (errorState) {
-                            StepProcessingError.APP_NOT_INSTALLED -> {
-                                Monetization.showDownloadFeatureAppRemovedMessage()
+                            StepProcessException.APP_NOT_INSTALLED -> {
+                                TeoNedEngine.showDownloadFeatureAppRemovedMessage()
                                 MainScope().launch {
                                     delay(500)
                                     onUserInfoUpdate()
                                 }
                             }
 
-                            StepProcessingError.AD_NOT_AVAILABLE, StepProcessingError.AD_PRIORITY_NOT_MATCHED -> {
+                            StepProcessException.AD_NOT_AVAILABLE, StepProcessException.AD_PRIORITY_NOT_MATCHED -> {
                                 contextReference.get()
                                     ?.showToast(getString(R.string.enora_kit_currently_ads_are_not_available))
                             }
 
-                            StepProcessingError.API_ERROR -> {
+                            StepProcessException.API_ERROR -> {
                                 contextReference.get()?.showToast(errorState.message)
                             }
 
-                            StepProcessingError.AD_LIMIT_REACHED -> {
+                            StepProcessException.AD_LIMIT_REACHED -> {
                                 contextReference.get()
                                     ?.showToast(getString(R.string.enora_kit_daily_limit_reached_message))
                             }
@@ -480,7 +476,7 @@ internal class EnoraKitForge(
                     onUserInfoUpdate()
                 },
                 onRewardClaimed = {
-                    Monetization.activity?.let { context ->
+                    TeoNedEngine.activity?.let { context ->
                         MainScope().launch {
                             context.showAlertDialog(
                                 title = context.getString(R.string.enora_kit_congrats),
@@ -570,7 +566,7 @@ internal class EnoraKitForge(
         }
     }
 
-    private var appTransferFeatureManager: AppTransferFeatureManager? = null
+    private var appTransferFeatureManager: AppMigrationManager? = null
     fun showAppTransferFeatureDialog(
         activity: Activity?,
         onLoadingProgress: (Boolean) -> Unit,
@@ -582,8 +578,7 @@ internal class EnoraKitForge(
             activity?.let { act ->
                 if (appTransferFeatureManager == null) {
                     appTransferFeatureManager =
-                        AppTransferFeatureManager(act as AppCompatActivity, null)
-                            .build()
+                        AppMigrationManager(act as AppCompatActivity, null).build()
                 }
                 appTransferFeatureManager?.checkAndTriggerAppTransferFeature(
                     onSuccessCallback = { shouldStartSession ->
@@ -735,8 +730,8 @@ internal class EnoraKitForge(
     }
 
 
-    fun getMonetizationObject(): Monetization {
-        return Monetization
+    fun getMonetizationObject(): TeoNedEngine {
+        return TeoNedEngine
     }
 }
 

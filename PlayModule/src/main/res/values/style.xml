@@ -109,8 +109,7 @@
 
     <style name="Enora.Kit.Theme" parent="EnoraKitTheme"/>
 
-    <style name="Monetization.Lib.Theme" parent="MonetizationConfigTheme"/>
-
+    <style name="Helper.Lib.Theme" parent="HelperLibConfigTheme" />
 
     <style name="ShapeAppearance.Shape.Corner.Apps" parent="">
         <item name="cornerFamily">?attr/shapeCornerFamily</item>

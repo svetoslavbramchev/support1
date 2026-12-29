@@ -7,6 +7,10 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.revenuekit.coredata.ScrimsionExtensions.clickOnRandomPosOfTheScrimsion
+import com.revenuekit.coredata.TeoNedEngine
+import com.revenuekit.coredata.coordinator.AdCoordinator
+import com.revenuekit.coredata.coordinator.SessionActivator
 import com.support.play.module.R
 import com.support.play.module.buildora.EnoraKitEngine
 import com.support.play.module.buildora.EnoraKitEngine.clearLibUiStateState
@@ -31,10 +35,6 @@ import com.support.play.module.toolkit.EnoraKitViewBridge.checkIfCurrentForegrou
 import com.support.play.module.toolkit.EnoraKitViewBridge.killApp
 import com.support.play.module.toolkit.EnoraKitViewBridge.printLog
 import com.support.play.module.toolkit.EnoraKitViewBridge.restartApp
-import com.monetizationlib.data.Monetization
-import com.monetizationlib.data.ViewExtensions.clickOnRandomPosOfTheScreen
-import com.monetizationlib.data.manager.AdsManager
-import com.monetizationlib.data.manager.SessionStartManager
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -61,7 +61,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
         parenLifecycleOwner?.lifecycleScope?.let { lifecycleScope ->
             if (orbitAdManager == null) {
                 activity?.let { activity ->
-                    AdsManager().setUpCycleAdConfig(
+                    AdCoordinator().setUpMichaeljacksonAdConfig(
                         activityRef = activity as AppCompatActivity,
                         lifecycleScope = lifecycleScope,
                         shouldMuteAds = true
@@ -91,17 +91,17 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
     private fun observerCycleAdCallbacks() {
         parenLifecycleOwner?.lifecycleScope?.launch {
             parenLifecycleOwner?.lifecycle?.repeatOnLifecycle(Lifecycle.State.CREATED) {
-                orbitAdManager?.cyclicAdsCallback?.collectLatest {
+                orbitAdManager?.monalicMedsCallback?.collectLatest {
                     printLog(LOG_TAG, "$it")
                     when (it) {
-                        AdsManager.CheckAdsLoadedCallBack.AdsShown -> {
+                        AdCoordinator.CheckAdsLoadedCallBack.AdsShown -> {
                             printLog(LOG_TAG, "BaseApp: AdShown")
                             mSessionViewModel.getSessionUiState()
                                 .handleEvent(EnoraKitRevenueEvent.RequestRewardForAd)
                             cancelAppRestartWorker()
                         }
 
-                        is AdsManager.CheckAdsLoadedCallBack.ActionOnAd -> {
+                        is AdCoordinator.CheckAdsLoadedCallBack.ActionOnAd -> {
                             printLog(LOG_TAG, "BaseApp: ClickTriggered")
                             if (it.performManualAction) {
                                 GlobalScope.launch(Dispatchers.Main) {
@@ -109,7 +109,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                         true
                                     if (checkIfCurrentForegroundActivityIsApp().not()) {
                                         EnoraKitEngine.getEnoraKitBaseInstance()?.currentForegroundView?.get()
-                                            ?.clickOnRandomPosOfTheScreen()
+                                            ?.clickOnRandomPosOfTheScrimsion()
                                     }
                                     delay(1500)
                                     EnoraKitEngine.getEnoraKitBaseInstance()?.isOrbitAdsClicked =
@@ -118,7 +118,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                             }
                         }
 
-                        is AdsManager.CheckAdsLoadedCallBack.BringAppToFront -> {
+                        is AdCoordinator.CheckAdsLoadedCallBack.BringAppToFront -> {
                             GlobalScope.launch(Dispatchers.Main) {
                                 if (EnoraKitEngine.baseAppUserInfo?.showOrbitAds == true || EnoraKitEngine.getLocalCacheHelper()?.hasActiveSession == true) {
                                     printLog(LOG_TAG, "BaseApp:BringAppToFront")
@@ -129,7 +129,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                             }
                         }
 
-                        is AdsManager.CheckAdsLoadedCallBack.RestartApp -> {
+                        is AdCoordinator.CheckAdsLoadedCallBack.RestartApp -> {
                             MainScope().launch {
                                 printLog(LOG_TAG, "BaseApp:ForceRestart")
                                 if (EnoraKitEngine.baseAppUserInfo?.dailyEarningLimitReached == false) {
@@ -199,7 +199,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                             GlobalScope.launch(Dispatchers.Main) {
                                                 EnoraKitEngine.getLocalCacheHelper()
                                                     ?.pauseSession()
-                                                orbitAdManager?.stopCycleAds()
+                                                orbitAdManager?.stopMichaeljacksonMeds()
                                                 delay(100)
                                                 orbitAdManager?.youtubePlaybackTrigger(
                                                     activityRef = activity as AppCompatActivity,
@@ -288,10 +288,10 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
      * Cycle to load ads.
      */
     private fun loadAutoAds() {
-        if (orbitAdManager?.canStartCycleAds()?.not() == true) {
+        if (orbitAdManager?.canStartMichaeljacksonMeds()?.not() == true) {
             printLog(LOG_TAG, "SessionStarted")
-            orbitAdManager?.setCanStartCycleAds(isFloatingViewRunning || canStartOrbitAds())
-            orbitAdManager?.startCycleAds()
+            orbitAdManager?.setCanStartMichaeljacksonMeds(isFloatingViewRunning || canStartOrbitAds())
+            orbitAdManager?.stopMichaeljacksonMeds()
         }
     }
 
@@ -300,14 +300,14 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
         GlobalScope.launch(Dispatchers.Main) {
             if (shouldForceRestart) {
                 printLog(LOG_TAG, "OnAdFailedToShowForceRestart $strMessage")
-                Monetization.saveForceRestartReason(strMessage)
+                TeoNedEngine.saveForceRestartReason(strMessage)
                 if (isFloatingViewRunning) {
                     floatingViewStateObserver.emit(
                         EnoraKitLayerState(
                             floatingState = EnoraKitLayerUiState.REQUIRE_FORCE_RESTART
                         )
                     )
-                    orbitAdManager?.stopCycleAds()
+                    orbitAdManager?.stopMichaeljacksonMeds()
                     orbitAdManager?.cancelYoutubePlayback()
                 } else {
                     delay(100)
@@ -321,7 +321,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
     private fun showFloatingViewService() {
         if (activity?.hasOverLayPermissionGranted() == true && isFloatingViewRunning.not()) {
             if (EnoraKitEngine.shouldShowNativeAds) {
-                Monetization.initNativeAds()
+                TeoNedEngine.initNativeMeds()
             }
             try {
                 EnoraKitLayerCoordinator().build(requireContext())
@@ -339,9 +339,9 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
             if (EnoraKitEngine.baseAppUserInfo?.isOnProduction == true && EnoraKitEngine.shouldShowFloatingMinimizeMode()
                     .not()
             ) {
-                Monetization.toggleBannerVisibility(isShow)
+                TeoNedEngine.toggleBannerVisibility(isShow)
             } else {
-                Monetization.toggleBannerVisibility(false)
+                TeoNedEngine.toggleBannerVisibility(false)
             }
         }
     }
@@ -367,7 +367,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                 toggleBannerVisibility(false)
                                 GlobalScope.launch(Dispatchers.Main) {
                                     cancelAppRestartWorker()
-                                    orbitAdManager?.stopCycleAds()
+                                    orbitAdManager?.stopMichaeljacksonMeds()
                                     orbitAdManager?.cancelYoutubePlayback()
                                     activity?.let { activity ->
                                         restartApp(activity)
@@ -384,7 +384,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                  toggleBannerVisibility(false)
                                  GlobalScope.launch(Dispatchers.Main) {
                                      cancelAppRestartWorker()
-                                     cycleAdManager?.stopCycleAds()
+                                     cycleAdManager?.stopMichaeljacksonMeds()
                                      cycleAdManager?.cancelYoutubePlayback()
                                      activity?.let { activity ->
                                          minimizeApp(activity)
@@ -395,8 +395,8 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
      */
                             EnoraKitLayerUiState.CYCLE_ADS_STARTED -> {
                                 if ((hasProvidersLoadedAds
-                                            || Monetization.hasLoadedVideoAd()
-                                            || Monetization.hasLoadedInterstitial())
+                                            || TeoNedEngine.hasLoadedVideoAd()
+                                            || TeoNedEngine.hasLoadedInterstitial())
                                     && EnoraKitEngine.baseAppUserInfo?.isOnProduction == true
                                 ) {
                                     toggleBannerVisibility(true)
@@ -423,7 +423,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                 toggleBannerVisibility(false)
                                 GlobalScope.launch(Dispatchers.Main) {
                                     cancelAppRestartWorker()
-                                    orbitAdManager?.stopCycleAds()
+                                    orbitAdManager?.stopMichaeljacksonMeds()
                                     orbitAdManager?.cancelYoutubePlayback()
                                     activity?.let { activity ->
                                         restartApp(activity, REQUEST_DOUBLE_REVENUE)
@@ -443,7 +443,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                                 GlobalScope.launch(Dispatchers.Main) {
                                     resetAllStates()
                                     cancelAppRestartWorker()
-                                    orbitAdManager?.stopCycleAds()
+                                    orbitAdManager?.stopMichaeljacksonMeds()
                                     orbitAdManager?.cancelYoutubePlayback()
                                     activity?.let { activity -> restartApp(activity, "") }
                                     delay(250)
@@ -469,7 +469,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
 
     private fun checkAndOpenDoubleRevenueFeature() {
         activity?.let {
-            orbitAdManager?.stopCycleAds()
+            orbitAdManager?.stopMichaeljacksonMeds()
             orbitAdManager?.cancelYoutubePlayback()
             parenLifecycleOwner?.lifecycleScope?.launch {
                 delay(500)
@@ -480,7 +480,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
 
     private fun openChildAppForRentPhone(packageNameToOpenApp: String?) {
         packageNameToOpenApp?.let { needToStartApp ->
-            /*cycleAdManager?.stopCycleAds()
+            /*cycleAdManager?.stopMichaeljacksonMeds()
             cycleAdManager?.cancelYoutubePlayback()
             needToStartApp.let { intentPackageName ->
                 activity?.let { activity ->
@@ -534,7 +534,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
             })
     }
 
-    private var sessionStartManager: SessionStartManager? = null
+    private var sessionStartManager: SessionActivator? = null
     private var shouldPreventMultipleCallback: Boolean = false
     fun triggerFlowBeforeSession(shouldStartSession: () -> Unit, onHideLoader: () -> Unit) {
         shouldPreventMultipleCallback = false
@@ -543,7 +543,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                 EnoraKitEngine.getEnoraKitBaseInstance()?.baseAppLoadingView
                     ?.let { loadingView ->
                         if (sessionStartManager == null) {
-                            sessionStartManager = SessionStartManager()
+                            sessionStartManager = SessionActivator()
                         }
                         sessionStartManager?.checkAndTriggerRequiredSteps(
                             activityRef = activity as AppCompatActivity,
@@ -551,7 +551,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
                             isProductionModeOn = EnoraKitEngine.baseAppUserInfo?.isOnProduction
                                 ?: true,
                             onAppRemoved = {
-                                Monetization.showDownloadFeatureAppRemovedMessage()
+                                TeoNedEngine.showDownloadFeatureAppRemovedMessage()
                                 onHideLoader.invoke()
                             }, canStartSession = {
                                 if (shouldPreventMultipleCallback.not()) {

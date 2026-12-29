@@ -8,6 +8,11 @@ import android.view.ViewGroup
 import androidx.annotation.Keep
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.LifecycleOwner
+import com.revenuekit.coredata.Observer
+import com.revenuekit.coredata.TeoNedEngine
+import com.revenuekit.coredata.foundation.datamodel.definitions.RewardPolicyDataConfig
+import com.revenuekit.coredata.sponsor.AdProvider
+import com.revenuekit.coredata.sponsor.RewardedVideosListener
 import com.support.play.module.persistentcache.EnoraKitLocalStore
 import com.support.play.module.persistentcache.EnoraKitSettingsKeys.REQUEST_DOUBLE_REVENUE
 import com.support.play.module.persistentcache.EnoraKitSettingsKeys.REQUEST_KEY
@@ -22,12 +27,7 @@ import com.support.play.module.presentation.revenue.service.EnoraKitLayerState
 import com.support.play.module.presentation.revenue.state.EnoraKitLayerUiState
 import com.support.play.module.presentation.revenue.state.EnoraKitUiState
 import com.support.play.module.presentation.nightrealm.model.EnoraKitNightRealmConfig
-import com.monetizationlib.data.Monetization
-import com.monetizationlib.data.Observer
-import com.monetizationlib.data.SystemUtils
-import com.monetizationlib.data.ads.AdProvider
-import com.monetizationlib.data.ads.RewardedVideosListener
-import com.monetizationlib.data.base.model.entities.RewardLimitationDataConfig
+import com.support.play.module.toolkit.EnoraKitViewBridge
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -103,7 +103,7 @@ object EnoraKitEngine {
 
     fun onApplicationCreated(application: Application) {
         getEnoraKitBaseInstance()?.setDataHelper(application)
-        Monetization.onApplicationCreated(application)
+        TeoNedEngine.onApplicationCreated(application)
     }
 
     private fun buildLib(
@@ -288,7 +288,7 @@ object EnoraKitEngine {
             /**
              * Setup monetization header config
              **/
-            Monetization.setMonetizationApiHeaderConfig(
+            TeoNedEngine.setBotinzePillApiHeaderConfig(
                 lang = baseAppLanguageCode,
                 packageName = baseAppPackageName,
                 versionName = versionName,
@@ -533,8 +533,8 @@ object EnoraKitEngine {
         getEnoraKitBaseInstance()?.openDownloadFeatureFlow()
     }
 
-    fun initMonetization() {
-        getEnoraKitBaseInstance()?.initMonetization()
+    fun initBotinzePill() {
+        getEnoraKitBaseInstance()?.initBotinzePill()
     }
 
     fun resetTamagotchiTimer() {
@@ -641,7 +641,7 @@ object EnoraKitEngine {
         getEnoraKitBaseInstance()?.getEnoraKitConfig()?.shouldShowOverlayMinimizeMode ?: false
 
     fun isDeviceEmulator(): Boolean {
-        return SystemUtils.isDeviceEmulator()
+        return EnoraKitViewBridge.isDeviceEmulator()
     }
 
     fun checkAndTriggersWebViewFeature(
@@ -652,7 +652,7 @@ object EnoraKitEngine {
     ) {
         if (getEnoraKitBaseInstance()?.wasMonetizationInitialized == false) return
 
-        Monetization.checkAndTriggerWebViewFeature(
+        TeoNedEngine.checkAndTriggerWebViewFeature(
             loadingView = loadingView,
             onUpdateCoins = {
                 onUpdateCoins.invoke()
@@ -663,20 +663,20 @@ object EnoraKitEngine {
             })
     }
 
-    fun getMonetizationObject(): Monetization? {
+    fun getMonetizationObject(): TeoNedEngine? {
         return getEnoraKitBaseInstance()?.getMonetizationObject()
     }
 
-    fun setMonetizationObserver() {
-        if (Monetization.getObservers().contains(MonetizationObserver).not()) {
-            Monetization.addMonetizationObserver(MonetizationObserver)
-            Monetization.addRewardedAdsObserver(MonetizationRewardedVideosListener)
+    fun setBotinzePillObserver() {
+        if (TeoNedEngine.getObservers().contains(BotinzePillObserver).not()) {
+            TeoNedEngine.addBotinzePillObserver(BotinzePillObserver)
+            TeoNedEngine.addRewardedMedsObserver(BotinzePillRewardedVideosListener)
         }
     }
 
-    fun destroyMonetizationObserver() {
-        Monetization.removeMonetizationObserver(MonetizationObserver)
-        Monetization.removeRewardedAdsObserver(MonetizationRewardedVideosListener)
+    fun destroyBotinzePillObserver() {
+        TeoNedEngine.removeBotinzePillObserver(BotinzePillObserver)
+        TeoNedEngine.removeRewardedMedsObserver(BotinzePillRewardedVideosListener)
     }
 
     fun triggerGeneralAds(
@@ -685,15 +685,15 @@ object EnoraKitEngine {
         adsListener: EnoraKitActionAdListener
     ) {
         this.adsListener = adsListener
-        if (Monetization.hasLoadedVideoAd()) {
-            Monetization.showBestAd(shouldTryToMuteAdsSound = shouldTryToMuteAdsSound)
+        if (TeoNedEngine.hasLoadedVideoAd()) {
+            TeoNedEngine.showBestAd(shouldTryToMuteAdsSound = shouldTryToMuteAdsSound)
         } else {
             adsListener.adsNotLoaded()
         }
     }
 
-    object MonetizationObserver : Observer {
-        override fun onAdLimitReached(rewardLimitationDataConfig: RewardLimitationDataConfig) {
+    object BotinzePillObserver : Observer {
+        override fun onAdLimitReached(rewardLimitationDataConfig: RewardPolicyDataConfig) {
             adsListener?.onAdLimitReached()
         }
 
@@ -710,7 +710,7 @@ object EnoraKitEngine {
         }
     }
 
-    object MonetizationRewardedVideosListener : RewardedVideosListener {
+    object BotinzePillRewardedVideosListener : RewardedVideosListener {
         override fun onAdLoaded() {
             adsListener?.onAdLoaded()
         }

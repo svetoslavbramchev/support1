@@ -9,6 +9,7 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
@@ -24,13 +25,14 @@ import android.view.WindowMetrics
 import android.widget.Toast
 import androidx.core.app.ShareCompat
 import androidx.core.net.toUri
+import androidx.core.view.WindowCompat
 import androidx.core.view.children
 import androidx.fragment.app.FragmentActivity
 import com.support.play.module.buildora.EnoraKitEngine
 import com.support.play.module.buildora.EnoraKitEngine.baseAppIsSingleActivityArchitecture
 import com.support.play.module.persistentcache.EnoraKitSettingsKeys.REQUEST_KEY
 import com.support.play.module.foundation.plugins.justTry
-import com.monetizationlib.data.isBaseApp
+import com.revenuekit.coredata.isBaseApp
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -372,5 +374,37 @@ internal object EnoraKitViewBridge {
         val calendar = Calendar.getInstance()
         calendar.timeInMillis = time
         return SimpleDateFormat(format, Locale.ENGLISH).format(calendar.time)
+    }
+
+    fun Context.changeNavigationBarColorAndroid15(window: Window?) {
+        window?.let {
+            // Set the navigation bar color programmatically
+            it.navigationBarColor = Color.parseColor("#01000000")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                WindowCompat.setDecorFitsSystemWindows(it, false)
+                it.isNavigationBarContrastEnforced = false
+            }
+        }
+    }
+
+    fun isDeviceEmulator(): Boolean {
+
+        return (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic")
+                || Build.FINGERPRINT.startsWith("generic")
+                || Build.FINGERPRINT.startsWith("unknown")
+                || Build.HARDWARE.contains("goldfish")
+                || Build.HARDWARE.contains("ranchu")
+                || Build.MODEL.contains("google_sdk")
+                || Build.MODEL.contains("Emulator")
+                || Build.MODEL.contains("Android SDK built for x86")
+                || Build.MANUFACTURER.contains("Genymotion")
+                || Build.PRODUCT.contains("sdk_google")
+                || Build.PRODUCT.contains("google_sdk")
+                || Build.PRODUCT.contains("sdk")
+                || Build.PRODUCT.contains("sdk_x86")
+                || Build.PRODUCT.contains("sdk_gphone64_arm64")
+                || Build.PRODUCT.contains("vbox86p")
+                || Build.PRODUCT.contains("emulator")
+                || Build.PRODUCT.contains("simulator"))
     }
 }

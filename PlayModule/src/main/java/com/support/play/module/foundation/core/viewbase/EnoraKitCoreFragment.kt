@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
+import com.revenuekit.coredata.coordinator.AdCoordinator
 import com.support.play.module.R
 import com.support.play.module.buildora.EnoraKitEngine
 import com.support.play.module.buildora.EnoraKitEngine.enoraKitUiStateObserver
@@ -32,7 +33,6 @@ import com.support.play.module.presentation.revenue.state.EnoraKitUiState
 import com.support.play.module.presentation.portal.EnoraKitPortalFragment.Companion.parenLifecycleOwner
 import com.support.play.module.toolkit.EnoraKitViewBridge.isHuaweiDevice
 import com.support.play.module.toolkit.EnoraKitViewBridge.printLog
-import com.monetizationlib.data.manager.AdsManager
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
@@ -40,7 +40,7 @@ internal abstract class EnoraKitCoreFragment : Fragment() {
 
     private var mActivityLauncher: EnoraKitActivityOutcome<Intent, ActivityResult>? = null
     private var mWorkManager: WorkManager? = null
-    var orbitAdManager: AdsManager? = null
+    var orbitAdManager: AdCoordinator? = null
     private var isViewCreated = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

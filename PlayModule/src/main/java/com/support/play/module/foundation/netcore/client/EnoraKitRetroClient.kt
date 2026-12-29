@@ -3,12 +3,12 @@ package com.support.play.module.foundation.netcore.client
 import com.support.play.module.BuildConfig
 import com.support.play.module.EnoraKitNativeGuard
 import com.support.play.module.buildora.EnoraKitEngine
+import com.support.play.module.buildora.EnoraKitEngine.isDeviceEmulator
 import com.support.play.module.foundation.netcore.EnoraKitWebEndpoints
 import com.support.play.module.foundation.netcore.foundation.EnoraKitCommonWebService
 import com.support.play.module.foundation.netcore.datashield.EnoraKitDataShieldInterceptor
 import com.support.play.module.presentation.rewardcenter.repository.EnoraKitRewardCenterWebService
 import com.support.play.module.toolkit.EnoraKitViewBridge.printLog
-import com.monetizationlib.data.SystemUtils
 import okhttp3.ConnectionSpec
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -57,7 +57,7 @@ internal object EnoraKitRetroClient {
         request.addHeader(EnoraKitWebEndpoints.HEADER_VERSION,EnoraKitEngine.baseAppVersionName)
         request.addHeader(EnoraKitWebEndpoints.HEADER_VERSION_CODE,EnoraKitEngine.baseAppVersionCode)
         request.addHeader(EnoraKitWebEndpoints.HEADER_PACKAGE_NAME,EnoraKitEngine.baseAppPackageName)
-        request.addHeader(EnoraKitWebEndpoints.HEADER_EMULATOR, SystemUtils.isDeviceEmulator().toString() )
+        request.addHeader(EnoraKitWebEndpoints.HEADER_EMULATOR, isDeviceEmulator().toString() )
         chain.proceed(request.build())
     }
 

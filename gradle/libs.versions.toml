@@ -32,7 +32,7 @@ facebookAudienceNetwork = "6.20.0" #[Loading Ads]
 facebookInferAnnotation = "0.18.0"
 
 #revenueVersion = "v1.1.6-old"
-revenueVersion = "v7.0.1-close-01"
+supportVersion = "v0.0.1-alpha01"
 anythinkVersion = "6.4.57"
 adPlayerLite = "2.8.0-beta01"
 
@@ -72,7 +72,7 @@ glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "gl
 
 applovin-sdk = { group = "com.applovin", name = "applovin-sdk", version = "13.0.1" }
 
-revenue-lib = { group = "com.github.NedkoBrymchev", name = "Revenue", version.ref = "revenueVersion" }
+support-lib = { group = "com.github.svetoslavbramchev", name = "support", version.ref = "supportVersion" }
 anythink-core = { module = "com.anythink.sdk:core-tpn", version.ref = "anythinkVersion" }
 ad-player-lite = { module = "com.adservrs:ad-player-lite", version.ref = "adPlayerLite" }
 

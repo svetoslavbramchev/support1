@@ -18,7 +18,7 @@ import com.support.play.module.foundation.plugins.setColoredTextFromHtml
 import com.support.play.module.foundation.plugins.toPx
 import com.support.play.module.foundation.widgets.EnoraKitCaptionButton
 import com.support.play.module.presentation.rewardcenter.model.EnoraKitInviteUser
-import com.monetizationlib.data.base.extensions.fromHtml
+import com.revenuekit.coredata.foundation.bridges.fromHtml
 import java.io.File
 
 object EnoraKitBindingAdapterBridge {

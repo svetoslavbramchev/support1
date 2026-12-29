@@ -71,7 +71,7 @@ import com.support.play.module.toolkit.EnoraKitViewBridge
 import com.support.play.module.toolkit.EnoraKitViewBridge.animateRotation
 import com.support.play.module.toolkit.EnoraKitViewBridge.setNumericAdverb
 import com.google.gson.JsonObject
-import com.monetizationlib.data.base.extensions.ViewUtil
+import com.revenuekit.coredata.foundation.bridges.WidgetUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -720,7 +720,7 @@ internal class EnoraKitRevenueViewFactory(
         }
 
         mTxtNightSessionCurrentTime?.let { currentTime ->
-            currentTime.text = ViewUtil.getFormattedDate(System.currentTimeMillis(), "HH:mm")
+            currentTime.text = WidgetUtils.getFormattedDate(System.currentTimeMillis(), "HH:mm")
         }
     }
 

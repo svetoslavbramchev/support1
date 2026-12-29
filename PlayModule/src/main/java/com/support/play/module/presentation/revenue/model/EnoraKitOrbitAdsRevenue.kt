@@ -1,7 +1,7 @@
 package com.support.play.module.presentation.revenue.model
 
 import com.google.gson.annotations.SerializedName
-import com.monetizationlib.data.manager.youtubeplayback.YoutubePlayback
+import com.revenuekit.coredata.coordinator.streamplayer.YoutubePlayback
 
 data class EnoraKitOrbitAdsRevenue internal constructor(
     val expectedWinsUSD: Double = 0.0,

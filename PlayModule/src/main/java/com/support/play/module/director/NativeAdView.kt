@@ -3,12 +3,11 @@ package com.support.play.module.director
 import android.util.Log
 import android.view.LayoutInflater
 import android.widget.FrameLayout
-import com.monetizationlib.data.ads.Ads
-import com.monetizationlib.data.ads.FacebookCPMType
-import com.monetizationlib.data.ads.LayoutType
-import com.monetizationlib.data.ads.LogEventsListener
-import com.monetizationlib.data.ads.NativeFacebookLargeAdsLoader
+import com.revenuekit.coredata.sponsor.AdContent
 import org.jetbrains.annotations.NotNull
+import com.revenuekit.coredata.sponsor.FacebookNativeLargeAdsProvider
+import com.revenuekit.coredata.sponsor.EventLogListener
+import com.revenuekit.coredata.sponsor.MonotoreType
 
 /**
  * If You are using AdsRowNativeAdBinding then it will be default layout of loading givveWay Layout
@@ -21,8 +20,8 @@ internal class NativeAdView(
 ) {
     fun bind(position: Int) {
 
-        NativeFacebookLargeAdsLoader.getLargeAdsLoader()?.setLogEventsListener(object :
-            LogEventsListener {
+        FacebookNativeLargeAdsProvider.getLargeAdsLoader()?.setLogEventsListener(object :
+            EventLogListener {
 
             override fun onInit() {
                 Log.e("NativeAd", "onInit")
@@ -63,7 +62,7 @@ internal class NativeAdView(
             override fun onReusedAdViewForced(
                 forceAdPublish: Boolean,
                 hasRequestExpired: Boolean,
-                cpmType: FacebookCPMType?,
+                cpmType: FacebookCPMMode?,
                 errorRetries: Int,
                 errorCode: Int
             ) {
@@ -91,7 +90,7 @@ internal class NativeAdView(
             }
         })
 
-        val largeLoader = Ads.getLargeAdsLoader()
+        val largeLoader = AdContent.getLargeMedsLoader()
 
         binding?.let {
             largeLoader?.requestNewAd(
@@ -99,7 +98,7 @@ internal class NativeAdView(
                 it,
                 "",
                 null,
-                LayoutType.LARGE,
+                MonotoreType.LARGE,
                 null,
                 false
             )

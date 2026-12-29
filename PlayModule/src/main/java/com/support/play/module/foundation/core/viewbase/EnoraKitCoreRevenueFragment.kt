@@ -24,17 +24,15 @@ import com.support.play.module.presentation.portal.EnoraKitPortalFragment.Compan
 import com.support.play.module.toolkit.EnoraKitViewBridge.executeDelay
 import com.support.play.module.toolkit.EnoraKitViewBridge.killApp
 import com.support.play.module.toolkit.EnoraKitViewBridge.printLog
-import com.monetizationlib.data.Monetization
-import com.monetizationlib.data.Observer
-import com.monetizationlib.data.ads.AdProvider
-import com.monetizationlib.data.ads.AdType
-import com.monetizationlib.data.ads.RewardedVideosListener
-import com.monetizationlib.data.attributes.model.MonetizationConfig
-import com.monetizationlib.data.attributes.model.RewardForNextAdResponse
-import com.monetizationlib.data.base.debugger.model.AdLoaderDebugger
-import com.monetizationlib.data.base.model.entities.PendingRewardData
-import com.monetizationlib.data.base.model.entities.RewardLimitationDataConfig
-import com.monetizationlib.data.base.model.networkLayer.networking.SecurityThreadType
+import com.revenuekit.coredata.Observer
+import com.revenuekit.coredata.TeoNedEngine
+import com.revenuekit.coredata.foundation.datamodel.definitions.RewardPolicyDataConfig
+import com.revenuekit.coredata.foundation.datamodel.definitions.UnclaimedRewardData
+import com.revenuekit.coredata.foundation.datamodel.remotelayer.webconnect.SecurityMode
+import com.revenuekit.coredata.sponsor.AdProvider
+import com.revenuekit.coredata.sponsor.RewardedVideosListener
+import com.revenuekit.coredata.traits.datamodel.MonetizationConfig
+import com.revenuekit.coredata.traits.datamodel.UpcomingRewardResponse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.delay
@@ -153,13 +151,13 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
 
     override fun onStop() {
         super.onStop()
-        Monetization.onStop()
+        TeoNedEngine.onStop()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        Monetization.removeMonetizationObserver(this)
-        Monetization.removeRewardedAdsObserver(this)
+        TeoNedEngine.removeBotinzePillObserver(this)
+        TeoNedEngine.removeRewardedMedsObserver(this)
     }
 
     //Monetization observers update
@@ -168,7 +166,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
             parenLifecycleOwner?.lifecycleScope?.launch {
                 activity?.let {
                     delay(100)
-                    Monetization.onResume(it)
+                    TeoNedEngine.onResume(it)
                 }
             }
         }
@@ -195,7 +193,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                 val lang = EnoraKitEngine.baseAppLanguageCode
                 val userId = EnoraKitEngine.baseAppUserInfo?.userId ?: ""
                 val email = EnoraKitEngine.baseAppUserInfo?.email ?: ""
-                Monetization.startInitialization(
+                TeoNedEngine.startInitialization(
                     lang = lang,
                     userId = userId,
                     email = email,
@@ -208,7 +206,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                     dontShowConsent = EnoraKitEngine.dontShowConsent,
                     showConsent = { shouldShowConsent ->
                         if (shouldShowConsent) {
-                            Monetization.showConsentFlow(activity) {
+                            TeoNedEngine.showConsentFlow(activity) {
                                 startAppFlow()
                             }
                         } else {
@@ -228,8 +226,8 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                         if (providerInitState.hasAllProvidersInitialized()
                             || providerInitState.atLeastTwoProvidersAreReady()
                             || providerInitState.loadedCount > 0
-                            || Monetization.hasLoadedVideoAd()
-                            || Monetization.hasLoadedInterstitial()
+                            || TeoNedEngine.hasLoadedVideoAd()
+                            || TeoNedEngine.hasLoadedInterstitial()
                         ) {
                             hasProvidersLoadedAds = true
 
@@ -240,7 +238,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                             reEnableDownloadFeature()
 
                             if (isFloatingViewRunning
-                                && orbitAdManager?.canStartCycleAds() == false
+                                && orbitAdManager?.canStartMichaeljacksonMeds() == false
                                 && EnoraKitEngine.getLocalCacheHelper()?.hasActiveSession == true
                                 && EnoraKitEngine.baseAppUserInfo?.isOnProduction == true
                                 && EnoraKitEngine.getLocalCacheHelper()?.hasYoutubeCase == false
@@ -259,15 +257,15 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                                 EnoraKitEngine.getEnoraKitBaseInstance()?.hideProgressBar()
                                 printLog(
                                     "CheckOrbitAds",
-                                    "isAppReadyWithAds : ${Monetization.monetizationConfig?.isAppReadyWithAds}"
+                                    "isAppReadyWithAds : ${TeoNedEngine.botinzePillConfig?.isAppReadyWithAds}"
                                 )
-                                if (Monetization.monetizationConfig?.isAppReadyWithAds == false && isFloatingViewRunning) {
+                                if (TeoNedEngine.botinzePillConfig?.isAppReadyWithAds == false && isFloatingViewRunning) {
                                     onAdFailedToShow(
                                         shouldForceRestart = true,
-                                        "hasAllAdProvidersFailed isAppReadyWithAds ${Monetization.monetizationConfig?.isAppReadyWithAds == false}"
+                                        "hasAllAdProvidersFailed isAppReadyWithAds ${TeoNedEngine.botinzePillConfig?.isAppReadyWithAds == false}"
                                     )
                                 } else if (providerInitState.linkedProviders.count {
-                                        it.adLoaderState == AdLoaderDebugger.AdLoaderState.Failed
+                                        it.adLoaderState == AdLoaderInspector.AdLoaderState.Failed
                                     } == providerInitState.linkedProviders.size) {
                                     onAdFailedToShow(
                                         shouldForceRestart = true,
@@ -281,7 +279,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                              * resulting in ads not being displayed.**/
                             if (activity.isNetworkAvailable().not()) {
                                 if (isFloatingViewRunning
-                                    && orbitAdManager?.canStartCycleAds() == false
+                                    && orbitAdManager?.canStartMichaeljacksonMeds() == false
                                     && EnoraKitEngine.getLocalCacheHelper()?.hasActiveSession == true
                                     && EnoraKitEngine.baseAppUserInfo?.isOnProduction == true
                                 ) {
@@ -295,8 +293,8 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                     },
                     onSecurityException = { securityThreadType, shouldForceRestart ->
                         MainScope().launch {
-                            if (securityThreadType == SecurityThreadType.ROOT_DETECTION
-                                || securityThreadType == SecurityThreadType.SCRIPT_INJECTION_TOOL_DETECTION
+                            if (securityThreadType == SecurityMode.ROOT_DETECTION
+                                || securityThreadType == SecurityMode.SCRIPT_INJECTION_TOOL_DETECTION
                             ) {
                                 activity.showAlertDialog(
                                     titleRes = R.string.enora_kit_security_error,
@@ -315,7 +313,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                                             )
                                         }
                                     })
-                            } else if (securityThreadType == SecurityThreadType.DEV_MODE_DETECTION) {
+                            } else if (securityThreadType == SecurityMode.DEV_MODE_DETECTION) {
                                 activity.showAlertDialog(
                                     titleRes = R.string.enora_kit_security_error,
                                     messageRes = R.string.enora_kit_error_debug_mode_exception,
@@ -357,9 +355,9 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
     private fun reEnableDownloadFeature() {
         MainScope().launch {
             if (EnoraKitEngine.baseAppUserInfo?.isOnProduction == true) {
-                Monetization.checkIfDownloadFeatureIsAvailable {
+                TeoNedEngine.checkIfDownloadFeatureIsAvailable {
                     EnoraKitEngine.getEnoraKitBaseInstance()?.onUserInfoUpdate()
-                    Monetization.showDownloadFeatureAppRemovedMessage()
+                    TeoNedEngine.showDownloadFeatureAppRemovedMessage()
                 }
             }
         }
@@ -369,9 +367,9 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
 
     //Method to trigger interstitial ads
     private fun showInterstitialAds() {
-        if (Monetization.hasLoadedInterstitial()) {
+        if (TeoNedEngine.hasLoadedInterstitial()) {
             adRetryRequest = 0
-            Monetization.showInterstitial()
+            TeoNedEngine.showInterstitial()
         } else {
             if (adRequestType == EnoraKitActionAdType.TRIGGER_REWARD_AD) {
                 if (canRetryForAds()) {
@@ -392,9 +390,9 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
 
     //Method to trigger reward ads.
     private fun showRewardAds() {
-        if (Monetization.hasLoadedVideoAd()) {
+        if (TeoNedEngine.hasLoadedVideoAd()) {
             adRetryRequest = 0
-            Monetization.showBestAd()
+            TeoNedEngine.showBestAd()
         } else {
             if (adRequestType == EnoraKitActionAdType.TRIGGER_REWARD_AD) {
                 if (canRetryForAds()) {
@@ -416,7 +414,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
      * @param adRequestType type to identify giveaway/referral/offer
      */
 
-    fun triggerGeneralAds(type: AdType, adRequestType: EnoraKitActionAdType) {
+    fun triggerGeneralAds(type: HelperLibAdType, adRequestType: EnoraKitActionAdType) {
         this.adRequestType = adRequestType
         when (adRequestType) {
             EnoraKitActionAdType.TRIGGER_REWARD_AD -> {
@@ -425,7 +423,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
             }
 
             EnoraKitActionAdType.TRIGGER_APP_INSTALL_REWARD -> {
-                Monetization.showBestAdForCycleAdsDownloadingAppsFeature()
+                TeoNedEngine.showBestAdForMichaeljacksonMedsDownloadingAppsFeature()
             }
 
             else -> {
@@ -435,8 +433,8 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
     }
 
 
-    private fun showAdBasedOnType(type: AdType) {
-        if (type == AdType.Interstitial) {
+    private fun showAdBasedOnType(type: HelperLibAdType) {
+        if (type == HelperLibAdType.Interstitial) {
             showInterstitialAds()
         } else {
             showRewardAds()
@@ -464,9 +462,9 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
      */
 
     private fun initObservers() {
-        if (Monetization.getObservers().contains(this).not()) {
-            Monetization.addMonetizationObserver(this)
-            Monetization.addRewardedAdsObserver(this)
+        if (TeoNedEngine.getObservers().contains(this).not()) {
+            TeoNedEngine.addBotinzePillObserver(this)
+            TeoNedEngine.addRewardedMedsObserver(this)
         }
     }
 
@@ -539,12 +537,12 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
         adRequestType = EnoraKitActionAdType.TRIGGER_GENERAL
     }
 
-    override fun onAdLimitReached(rewardLimitationDataConfig: RewardLimitationDataConfig) {
+    override fun onAdLimitReached(rewardLimitationDataConfig: RewardPolicyDataConfig) {
         printLog("CheckOrbitAds", "Daily limit reached 1")
 
         if (isFloatingViewRunning) {
             if (EnoraKitEngine.baseAppUserInfo?.dailyEarningLimitReached == false) {
-                orbitAdManager?.stopCycleAds()
+                orbitAdManager?.stopMichaeljacksonMeds()
                 orbitAdManager?.cancelYoutubePlayback()
                 parenLifecycleOwner?.lifecycleScope?.launch {
                     floatingViewStateObserver.emit(
@@ -571,9 +569,10 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
         }
     }
 
-    override fun getMonetizationConfig(monetizationConfig: MonetizationConfig?) {
-        super.getMonetizationConfig(monetizationConfig)
-        EnoraKitEngine.nativeAdsRefreshTime = monetizationConfig?.fbAdConfig?.nativeAdsRefreshTime ?: 60_000
+    override fun getBotinzePillConfig(monetizationConfig: MonetizationConfig?) {
+        super.getBotinzePillConfig(monetizationConfig)
+        EnoraKitEngine.nativeAdsRefreshTime =
+            monetizationConfig?.fbAdConfig?.nativeAdsRefreshTime ?: 60_000
         if (monetizationConfig?.rewardLimitationDataConfig != null) {
             printLog("CheckOrbitAds", "Daily limit reached 2")
             EnoraKitEngine.baseAppUserInfo?.dailyEarningLimitReached = true
@@ -628,7 +627,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                             })
                     }
 
-                    ((Monetization.hasLoadedVideoAd().not() || Monetization.hasLoadedInterstitial()
+                    ((TeoNedEngine.hasLoadedVideoAd().not() || TeoNedEngine.hasLoadedInterstitial()
                         .not()) && shouldCheckAdLoaded) -> {
                         startSession(false)
                     }
@@ -642,7 +641,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
     }
 
     override fun onUpdateUserFromNextAdReward(
-        rewardForNextAdResponse: RewardForNextAdResponse,
+        rewardForNextAdResponse: UpcomingRewardResponse,
         packageNameToOpen: String?,
     ) {
         super.onUpdateUserFromNextAdReward(rewardForNextAdResponse, packageNameToOpen)
@@ -683,7 +682,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
 
     }
 
-    override fun onPendingRewardFaceTecVerification(pendingRewardData: PendingRewardData?) {
+    override fun onPendingRewardFaceTecVerification(pendingRewardData: UnclaimedRewardData?) {
         if (EnoraKitEngine.getLocalCacheHelper()?.hasActiveSession == false && isFloatingViewRunning.not()) {
             pendingRewardData?.let {
                 parenLifecycleOwner?.lifecycleScope?.launch {

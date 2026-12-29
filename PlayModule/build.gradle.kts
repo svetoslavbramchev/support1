@@ -87,7 +87,7 @@ dependencies {
     implementation(libs.glide)
 
     implementation(libs.applovin.sdk)
-    implementation(libs.revenue.lib)
+    implementation(libs.support.lib)
     implementation(libs.anythink.core)
     implementation(libs.ad.player.lite)
 

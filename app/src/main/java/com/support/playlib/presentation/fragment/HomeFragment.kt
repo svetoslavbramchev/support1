@@ -45,12 +45,12 @@ class HomeFragment : CoreFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     override fun initUI() {
         mBinding?.root?.handleVisualOverlaps(marginInsteadOfPadding = false, Gravity.NO_GRAVITY)
         mBinding?.layoutToolbar?.clickListener = this
-        EnoraKitEngine.setMonetizationObserver()
+        EnoraKitEngine.setBotinzePillObserver()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        EnoraKitEngine.destroyMonetizationObserver()
+        EnoraKitEngine.destroyBotinzePillObserver()
     }
 
     override fun initDATA() {

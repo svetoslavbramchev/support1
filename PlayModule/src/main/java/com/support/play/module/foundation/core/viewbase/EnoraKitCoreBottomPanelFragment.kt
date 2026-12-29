@@ -20,7 +20,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCa
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.snackbar.Snackbar
-import com.monetizationlib.data.base.extensions.changeNavigationBarColorAndroid15
+import com.support.play.module.toolkit.EnoraKitViewBridge.changeNavigationBarColorAndroid15
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.cancel
