@@ -349,7 +349,7 @@ internal abstract class EnoraKitCoreOrbitFragment : EnoraKitCoreRevenueFragment(
     @OptIn(DelicateCoroutinesApi::class)
     private fun manageFloatingViewState() {
         GlobalScope.launch {
-            if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasMonetizationInitialized == false) {
+            if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasBotinzePillInitialized == false) {
                 floatingViewStateObserver.collectLatest {
                     if (it != null) {
                         printLog(LOG_TAG, "SessionState : ${it.floatingState}")

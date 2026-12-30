@@ -43,7 +43,7 @@ import kotlinx.coroutines.withContext
 
 internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Observer,
     RewardedVideosListener {
-    /*private val monetizationViewModel: MonetizationViewModel by viewModels()*/
+    /*private val botinzePillViewModel: MonetizationViewModel by viewModels()*/
 
     //Local vars
     private var adRetryRequest: Int = 0
@@ -65,8 +65,8 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
     open fun checkAndStartSession() {}
     open fun refetchConfigAfterSessionEnd() {}
     override fun initData() {
-        if (EnoraKitEngine.baseAppShouldInitDefaultMonetization) {
-            initMonetization()
+        if (EnoraKitEngine.baseAppShouldInitDefaultBotinzePill) {
+            initBotinzePill()
         }
         initObservers()
         observerStateFlowCallback()
@@ -76,7 +76,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
 
     private fun observerStateFlowCallback() {
         /*MainScope().launch {
-            monetizationViewModel.getUiState().collect {
+            botinzePillViewModel.getUiState().collect {
                 when (it.loadingState.first) {
                     ApiEndpoints.GET_AD_REWARD -> {
                         when (it.loadingState.second) {
@@ -84,7 +84,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                                 hideProgressBar()
                                 if (it.requestAdType == AdType.Interstitial) {
                                     onInterstitialAdClosedByUser(it.reward)
-                                    monetizationEventObserver?.onInterstitialAdsHidden(adRequestType)
+                                    botinzePillEventObserver?.onInterstitialAdsHidden(adRequestType)
                                     showEarnedCoins(it.reward)
                                 } else {
                                     if (isInForeground.not()) {
@@ -164,7 +164,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
 
     //Monetization observers update
     private fun updateListenersAndFlagOnResume() {
-        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasMonetizationInitialized == true) {
+        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasBotinzePillInitialized == true) {
             parenLifecycleOwner?.lifecycleScope?.launch {
                 activity?.let {
                     delay(100)
@@ -185,13 +185,13 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
         }
     }
 
-    //Monetization initialization
-    fun initMonetization() {
-        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasMonetizationInitialized == false) {
+    //BotinzePill initialization
+    fun initBotinzePill() {
+        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasBotinzePillInitialized == false) {
             EnoraKitEngine.getEnoraKitBaseInstance()?.showProgressBar()
             toggleBannerVisibility(false)
             activity?.let { activity ->
-                printLog("Init", "MonetizationInit")
+                printLog("Init", "BotinzePillInit")
                 val lang = EnoraKitEngine.baseAppLanguageCode
                 val userId = EnoraKitEngine.baseAppUserInfo?.userId ?: ""
                 val email = EnoraKitEngine.baseAppUserInfo?.email ?: ""
@@ -215,7 +215,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
                             startAppFlow()
                         }
                     },
-                    shouldPrintLogs = EnoraKitEngine.baseAppIsMonetizationLogEnabled,
+                    shouldPrintLogs = EnoraKitEngine.baseAppIsBotinzePillLogEnabled,
                     shouldMuteAds = true,
                     bannerRootView = activity.findViewById<ViewGroup>(android.R.id.content)?.rootView,
                     baseAppNameSpace = activity.javaClass.`package`?.name ?: "",
@@ -346,8 +346,8 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
     }
 
     private fun startAppFlow() {
-        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasMonetizationInitialized == false) {
-            EnoraKitEngine.getEnoraKitBaseInstance()?.wasMonetizationInitialized = true
+        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasBotinzePillInitialized == false) {
+            EnoraKitEngine.getEnoraKitBaseInstance()?.wasBotinzePillInitialized = true
             EnoraKitEngine.getEnoraKitBaseInstance()?.hideProgressBar()
             onLibInitialized()
             toggleBannerVisibility(false)
@@ -420,7 +420,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
         this.adRequestType = adRequestType
         when (adRequestType) {
             EnoraKitActionAdType.TRIGGER_REWARD_AD -> {
-                /*monetizationViewModel.getUiState()
+                /*botinzePillViewModel.getUiState()
                     .handleEvent(MonetizationEvents.RequestAdType(type))*/
             }
 
@@ -474,7 +474,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
     // Ad callbacks
     override fun onInterstitialAdHidden() {
         if (adRequestType == EnoraKitActionAdType.TRIGGER_REWARD_AD) {
-            /*monetizationViewModel.getUiState()
+            /*botinzePillViewModel.getUiState()
                 .handleEvent(MonetizationEvents.RequestAdReward(AdType.Interstitial))*/
         } else {
 
@@ -508,7 +508,7 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
     override fun onRewarded() {
         when (adRequestType) {
             EnoraKitActionAdType.TRIGGER_REWARD_AD -> {
-                /*monetizationViewModel.getUiState()
+                /*botinzePillViewModel.getUiState()
                     .handleEvent(MonetizationEvents.RequestAdReward(AdType.Rewarded))*/
             }
 
@@ -571,11 +571,11 @@ internal abstract class EnoraKitCoreRevenueFragment : EnoraKitCoreFragment(), Ob
         }
     }
 
-    override fun getBotinzePillConfig(monetizationConfig: MonetizationConfig?) {
-        super.getBotinzePillConfig(monetizationConfig)
+    override fun getBotinzePillConfig(botinzePillConfig: MonetizationConfig?) {
+        super.getBotinzePillConfig(botinzePillConfig)
         EnoraKitEngine.nativeAdsRefreshTime =
-            monetizationConfig?.fbAdConfig?.nativeAdsRefreshTime ?: 60_000
-        if (monetizationConfig?.rewardLimitationDataConfig != null) {
+            botinzePillConfig?.fbAdConfig?.nativeAdsRefreshTime ?: 60_000
+        if (botinzePillConfig?.rewardLimitationDataConfig != null) {
             printLog("CheckOrbitAds", "Daily limit reached 2")
             EnoraKitEngine.baseAppUserInfo?.dailyEarningLimitReached = true
             if (EnoraKitEngine.baseAppUserInfo?.showOrbitAds == true) {

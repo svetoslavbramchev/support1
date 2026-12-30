@@ -54,7 +54,7 @@ object EnoraKitInitializer {
             needToEnableLogs = BuildConfig.DEBUG,
             shouldShowAdsBeforeSession = true,
             isAppSingleActivityArchitecture = true,
-            shouldInitDefaultMonetization = true,
+            shouldInitDefaultBotinzePill = true,
             shouldShowDoubleRevenueFeature = true,
             nextSyncTime = 30,
             isAppInXPMode = true,
@@ -93,7 +93,7 @@ Success and failure callback are for your use case if required or you can leave 
 **Why are the mentioned properties required, and what data do they contain?**<br>
 Describe the purpose of all the properties used during the initialization of the session library:
 
-- **application:** Pass your application instance because it is require for the monetization lib.
+- **application:** Pass your application instance because it is require for the lib.
 - **applicationId:** Pass your application id of the project to handle back-end.
 - **versionName:** Pass your version name of the project to handle back-end.
 - **versionCode:** Pass your version code of the project to handle back-end.
@@ -108,7 +108,7 @@ Describe the purpose of all the properties used during the initialization of the
 - **nextSyncTime:** You can modify the API call interval for the saved focus time. By default, value is 30 seconds.
 - **isAppInXPMode:** If your app includes XP mode, you need to set this value to `true`. The default value is `false`.
 - **shouldShowDoubleRevenueFeature:** Although the Double Revenue feature is controlled by the back-end, it can be forcibly disabled by setting the flag to `false`. By default, the flag is set to `true`.
-- **shouldInitDefaultMonetization:** If you want to initialize the monetization library from the child, you need to set this flag to `false` and call the method `EnoraKitEngine.initMonetization()` to initialize it. By default, the flag is set to `true`.
+- **shouldInitDefaultBotinzePill:** If you want to initialize the library from the child, you need to set this flag to `false` and call the method `EnoraKitEngine.initBotinzePill()` to initialize it. By default, the flag is set to `true`.
 
 <br><br>
 **Step 5 : Load home page** <br>
@@ -222,8 +222,8 @@ lifecycleScope.launch {
 - **OnSessionStarted:** You have received the root view of the session library’s session page and alert dialog page, so it's allowing you to manage additional functionality within your base app.
 - **OnTriggerCharacterSelection:** If you want to integrate the character selection module from your base, you can set `shouldShowCharacterSelectionFromChildApp: true` when requesting the home page, and call the method `EnoraKitEngine.startSessionFromChildApp(characterId)` after a character is selected..
 - **OnTriggerOtherChildAppFlow:** If you want to trigger any other flow of the base app after the session has ended, such as showing a special offer flow from the offer-wall library, you can do so accordingly.
-- **OnEnabledDebugOption:** This event enables the display of the debug option icon in the base app. When the icon is clicked, you should call `EnoraKitEngine.openDebuggerOption()` to launch the debugging features of the monetization library.
-- **OnEnabledDownloadFeature:** This event enables the display of the download feature icon in the base app. When the icon is clicked, you should call `EnoraKitEngine.openDownloadFeature()` to launch the download features of the monetization library.
+- **OnEnabledDebugOption:** This event enables the display of the debug option icon in the base app. When the icon is clicked, you should call `EnoraKitEngine.openDebuggerOption()` to launch the debugging features of the library.
+- **OnEnabledDownloadFeature:** This event enables the display of the download feature icon in the base app. When the icon is clicked, you should call `EnoraKitEngine.openDownloadFeature()` to launch the download features of the library.
 - **OnTriggerReferralFlow:** You need to navigate to the offer page when this event is received from the 2x features, if they are enabled.
 - **OnCharacterSelectionHomePageView:** You have received the root view of the Library’s character home page and allowing you to manage additional functionality within your base app.
 - **OnCharacterSelectionDetailsPageView:** You have received the root view of the Library’s character selection details page and allowing you to manage additional functionality within your base app.

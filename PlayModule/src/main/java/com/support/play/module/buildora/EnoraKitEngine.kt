@@ -49,12 +49,12 @@ object EnoraKitEngine {
     internal var baseAppHasChestReward: Boolean = false
     internal var baseAppSessionType: RealmType = RealmType.NORMAL
     internal var baseAppIsLogEnabled: Boolean = false
-    internal var baseAppIsMonetizationLogEnabled: Boolean = false
+    internal var baseAppIsBotinzePillLogEnabled: Boolean = false
     internal var baseAppIsSingleActivityArchitecture: Boolean = true
     internal var baseAppShouldShowAdsBeforeSession: Boolean = true
     internal var baseAppShouldShowAdLabel: Boolean = false
     internal var baseAppShouldShowCharacterSelectionFromChildApp: Boolean = false
-    internal var baseAppShouldInitDefaultMonetization: Boolean = true
+    internal var baseAppShouldInitDefaultBotinzePill: Boolean = true
     internal var baseAppShouldStartSessionOnAppTransferFeatureFailure: Boolean = true
     internal var baseAppShouldDisableAppTransferFeature: Boolean = false
     internal var baseAppDialogDimAmount: Float = 0.0f
@@ -118,7 +118,7 @@ object EnoraKitEngine {
         private var languageCode: String = "en"
         private var languageName: String = "English"
         private var isLogEnable: Boolean = false
-        private var isMonetizationLogEnable: Boolean = false
+        private var isBotinzePillLogEnable: Boolean = false
         private var isAppInXPMode: Boolean = false
         private var hasChestReward: Boolean = false
         private var sessionType: RealmType = RealmType.NORMAL
@@ -131,7 +131,7 @@ object EnoraKitEngine {
         private var context: WeakReference<Context>? = null
         private var shouldShowAdsBeforeSession: Boolean = true
         private var isAppSingleActivityArchitecture: Boolean = true
-        private var shouldInitDefaultMonetization: Boolean = true
+        private var shouldInitDefaultBotinzePill: Boolean = true
         private var dialogDimAmount: Float = 0.0f
         private var tamagotchiModeHappinessTime: Int = 0
         private var tamagotchiModeUnHappinessTime: Int = 0
@@ -141,7 +141,7 @@ object EnoraKitEngine {
         private var shouldMandatoryOverlayPermissionNonEarningMode: Boolean = false
 
         private var shouldCheckTimeValidationInNightSession: Boolean = false
-        private var monetizationObserver: Observer? = null
+        private var botinzePillObserver: Observer? = null
 
         constructor(init: EnoraKitBuilder.() -> Unit) : this() {
             init()
@@ -171,8 +171,8 @@ object EnoraKitEngine {
 
         fun isLogEnable(block: EnoraKitBuilder.() -> Boolean) = apply { isLogEnable = block() }
 
-        fun isMonetizationLogEnable(block: EnoraKitBuilder.() -> Boolean) =
-            apply { isMonetizationLogEnable = block() }
+        fun isBotinzePillLogEnable(block: EnoraKitBuilder.() -> Boolean) =
+            apply { isBotinzePillLogEnable = block() }
 
         fun isAppInXPMode(block: EnoraKitBuilder.() -> Boolean) =
             apply { isAppInXPMode = block() }
@@ -198,8 +198,8 @@ object EnoraKitEngine {
         fun shouldShowAdsBeforeSession(block: EnoraKitBuilder.() -> Boolean) =
             apply { shouldShowAdsBeforeSession = block() }
 
-        fun shouldInitDefaultMonetization(block: EnoraKitBuilder.() -> Boolean) =
-            apply { shouldInitDefaultMonetization = block() }
+        fun shouldInitDefaultBotinzePill(block: EnoraKitBuilder.() -> Boolean) =
+            apply { shouldInitDefaultBotinzePill = block() }
 
         fun dialogDimAmount(block: EnoraKitBuilder.() -> Float) =
             apply { dialogDimAmount = block() }
@@ -267,7 +267,7 @@ object EnoraKitEngine {
             baseAppLanguageCode = languageCode
             baseAppLanguageName = languageName
             baseAppIsLogEnabled = isLogEnable
-            baseAppIsMonetizationLogEnabled = isMonetizationLogEnable
+            baseAppIsBotinzePillLogEnabled = isBotinzePillLogEnable
             baseAppIsXPMode = isAppInXPMode
             baseAppHasChestReward = hasChestReward
             baseAppSessionType = sessionType
@@ -277,7 +277,7 @@ object EnoraKitEngine {
             baseAppIsSingleActivityArchitecture = isAppSingleActivityArchitecture
             baseAppAppRestartDuration = appRestartDuration
             baseAppShouldShowAdsBeforeSession = shouldShowAdsBeforeSession
-            baseAppShouldInitDefaultMonetization = shouldInitDefaultMonetization
+            baseAppShouldInitDefaultBotinzePill = shouldInitDefaultBotinzePill
             baseAppDialogDimAmount = dialogDimAmount
             baseAppShouldCheckTimeValidationInNightSession = shouldCheckTimeValidationInNightSession
 
@@ -286,7 +286,7 @@ object EnoraKitEngine {
             baseAppShouldMandatoryOverlayPermissionNonEarningMode =
                 shouldMandatoryOverlayPermissionNonEarningMode
             /**
-             * Setup monetization header config
+             * Setup botinzePill header config
              **/
             TeoNedEngine.setBotinzePillApiHeaderConfig(
                 lang = baseAppLanguageCode,
@@ -410,13 +410,13 @@ object EnoraKitEngine {
         nextSyncTime: Long = 30L,
         appRestartDuration: Long = 60L,
         needToEnableLogs: Boolean,
-        needToEnableMonetizationLogs: Boolean = false,
+        needToEnableBotinzePillLogs: Boolean = false,
         dialogDimAmount: Float = 0.0f,
         isAppInXPMode: Boolean = false,
         hasChestReward: Boolean = false,
         sessionType: RealmType = RealmType.NORMAL,
         shouldShowAdsBeforeSession: Boolean = true,
-        shouldInitDefaultMonetization: Boolean = true,
+        shouldInitDefaultBotinzePill: Boolean = true,
         tamagotchiModeHappinessTime: Int = 60,
         tamagotchiModeUnHappinessTime: Int = 30,
         isAppSingleActivityArchitecture: Boolean = true,
@@ -438,7 +438,7 @@ object EnoraKitEngine {
             versionCode { versionCode }
             languageCode { languageCode }
             isLogEnable { needToEnableLogs }
-            isMonetizationLogEnable { needToEnableMonetizationLogs }
+            isBotinzePillLogEnable { needToEnableBotinzePillLogs }
             isAppInXPMode { isAppInXPMode }
             hasChestReward { hasChestReward }
             sessionType { sessionType }
@@ -456,7 +456,7 @@ object EnoraKitEngine {
             appPrefix { appPrefix }
             appRestartDuration { appRestartDuration }
             shouldShowAdsBeforeSession { shouldShowAdsBeforeSession }
-            shouldInitDefaultMonetization { shouldInitDefaultMonetization }
+            shouldInitDefaultBotinzePill { shouldInitDefaultBotinzePill }
             dialogDimAmount { dialogDimAmount }
             shouldCheckTimeValidationInNightSession { shouldCheckTimeValidationInNightSession }
             isAppSingleActivityArchitecture { isAppSingleActivityArchitecture }
@@ -650,7 +650,7 @@ object EnoraKitEngine {
         onWebViewClosed: () -> Unit,
         onLoadingProgress: (Boolean?) -> Unit
     ) {
-        if (getEnoraKitBaseInstance()?.wasMonetizationInitialized == false) return
+        if (getEnoraKitBaseInstance()?.wasBotinzePillInitialized == false) return
 
         TeoNedEngine.checkAndTriggerWebViewFeature(
             loadingView = loadingView,
@@ -663,8 +663,8 @@ object EnoraKitEngine {
             })
     }
 
-    fun getMonetizationObject(): TeoNedEngine? {
-        return getEnoraKitBaseInstance()?.getMonetizationObject()
+    fun getBotinzePillObject(): TeoNedEngine? {
+        return getEnoraKitBaseInstance()?.getBotinzePillObject()
     }
 
     fun setBotinzePillObserver() {

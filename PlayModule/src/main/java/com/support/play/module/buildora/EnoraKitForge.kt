@@ -84,7 +84,7 @@ internal class EnoraKitForge(
     var foregroundActivity: ObservableField<Activity>? = ObservableField()
     var currentForegroundView: WeakReference<View>? = null
     var appRestarterWorkerInstance: PeriodicWorkRequest? = null
-    var wasMonetizationInitialized: Boolean = false
+    var wasBotinzePillInitialized: Boolean = false
 
     private var hasLibInitialized: Boolean = false
     private val mAppViewModelProvider: ViewModelStore by lazy { ViewModelStore() }
@@ -576,7 +576,7 @@ internal class EnoraKitForge(
         onLoadingProgress: (Boolean) -> Unit,
         onStartSession: (Boolean) -> Unit
     ) {
-        if (EnoraKitEngine.baseAppShouldDisableAppTransferFeature || getEnoraKitBaseInstance()?.wasMonetizationInitialized == false) {
+        if (EnoraKitEngine.baseAppShouldDisableAppTransferFeature || getEnoraKitBaseInstance()?.wasBotinzePillInitialized == false) {
             onStartSession.invoke(true)
         } else {
             activity?.let { act ->
@@ -734,7 +734,7 @@ internal class EnoraKitForge(
     }
 
 
-    fun getMonetizationObject(): TeoNedEngine {
+    fun getBotinzePillObject(): TeoNedEngine {
         return TeoNedEngine
     }
 }

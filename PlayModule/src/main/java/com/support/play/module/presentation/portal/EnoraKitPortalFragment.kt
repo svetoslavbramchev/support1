@@ -237,7 +237,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
                         }
 
                         is EnoraKitUiState.InitRevenueLib -> {
-                            initMonetization()
+                            initBotinzePill()
                         }
 
                         is EnoraKitUiState.StopSessionForcefully -> {
@@ -468,7 +468,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
 
     override fun invoke(view: View) {
         if (EnoraKitPrimeLayerCoordinator.isFloatingViewRunning) return
-        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasMonetizationInitialized == false) return
+        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasBotinzePillInitialized == false) return
 
         when (view) {
             mButtonStartSession -> {
@@ -622,7 +622,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
 
     private fun startSession() {
         shouldStartSessionOnFetchedData = false
-        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasMonetizationInitialized == false) return
+        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasBotinzePillInitialized == false) return
 
         parenLifecycleOwner?.lifecycleScope?.launch {
             delay(100)
@@ -766,7 +766,7 @@ internal class EnoraKitPortalFragment : EnoraKitCoreOrbitFragment(), (View) -> U
             onCanContinueWithSession?.invoke(true)
             return
         }
-        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasMonetizationInitialized == true && EnoraKitEngine.baseAppUserInfo?.isOnProduction == true) {
+        if (EnoraKitEngine.getEnoraKitBaseInstance()?.wasBotinzePillInitialized == true && EnoraKitEngine.baseAppUserInfo?.isOnProduction == true) {
             parenLifecycleOwner?.lifecycleScope?.launch {
                 delay(100)
                 val shouldCheckAppInstalled =
